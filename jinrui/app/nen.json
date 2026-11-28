@@ -1,6 +1,6 @@
 {
-  "updated": "2026-11-28 00:50",
-  "latest": 49,
+  "updated": "2026-11-29 00:51",
+  "latest": 50,
   "years": [
     {
       "y": 1,
@@ -584,8 +584,8 @@
       "img": "../img/y0045.jpg",
       "koe": "../koe/y0045.mp3",
       "anime": "../annai/jinrui_y0045_720p.mp4",
-      "animeReady": false,
-      "poster": null
+      "animeReady": true,
+      "poster": "../annai/poster_y0045.jpg"
     },
     {
       "y": 46,
@@ -636,6 +636,19 @@
       "img": null,
       "koe": "../koe/y0049.mp3",
       "anime": "../annai/jinrui_y0049_720p.mp4",
+      "animeReady": false,
+      "poster": null
+    },
+    {
+      "y": 50,
+      "title": "50年目　ヌクスジの年",
+      "name": "ヌクスジの年",
+      "headline": "オオウルで南へ。ヌクスジの手前で、オキが自分で引き返すと決めた",
+      "date": "",
+      "page": "../nen/50/",
+      "img": "../img/y0050.jpg",
+      "koe": "../koe/y0050.mp3",
+      "anime": "../annai/jinrui_y0050_720p.mp4",
       "animeReady": false,
       "poster": null
     }
