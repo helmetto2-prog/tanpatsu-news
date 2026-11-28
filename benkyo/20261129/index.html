@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>11月29日の成果</title>
+<style>
+  :root{ --bg:#f3f6ee; --card:#ffffff; --ink:#1f2d22; --sub:#5b6b5e; --line:#d9e2d2; --acc:#2f7d4a; --acc2:#e6f2e4; --warn:#8a5a12; --warnbg:#fff5df; }
+  *{ box-sizing:border-box; }
+  body{ margin:0; background:var(--bg); color:var(--ink); font-family:'Hiragino Sans','Yu Gothic UI','Segoe UI',sans-serif; line-height:1.7; }
+  main{ max-width:760px; margin:0 auto; padding:20px 16px 56px; }
+  h1{ font-size:24px; margin:8px 0 2px; }
+  .lead{ color:var(--sub); font-size:14px; margin:0 0 18px; }
+  h2{ font-size:18px; margin:30px 0 10px; padding-left:10px; border-left:5px solid var(--acc); }
+  .card{ background:var(--card); border:1px solid var(--line); border-radius:14px; padding:14px; margin:10px 0; }
+  .card h3{ margin:0 0 4px; font-size:17px; }
+  .card p{ margin:4px 0; font-size:14.5px; }
+  .tag{ display:inline-block; font-size:12px; color:var(--acc); background:var(--acc2); border-radius:999px; padding:1px 10px; margin-bottom:4px; }
+  a.btn{ display:block; text-align:center; background:var(--acc); color:#fff; text-decoration:none; font-weight:bold; border-radius:10px; padding:12px; margin-top:10px; font-size:16px; }
+  .note{ background:var(--warnbg); color:var(--warn); border-radius:10px; padding:10px 12px; font-size:13.5px; margin:10px 0; }
+  small{ color:var(--sub); }
+  ul,ol{ margin:6px 0; padding-left:20px; font-size:14.5px; }
+  .aka{ color:#c0392b; font-weight:bold; } .ao{ color:#1f6fb5; font-weight:bold; }
+</style>
+</head>
+<body>
+<main>
+  <h1>11月29日の成果</h1>
+  <p class="lead">YouTube でよく見られている「ゲームの作り方」の動画3本を AI が分析し、その作り方をなぞって練習のゲームを1本作りました。</p>
+
+  <h2>1. 練習のゲーム「ぴょんとはじけ！」</h2>
+  <div class="card"><span class="tag">1つの HTML・約27KB・絵は四角と丸だけ</span><h3>ぴょんとはじけ！ v01</h3>
+    <p><span class="aka">赤い物</span>は跳んでよける。<span class="ao">青い物</span>は高くて跳べないので、近づいた時にはじく。</p>
+    <ul>
+      <li>スマホ：画面の<b>左半分をタップ＝とぶ</b>、<b>右半分をタップ＝はじく</b></li>
+      <li>パソコン：Space＝とぶ、X＝はじく、P＝ひと休み、M＝音を消す</li>
+      <li>ステージは4つの景色（草原 → 夕やけの山道 → 夜の町 → 星空）。最後に番人の組が来て、クリアすると強化を1つ選べます。</li>
+    </ul>
+    <a class="btn" href="pyonhajike.html">ぴょんとはじけ！で遊ぶ</a>
+    <small>音が出ます（効果音だけ・音楽は無し）。</small></div>
+
+  <h2>2. 見た動画（3本）</h2>
+  <div class="card">
+    <ol>
+      <li><a href="https://www.youtube.com/watch?v=gxeMisB4J9E">Clydiie「I Spent 12 Days Making a Game With Claude... I Almost Quit」</a><br><small>2026-11-12 公開・約19万回。Claude で同じ戦うゲームを3つのゲームエンジンで作った話。</small></li>
+      <li><a href="https://www.youtube.com/watch?v=b2fcVxlMGN8">ねっと「AIに「サバイバー系ゲーム」作らせた結果...」</a><br><small>2026-11-25 公開・約1.2万回。AI サービスの宣伝つきの動画です。</small></li>
+      <li><a href="https://www.youtube.com/watch?v=bG2BmmYr9NQ">KnifeCircus「The Easiest Javascript Game Ever」</a><br><small>2020-05-16 公開・約100万回。AI を使わず、短いコードで「跳んでよける」ゲームを作る講座。</small></li>
+    </ol>
+    <small>見られた回数は 2026-11-28 に調べた時の数です。</small></div>
+
+  <h2>3. 学んだ事3つ（ゲームのどこに入れたか）</h2>
+  <div class="card">
+    <ol>
+      <li><b>絵より先に、四角と丸だけで「動かして面白いか」を決める。</b><br>→ 絵は使わず、形だけで作りました。ジャンプは頂上で少し浮かせ、跳んでいる間は次の入力を受け付けません。</li>
+      <li><b>攻撃の前に色で意味を分け、当てた手応えを足す。</b><br>→ 赤＝はじけない（跳ぶ）、青＝はじける。はじいた瞬間に少し止まり、画面が揺れ、重い音が鳴ります。</li>
+      <li><b>続けたくなる作りにする。</b><br>→ ステージごとに景色が変わる・番人に名前と台詞・クリアで強化を選ぶ・最後に記録の画面とすぐのやり直し。</li>
+    </ol></div>
+
+  <div class="note">まだの事：音を人の耳で聞く確認、スマホの実機での確認、人の手で遊んだ時の難しさの加減。パソコンの画面では、タイトルから「もう一回」まで動く事を確かめてあります。</div>
+
+  <p class="lead" style="margin-top:28px"><a href="../20261128/">← 11月28日の成果</a></p>
+</main>
+</body>
+</html>
