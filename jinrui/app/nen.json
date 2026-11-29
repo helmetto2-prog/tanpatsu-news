@@ -1,6 +1,6 @@
 {
-  "updated": "2026-11-29 00:51",
-  "latest": 50,
+  "updated": "2026-11-30 00:50",
+  "latest": 51,
   "years": [
     {
       "y": 1,
@@ -597,8 +597,8 @@
       "img": "../img/y0046.jpg",
       "koe": "../koe/y0046.mp3",
       "anime": "../annai/jinrui_y0046_720p.mp4",
-      "animeReady": false,
-      "poster": null
+      "animeReady": true,
+      "poster": "../annai/poster_y0046.jpg"
     },
     {
       "y": 47,
@@ -649,6 +649,19 @@
       "img": "../img/y0050.jpg",
       "koe": "../koe/y0050.mp3",
       "anime": "../annai/jinrui_y0050_720p.mp4",
+      "animeReady": false,
+      "poster": null
+    },
+    {
+      "y": 51,
+      "title": "51年目　ネノミチの年",
+      "name": "ネノミチの年",
+      "headline": "シカの足あとをたどって、トオミイワへ登る新しい道ができた",
+      "date": "",
+      "page": "../nen/51/",
+      "img": "../img/y0051.jpg",
+      "koe": "../koe/y0051.mp3",
+      "anime": "../annai/jinrui_y0051_720p.mp4",
       "animeReady": false,
       "poster": null
     }
