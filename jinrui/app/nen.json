@@ -1,6 +1,6 @@
 {
-  "updated": "2026-12-01 00:49",
-  "latest": 52,
+  "updated": "2026-12-02 00:48",
+  "latest": 53,
   "years": [
     {
       "y": 1,
@@ -623,8 +623,8 @@
       "img": "../img/y0048.jpg",
       "koe": "../koe/y0048.mp3",
       "anime": "../annai/jinrui_y0048_720p.mp4",
-      "animeReady": false,
-      "poster": null
+      "animeReady": true,
+      "poster": "../annai/poster_y0048.jpg"
     },
     {
       "y": 49,
@@ -675,6 +675,19 @@
       "img": "../img/y0052.jpg",
       "koe": "../koe/y0052.mp3",
       "anime": "../annai/jinrui_y0052_720p.mp4",
+      "animeReady": false,
+      "poster": null
+    },
+    {
+      "y": 53,
+      "title": "53年目　ミネスジの年",
+      "name": "ミネスジの年",
+      "headline": "大風の秋に縄で屋根をおさえ、冬にソヨとコイシの子ツナが生まれた",
+      "date": "",
+      "page": "../nen/53/",
+      "img": "../img/y0053.jpg",
+      "koe": "../koe/y0053.mp3",
+      "anime": "../annai/jinrui_y0053_720p.mp4",
       "animeReady": false,
       "poster": null
     }
