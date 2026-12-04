@@ -1,6 +1,6 @@
 {
-  "updated": "2026-12-02 00:48",
-  "latest": 53,
+  "updated": "2026-12-05 00:48",
+  "latest": 54,
   "years": [
     {
       "y": 1,
@@ -636,8 +636,8 @@
       "img": null,
       "koe": "../koe/y0049.mp3",
       "anime": "../annai/jinrui_y0049_720p.mp4",
-      "animeReady": false,
-      "poster": null
+      "animeReady": true,
+      "poster": "../annai/poster_y0049.jpg"
     },
     {
       "y": 50,
@@ -688,6 +688,19 @@
       "img": "../img/y0053.jpg",
       "koe": "../koe/y0053.mp3",
       "anime": "../annai/jinrui_y0053_720p.mp4",
+      "animeReady": false,
+      "poster": null
+    },
+    {
+      "y": 54,
+      "title": "54年目　クロスナザワの年",
+      "name": "クロスナザワの年",
+      "headline": "ミネスジを三日登り、黒い石の沢を見つけて、峰の手前で引き返した",
+      "date": "",
+      "page": "../nen/54/",
+      "img": "../img/y0054.jpg",
+      "koe": "../koe/y0054.mp3",
+      "anime": "../annai/jinrui_y0054_720p.mp4",
       "animeReady": false,
       "poster": null
     }
