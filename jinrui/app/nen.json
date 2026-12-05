@@ -1,6 +1,6 @@
 {
-  "updated": "2026-12-05 00:48",
-  "latest": 54,
+  "updated": "2026-12-06 00:49",
+  "latest": 55,
   "years": [
     {
       "y": 1,
@@ -649,8 +649,8 @@
       "img": "../img/y0050.jpg",
       "koe": "../koe/y0050.mp3",
       "anime": "../annai/jinrui_y0050_720p.mp4",
-      "animeReady": false,
-      "poster": null
+      "animeReady": true,
+      "poster": "../annai/poster_y0050.jpg"
     },
     {
       "y": 51,
@@ -701,6 +701,19 @@
       "img": "../img/y0054.jpg",
       "koe": "../koe/y0054.mp3",
       "anime": "../annai/jinrui_y0054_720p.mp4",
+      "animeReady": false,
+      "poster": null
+    },
+    {
+      "y": 55,
+      "title": "55年目　ソエギの年",
+      "name": "ソエギの年",
+      "headline": "雲の下のワライヨでオキとミルが連れ合いになり、ナツの足首をソエギで治した",
+      "date": "",
+      "page": "../nen/55/",
+      "img": null,
+      "koe": "../koe/y0055.mp3",
+      "anime": "../annai/jinrui_y0055_720p.mp4",
       "animeReady": false,
       "poster": null
     }
