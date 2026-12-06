@@ -1,6 +1,6 @@
 {
-  "updated": "2026-12-06 00:49",
-  "latest": 55,
+  "updated": "2026-12-07 00:58",
+  "latest": 56,
   "years": [
     {
       "y": 1,
@@ -662,8 +662,8 @@
       "img": "../img/y0051.jpg",
       "koe": "../koe/y0051.mp3",
       "anime": "../annai/jinrui_y0051_720p.mp4",
-      "animeReady": false,
-      "poster": null
+      "animeReady": true,
+      "poster": "../annai/poster_y0051.jpg"
     },
     {
       "y": 52,
@@ -714,6 +714,19 @@
       "img": null,
       "koe": "../koe/y0055.mp3",
       "anime": "../annai/jinrui_y0055_720p.mp4",
+      "animeReady": false,
+      "poster": null
+    },
+    {
+      "y": 56,
+      "title": "56年目　クモウミの年",
+      "name": "クモウミの年",
+      "headline": "雪の遅い夏を待ちぬき、ナツとクリがクロミネの峰の上に立った",
+      "date": "",
+      "page": "../nen/56/",
+      "img": null,
+      "koe": "../koe/y0056.mp3",
+      "anime": "../annai/jinrui_y0056_720p.mp4",
       "animeReady": false,
       "poster": null
     }
