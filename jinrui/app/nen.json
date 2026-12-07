@@ -1,6 +1,6 @@
 {
-  "updated": "2026-12-07 00:58",
-  "latest": 56,
+  "updated": "2026-12-08 00:48",
+  "latest": 57,
   "years": [
     {
       "y": 1,
@@ -675,8 +675,8 @@
       "img": "../img/y0052.jpg",
       "koe": "../koe/y0052.mp3",
       "anime": "../annai/jinrui_y0052_720p.mp4",
-      "animeReady": false,
-      "poster": null
+      "animeReady": true,
+      "poster": "../annai/poster_y0052.jpg"
     },
     {
       "y": 53,
@@ -727,6 +727,19 @@
       "img": null,
       "koe": "../koe/y0056.mp3",
       "anime": "../annai/jinrui_y0056_720p.mp4",
+      "animeReady": false,
+      "poster": null
+    },
+    {
+      "y": 57,
+      "title": "57年目　シロハダの年",
+      "name": "シロハダの年",
+      "headline": "ナカビに白い皮の袋が流れ着き、クリは足をひねったハヤのそばにいた",
+      "date": "",
+      "page": "../nen/57/",
+      "img": "../img/y0057.jpg",
+      "koe": "../koe/y0057.mp3",
+      "anime": "../annai/jinrui_y0057_720p.mp4",
       "animeReady": false,
       "poster": null
     }
