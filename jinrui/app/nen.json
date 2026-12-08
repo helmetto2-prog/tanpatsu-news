@@ -1,6 +1,6 @@
 {
-  "updated": "2026-12-08 00:48",
-  "latest": 57,
+  "updated": "2026-12-09 00:49",
+  "latest": 58,
   "years": [
     {
       "y": 1,
@@ -688,8 +688,8 @@
       "img": "../img/y0053.jpg",
       "koe": "../koe/y0053.mp3",
       "anime": "../annai/jinrui_y0053_720p.mp4",
-      "animeReady": false,
-      "poster": null
+      "animeReady": true,
+      "poster": "../annai/poster_y0053.jpg"
     },
     {
       "y": 54,
@@ -740,6 +740,19 @@
       "img": "../img/y0057.jpg",
       "koe": "../koe/y0057.mp3",
       "anime": "../annai/jinrui_y0057_720p.mp4",
+      "animeReady": false,
+      "poster": null
+    },
+    {
+      "y": 58,
+      "title": "58年目　カエシイシの年",
+      "name": "カエシイシの年",
+      "headline": "クリはコナの杖を持って峰へ行き、袋を返して、シロハダダニのけむりを見た",
+      "date": "",
+      "page": "../nen/58/",
+      "img": "../img/y0058.jpg",
+      "koe": "../koe/y0058.mp3",
+      "anime": "../annai/jinrui_y0058_720p.mp4",
       "animeReady": false,
       "poster": null
     }
