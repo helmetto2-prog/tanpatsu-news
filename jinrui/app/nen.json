@@ -1,6 +1,10 @@
 {
-  "updated": "2026-12-09 00:49",
+  "updated": "2026-12-09 19:19",
   "latest": 58,
+  "hito": [
+    "ハヤ",
+    "ヤナ"
+  ],
   "years": [
     {
       "y": 1,
@@ -701,8 +705,8 @@
       "img": "../img/y0054.jpg",
       "koe": "../koe/y0054.mp3",
       "anime": "../annai/jinrui_y0054_720p.mp4",
-      "animeReady": false,
-      "poster": null
+      "animeReady": true,
+      "poster": "../annai/poster_y0054.jpg"
     },
     {
       "y": 55,

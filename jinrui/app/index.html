@@ -217,6 +217,9 @@
       align-self: flex-end;
       margin-top: 6px;
     }
+    /* 人の名前（2026-12-09 ゼロ依頼：人の名前だけ緑） */
+    .hito { color: #1f7a34; }
+    @media (prefers-color-scheme: dark) { .hito { color: #7fd38f; } }
     /* 画面切り替え */
     #page-list {
       display: none;
@@ -437,7 +440,7 @@
       }
       document.getElementById('hero-title').textContent = latestYearData.title;
       if (latestYearData.headline) {
-        document.getElementById('hero-headline').textContent = latestYearData.headline;
+        hitoIro(document.getElementById('hero-headline'), latestYearData.headline);
       }
     }
 
@@ -957,6 +960,27 @@
     // ===== まとん直し（v03）ここまで =====
 
     // まとん直し（v03）：前の年の一覧を「村の年表」にした（何年目に何があったかを、目で見て分かるように）
+    // 人の名前だけ緑に（2026-12-09 ゼロ依頼）。名前の表は nen.json の hito。字は足さない（読み上げが変わらない）。
+    //   クリ・カシ など物と同じ字の名は、後ろが「の実・の木・の林…」なら物として色を付けない（hito_iro.js と同じ決まり）
+    function hitoIro(el, text) {
+      const names = (appData && appData.hito || []).filter(n => n.length >= 2 || /[一-鿿]/.test(n)).sort((a, b) => b.length - a.length);
+      el.textContent = '';
+      if (!names.length || !text) { el.textContent = text || ''; return; }
+      const esc = s => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+      const mono = '(?:の実|の木|の芽|の林|の葉|の花|の皮|の粉|の殻|の枝|の森|の苗|の根|の幹|の若木|の並木|の香|の汁|の団子|の餅|の粥|の木立|林|畑|の茂み|の束|の実り|の枯れ)';
+      const re = new RegExp(names.map(n => {
+        const side = /^[゠-ヿ]+$/.test(n) ? '\\u30a1-\\u30fa\\u30fc' : '\\u4e00-\\u9fff';
+        return `(?<![${side}])${esc(n)}(?![${side}])(?!${mono})`;
+      }).join('|'), 'g');
+      let last = 0, m;
+      while ((m = re.exec(text))) {
+        if (m.index > last) el.appendChild(document.createTextNode(text.slice(last, m.index)));
+        const s = document.createElement('span'); s.className = 'hito'; s.textContent = m[0]; el.appendChild(s);
+        last = m.index + m[0].length;
+      }
+      if (last < text.length) el.appendChild(document.createTextNode(text.slice(last)));
+    }
+
     function buildList() {
       const container = document.getElementById('list-container');
       const reversed = [...appData.years].reverse();
@@ -966,7 +990,7 @@
         const add = (cls, text) => {
           const s = document.createElement('span');
           s.className = cls;
-          s.textContent = text;
+          hitoIro(s, text);
           btn.appendChild(s);
         };
         add('nenpyo-y', `${year.y}年目${year.y === appData.latest ? '（今年）' : ''}`);
