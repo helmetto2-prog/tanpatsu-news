@@ -1,6 +1,6 @@
 {
-  "updated": "2026-12-09 19:28",
-  "latest": 58,
+  "updated": "2026-12-10 00:48",
+  "latest": 59,
   "hito": [
     "コナ",
     "ツル",
@@ -774,6 +774,19 @@
       "img": "../img/y0058.jpg",
       "koe": "../koe/y0058.mp3",
       "anime": "../annai/jinrui_y0058_720p.mp4",
+      "animeReady": false,
+      "poster": null
+    },
+    {
+      "y": 59,
+      "title": "59年目　ミネアカの年",
+      "name": "ミネアカの年",
+      "headline": "カエシイシの袋はなくなり、かわりに峰の赤い実の包みが置いてあった",
+      "date": "",
+      "page": "../nen/59/",
+      "img": "../img/y0059.jpg",
+      "koe": "../koe/y0059.mp3",
+      "anime": "../annai/jinrui_y0059_720p.mp4",
       "animeReady": false,
       "poster": null
     }
