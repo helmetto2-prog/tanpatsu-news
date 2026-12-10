@@ -1,8 +1,7 @@
 {
-  "updated": "2026-12-10 00:48",
-  "latest": 59,
+  "updated": "2026-12-11 00:49",
+  "latest": 60,
   "hito": [
-    "コナ",
     "ツル",
     "クリ",
     "ミル",
@@ -19,6 +18,7 @@
     "アケビ",
     "ホムラ",
     "イソ",
+    "コナ",
     "ハヤ",
     "ヤナ"
   ],
@@ -735,8 +735,8 @@
       "img": null,
       "koe": "../koe/y0055.mp3",
       "anime": "../annai/jinrui_y0055_720p.mp4",
-      "animeReady": false,
-      "poster": null
+      "animeReady": true,
+      "poster": "../annai/poster_y0055.jpg"
     },
     {
       "y": 56,
@@ -787,6 +787,19 @@
       "img": "../img/y0059.jpg",
       "koe": "../koe/y0059.mp3",
       "anime": "../annai/jinrui_y0059_720p.mp4",
+      "animeReady": false,
+      "poster": null
+    },
+    {
+      "y": 60,
+      "title": "60年目　ハナグモの年",
+      "name": "ハナグモの年",
+      "headline": "クリの花がいっぱいに咲いた年、長老コナが静かに眠り、ツルが長老になった",
+      "date": "",
+      "page": "../nen/60/",
+      "img": "../img/y0060.jpg",
+      "koe": "../koe/y0060.mp3",
+      "anime": "../annai/jinrui_y0060_720p.mp4",
       "animeReady": false,
       "poster": null
     }
