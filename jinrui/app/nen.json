@@ -1,8 +1,7 @@
 {
-  "updated": "2026-12-11 00:49",
-  "latest": 60,
+  "updated": "2026-12-12 00:48",
+  "latest": 61,
   "hito": [
-    "ツル",
     "クリ",
     "ミル",
     "コイシ",
@@ -19,6 +18,7 @@
     "ホムラ",
     "イソ",
     "コナ",
+    "ツル",
     "ハヤ",
     "ヤナ"
   ],
@@ -748,8 +748,8 @@
       "img": null,
       "koe": "../koe/y0056.mp3",
       "anime": "../annai/jinrui_y0056_720p.mp4",
-      "animeReady": false,
-      "poster": null
+      "animeReady": true,
+      "poster": "../annai/poster_y0056.jpg"
     },
     {
       "y": 57,
@@ -800,6 +800,19 @@
       "img": "../img/y0060.jpg",
       "koe": "../koe/y0060.mp3",
       "anime": "../annai/jinrui_y0060_720p.mp4",
+      "animeReady": false,
+      "poster": null
+    },
+    {
+      "y": 61,
+      "title": "61年目　ナガアメの年",
+      "name": "ナガアメの年",
+      "headline": "冷たい雨の夏、ミネアカの芽が二つ冬をこえ、ツルが眠ってクリが長老になった",
+      "date": "",
+      "page": "../nen/61/",
+      "img": "../img/y0061.jpg",
+      "koe": "../koe/y0061.mp3",
+      "anime": "../annai/jinrui_y0061_720p.mp4",
       "animeReady": false,
       "poster": null
     }
