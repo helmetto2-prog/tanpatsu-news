@@ -1,6 +1,6 @@
 {
-  "updated": "2026-12-12 00:48",
-  "latest": 61,
+  "updated": "2026-12-13 00:50",
+  "latest": 62,
   "hito": [
     "クリ",
     "ミル",
@@ -813,6 +813,19 @@
       "img": "../img/y0061.jpg",
       "koe": "../koe/y0061.mp3",
       "anime": "../annai/jinrui_y0061_720p.mp4",
+      "animeReady": false,
+      "poster": null
+    },
+    {
+      "y": 62,
+      "title": "62年目　ウラヨミの年",
+      "name": "ウラヨミの年",
+      "headline": "葉の裏で薬草を見分け、トリダマリの大漁、カエシイシの白い石は二つになった",
+      "date": "",
+      "page": "../nen/62/",
+      "img": "../img/y0062.jpg",
+      "koe": "../koe/y0062.mp3",
+      "anime": "../annai/jinrui_y0062_720p.mp4",
       "animeReady": false,
       "poster": null
     }
