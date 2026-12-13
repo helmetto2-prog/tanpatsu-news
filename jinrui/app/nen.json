@@ -1,6 +1,6 @@
 {
-  "updated": "2026-12-13 00:50",
-  "latest": 62,
+  "updated": "2026-12-14 00:50",
+  "latest": 63,
   "hito": [
     "クリ",
     "ミル",
@@ -20,7 +20,8 @@
     "コナ",
     "ツル",
     "ハヤ",
-    "ヤナ"
+    "ヤナ",
+    "アサギ"
   ],
   "years": [
     {
@@ -761,8 +762,8 @@
       "img": "../img/y0057.jpg",
       "koe": "../koe/y0057.mp3",
       "anime": "../annai/jinrui_y0057_720p.mp4",
-      "animeReady": false,
-      "poster": null
+      "animeReady": true,
+      "poster": "../annai/poster_y0057.jpg"
     },
     {
       "y": 58,
@@ -826,6 +827,19 @@
       "img": "../img/y0062.jpg",
       "koe": "../koe/y0062.mp3",
       "anime": "../annai/jinrui_y0062_720p.mp4",
+      "animeReady": false,
+      "poster": null
+    },
+    {
+      "y": 63,
+      "title": "63年目　シロヤネの年",
+      "name": "シロヤネの年",
+      "headline": "雨の三晩を火で守りぬき、峰の肩で谷の人とはじめて顔を合わせた",
+      "date": "",
+      "page": "../nen/63/",
+      "img": "../img/y0063.jpg",
+      "koe": "../koe/y0063.mp3",
+      "anime": "../annai/jinrui_y0063_720p.mp4",
       "animeReady": false,
       "poster": null
     }
