@@ -164,6 +164,23 @@ h1{font-size:clamp(2rem,8.4vw,2.9rem);margin:.05em 0 .1em}
 .rule .rt{margin:.15em 0;font-size:.97rem}
 .rule .rm{font-size:.84rem;color:var(--muted);margin:0}
 .rule.ended h3{color:var(--muted)}
+details.rule{margin:0;border-top:0;padding:6px 0}
+details.rule>summary{font-size:1rem}
+details.rule>summary h3{display:inline;font-size:1.06rem}
+.arama{margin:4px 0 6px;padding-left:1.2em}
+.arama li{margin:4px 0}
+.arama b{display:inline-block;margin-right:8px;font-size:.84rem;color:var(--fire-ink)}
+.suji{margin:12px 0 0;padding:10px 14px;border-radius:14px;background:var(--surface-2)}
+.suji h3{margin:0 0 .2em;font-size:1.06rem}
+details.suji{border-top:0;padding:6px 14px}
+.sjl{font-weight:400;font-size:.8rem;color:var(--muted)}
+.suji-st{margin:6px 0 0;padding-left:.2em;list-style:none}
+.suji-st li{margin:3px 0}
+.suji-st .yr{display:inline-block;min-width:4.6em;font-size:.8rem;color:var(--muted)}
+.suji-st li.kotoshi{font-weight:700}
+.stock-h{margin:28px 4px 6px}
+.stock-h h2{font-size:1.15rem;margin:0}
+details.older{margin-top:10px}
 .tl{list-style:none;margin:6px 0 0;padding:0 0 0 18px;border-left:3px solid var(--line)}
 .tl>li{position:relative;padding:4px 0 12px 10px}
 .tl>li::before{content:"";position:absolute;left:-27px;top:.65em;width:13px;height:13px;border-radius:50%;background:var(--surface);border:3px solid var(--clay)}
@@ -279,11 +296,13 @@ details.sec>summary h2::before{content:"";flex:none;width:12px;height:12px;borde
 </header>
 <main class="wrap">
 <nav aria-label="もくじ"><ul class="toc">
-<li><a href="#mura"><img src="img/toc/mura.svg" alt="" width="55" height="15"></a></li>
+<li><a href="#arama"><img src="img/toc/arama.svg" alt="" width="96" height="15"></a></li>
 <li><a href="#ten"><img src="img/toc/ten.svg" alt="" width="55" height="15"></a></li>
 <li><a href="#dekigoto"><img src="img/toc/dekigoto.svg" alt="" width="84" height="15"></a></li>
 <li><a href="#kaiwa"><img src="img/toc/kaiwa.svg" alt="" width="83" height="15"></a></li>
 <li><a href="#yoriai"><img src="img/toc/yoriai.svg" alt="" width="55" height="15"></a></li>
+<li><a href="#suji"><img src="img/toc/suji.svg" alt="" width="81" height="15"></a></li>
+<li><a href="#mura"><img src="img/toc/mura.svg" alt="" width="55" height="15"></a></li>
 <li><a href="#okite"><img src="img/toc/okite.svg" alt="" width="14" height="15"></a></li>
 <li><a href="#hatsumei"><img src="img/toc/hatsumei.svg" alt="" width="70" height="15"></a></li>
 <li><a href="#kotoba"><img src="img/toc/kotoba.svg" alt="" width="54" height="15"></a></li>
@@ -293,62 +312,18 @@ details.sec>summary h2::before{content:"";flex:none;width:12px;height:12px;borde
 <li><a href="#annai"><img src="img/toc/annai.svg" alt="" width="56" height="15"></a></li>
 <li><a href="#kuwashiku"><img src="img/toc/kuwashiku.svg" alt="" width="78" height="15"></a></li>
 </ul></nav>
-<section class="card" id="mura">
-<h2>いまの村</h2>
-<div class="stats">
-<div class="stat"><span class="k">年</span><span class="v">62年目</span><span class="s">冬の終わり</span></div>
-<div class="stat"><span class="k">人数</span><span class="v">7人</span><span class="s">年寄り3・大人3・若者0・子ども1</span></div>
-<div class="stat wide"><span class="k">時代</span><span class="v">縄文のはじめ（木の実をたくわえ、土の器で煮る暮らし）</span></div>
-<div class="stat wide"><span class="k">暮らし方</span><span class="v">季節で住む所を変える。春から秋は浜の小屋と丘を行き来し、冬は丘で火を囲む。食べ物は、その日にとった物を分けて食べるのが中心。秋には木の実を集めてネムリアナ（穴）にため、冬を越すようになった。しぶいカシの実は、くだいて湧き水にさらし（シブニゲ）、冬の蓄えにする。8年目からは、焼いた土の器グツで、しぶい実を煮てその日に食べる。9年目からは、草をまぜた土（ツバメツチ）で焼いたグツがいくつもあり、ネムリアナに入りきらない実もグツに入れてためる。10年目からは、大川の浅瀬の岩を通して、川上の人々とおくり物をやりとりしはじめた。11年目からは、せきや冷えには、薬草をグツで煮て飲む（ユゲグサ）。12年目からは、ウルが二そうになり、晴れた日にはハナの先で潮を見る。14年目からは、炉のそばの流木に毎晩刻み目をつけて、月を数える（ツキキザミ）。15年目からは、ササリボの先をカブレギの汁で固める（シルヅケ）。20年目からは、浜で食べた貝がらを一か所（カイヤマ）に捨てる。22年目からは、丘の湧き水のまわりを石で囲み（イシイズミ）、春のはじめの丸い月の夜には、<span class="hito">シイ</span>と<span class="hito">トチ</span>の眠る所に集まって歌い、思い出して笑う（ワライヨ）。23年目からは、湿地のはしのつる草の豆（ハジケマメ）を丘のはしに少しまいて育て、次の春にまく豆は食べずに残す。24年目からは、魚の群れが来た日は、木の棚（ホシダナ）にたくさん並べて干す。26年目からは、ハジケマメの大きい粒を選んで、次の春にまく分に残す（マメエリ）。27年目からは、カブレギの汁をうすく塗っては乾かすのをくり返し、ハネギを黒く光らせる（ヌリカサネ）。28年目からは、かぶれやひねった所は、ぬらした厚い葉（ヒヤシバ）で包む。29年目からは、浅瀬の岩をはさんで、川上の人と物の名を一つずつ交わす（ナカワシ）。30年目からは、夏の浜で、海の水をグツで煮つめて、しょっぱい白い粉（ナミノコ）を少し取る。31年目からは、岩場へ行くときは、厚い毛皮を足に巻いて縄でしばる（アシマキ）。32年目からは、川の水の低い日に、浅瀬のまん中の砂地で、川上の人と一つの火を囲む（ナカビ）。33年目からは、干した海草に海の水を何度もかけて、とてもしょっぱい水（カラミズ）を取ってから煮つめ、ナミノコを魚にすりこんで干す。ネムリアナのふちを川原の石で囲みはじめた。35年目からは、つるで編んだモドラズを川のよどみに沈めて魚をとり、入った小さい魚は川に返す。ネムリアナは三つとも、ふちを川原の石で囲んだ。36年目からは、大川の岸のアカガケから、二人で組んでヒイシを少しずつ取る。大風のあとの流木は、浜のスナカゲに組んで積み、乾かしてナミノコを煮るたきぎにする（ヨリギヤマ）。37年目からは、海の静かな日に、二そうのウルでトリシマへ渡って夜をこすことがある。島の夜は、島とハナで火を二つずつたいて無事を知らせる（ブジビ）。38年目からは、ぬれた土に縄を転がして筋（ナワメ）をつけてから、グツを焼く。年の終わりの寄り合いでは、川上で覚えた言葉をみんなに話す。39年目からは、アカガケの下の黄色い土をグツで焼いて赤い色（アカヤキ）を作る。大風の来そうな日は、ウルを丘のふもとへ上げて木の根にしばる。40年目からは、風のない日に長い波（ナガナミ）が寄せ、海鳥が丘の上をまわったら、三日のうちに大風が来ると見て、見た者はその日のうちにみんなに知らせ、クリの実を先に拾う。41年目からは、割れたグツのかけらを捨てずにためて、砕いて土にまぜ（カケマゼ）、長く乾かしてから焼くので、ひざより高い大きなグツも割れずに焼ける。秋には、西の谷（カタミダニ）で、かたいからの実（カタミ）を拾う。42年目からは、丘とナツユキの森のはしで、クリの木のまわりの細い木や草を払って日を当てる（ヒアテ）。浅瀬を渡ってきた若い犬ワタリも、ホエといっしょに村で暮らす。夏のハマモリは、<span class="hito">イソ</span>に代わって<span class="hito">ソヨ</span>と<span class="hito">オキ</span>がつとめる。スナカゲでは、みんなで大きな丸木をくりぬいてオオウルを作った。43年目からは、日かげで細くのびたクリの芽を、根の土ごと日の当たる南の坂へ移して植え（ウツシギ）、<span class="hito">ナツ</span>が坂のはしの自分のホリヤで芽の番をする。オオウルは入り江に浮かぶようになり、トリシマまで三度渡って試すことになった。44年目からは、オオウルを幅の広いかい（ヒロカイ）でこぎ、海の上ではクロミネの峰を目じるしに帰る向きを決める（ミネアテ）。オオウルで遠くへ出るときは、クロミネの峰が見えなくなる前に引き返す。45年目からは、海鳥が群れて飛びこむ所（トリダマリ）をオオウルで囲んで魚をとり、オオウルに積むのは、舟べりが水から手のひら一つ出ているところまでにする。ナカビでは、<span class="hito">ヨシ</span>のナエウタの言葉を手がかりに、川上の人と話す。46年目からは、アカガケの上のトオミイワから、川上の山すそのけむりを見る。川上の村へは、ナカビで<span class="hito">ヤナ</span>たちと日を決めてから行く。47年目からは、クリの実が落ちるころ、ナツユキの森の木のあいだに貝がらを結んだ縄（ナリナワ）を張り、夜は二人で番をしてイノシシを追う。48年目からは、南の風の三日あとに来るぬるい潮（ヌクシオ）の日を、ツキキザミにしるす。せきや熱の出た者は、治るまで炉のそばで休み、その人の仕事はほかの者が代わる。川上のカワネの年寄りたちが、水の低い夏にナカビの砂地まで下りてくることがある。50年目からは、ヌクシオの日を読んでツキキザミに刻むのは、<span class="hito">オキ</span>がつとめる。オオウルで南へ出ても、海の色の変わる筋（ヌクスジ）はこえない。カタミは、くぼみを彫った台の石（クボイシ）にのせて、たたき石でからを割る。51年目からは、トオミイワへは、アカガケの裏の林の木の根の道（ネノミチ）を、木から木へ張った縄（スガリナワ）につかまって登る。登る前に、先の者が縄を引いてたしかめる。52年目からは、川上の客をむかえる日は、ナカビの砂地からこちらの岸へ縄（ワタリナワ）を張り、丘のふもとで招く火（マネキビ）をたく。客が帰ったら縄ははずす。53年目からは、ナガナミを見たという知らせを聞いた日は、両はしに石を結んだ縄（オサエナワ）をホリヤの屋根にかける。54年目からは、遠くへ行く者は、帰る日までの晩の数だけ結び目を作った縄（カゾエナワ）を二本なって一本を丘に残し、行く者も丘の者も毎晩一つずつほどく。55年目からは、足をひねった者は、平たい木を二枚あてて縄でしばり（ソエギ）、はれがひくまでネノミチと岩場へは行かない。</span></div>
-</div>
-<h3>蓄え（食べ物）</h3>
-<div class="meter ok" role="img" aria-label="次の冬に要る量の100パーセント"><span style="width:100%"></span></div>
-<p>いまの食べ物の蓄え <b>49かご</b>／次の冬に要る量 <b>21かご</b>（7人×3かご）</p>
-<p class="small">この年の蓄え：年のはじめ 46かご → 秋に集めた量 24かご → 冬に食べた量 21かご → 残り 49かご。夏の大漁で、干し魚がいつもの年より多い。次の春にまくハジケマメ（大きい粒）は、食べ物とは別に袋二つ残し、<span class="hito">ナツ</span>が持つ。ナミノコは干し魚にすりこんで、少し減った。</p>
-<ul class="plain">
-<li><span class="amt">14かご</span><span class="nm">クリの実</span><span class="note">62年目は、いつもの年ほど落ちた。南の坂のウツシギした木からも拾った</span></li>
-<li><span class="amt">5かご</span><span class="nm">シブニゲしたカシの実</span></li>
-<li><span class="amt">5かご</span><span class="nm">カタミ（かたいからの木の実）</span><span class="note"><span class="hito">ミル</span>と<span class="hito">コイシ</span>がカタミダニをまわって拾った。クボイシにのせて、たたき石でからを割って食べる</span></li>
-<li><span class="amt">4かご</span><span class="nm">カチガイ（干した貝の身）</span><span class="note">掟のとおり、ネムリアナがからになってから開ける</span></li>
-<li><span class="amt">4かご</span><span class="nm">ホシモ（干した海草）</span></li>
-<li><span class="amt">6かご</span><span class="nm">干し肉と干し魚</span><span class="note">62年目の夏、トリダマリの大漁で、ホシダナにいっぱい干した</span></li>
-<li><span class="amt">5かご</span><span class="nm">ナミノコをすりこんだ干し魚</span><span class="note">大漁の魚に、<span class="hito">ソヨ</span>と<span class="hito">ミル</span>がすりこんだ</span></li>
-<li><span class="amt">3かご</span><span class="nm">ケムダナでいぶした魚</span><span class="note">掟のとおり、冬の終わりのために残した</span></li>
-<li><span class="amt">3かご</span><span class="nm">食べるハジケマメ（小さい粒）</span></li>
-<li class="nonfood"><span class="amt">2袋</span><span class="nm">まくハジケマメ（大きい粒）</span><span class="note">次の春にまく豆。<span class="hito">ナツ</span>が持つ</span></li>
-<li class="nonfood"><span class="amt">2つつみ</span><span class="nm">ナミノコ（しょっぱい白い粉）</span><span class="note">大漁の魚にすりこんで、少し減った</span></li>
-<li class="nonfood"><span class="amt">7たば</span><span class="nm">ウラヨミで分けた薬草の束</span><span class="note">62年目に<span class="hito">ソヨ</span>が葉の裏で見分け、<span class="hito">コイシ</span>の結び目のひもで種類ごとにしばった。丘の大きい小屋の梁につるしてある。<span class="hito">ソヨ</span>が持つ</span></li>
-<li class="nonfood"><span class="amt">1かご</span><span class="nm">ヒイシ（赤い小石と赤い土）</span><span class="note">アカヤキがあるので、とっておく。<span class="hito">ミル</span>が持つ</span></li>
-<li class="nonfood"><span class="amt">1つつみ</span><span class="nm">アカヤキ（焼いて赤くした土）</span><span class="note"><span class="hito">ミル</span>が持つ</span></li>
-<li class="nonfood"><span class="amt">2かご</span><span class="nm">グツのかけら</span><span class="note">掟のとおり、丘の大きい小屋にためて、カケマゼに使う</span></li>
-<li class="nonfood"><span class="amt">2つ</span><span class="nm">モドラズ</span><span class="note">流れてきたかごと、<span class="hito">コナ</span>と<span class="hito">アケビ</span>が編んだかご</span></li>
-<li class="nonfood"><span class="amt">6本</span><span class="nm">ナリナワ</span><span class="note">冬は丘の大きい小屋の梁にかけておく。<span class="hito">コイシ</span>がなった</span></li>
-<li class="nonfood"><span class="amt">3本</span><span class="nm">スガリナワ</span><span class="note">ネノミチの急な所に、木から木へ張ってある。<span class="hito">コイシ</span>がなった</span></li>
-<li class="nonfood"><span class="amt">1本</span><span class="nm">ワタリナワ</span><span class="note">掟のとおり、客が帰ったらはずして、丘の大きい小屋の梁にかけてある。<span class="hito">コイシ</span>がなった</span></li>
-<li class="nonfood"><span class="amt">4本</span><span class="nm">オサエナワ</span><span class="note">両はしに石を結んである。ふだんは丘の大きい小屋の梁にかけ、ナガナミを見た日にホリヤの屋根にかける。<span class="hito">コイシ</span>がなった</span></li>
-<li class="nonfood"><span class="amt">2本</span><span class="nm">カゾエナワ</span><span class="note">60年目の夏、<span class="hito">ナツ</span>がなった。62年目の夏も峰へ持っていった。今は丘の大きい小屋の梁にかけてある</span></li>
-<li class="nonfood"><span class="amt">1かご</span><span class="nm">川上でもらった黒く光る石</span><span class="note">カワネの年寄りたちからのお返し。<span class="hito">コナ</span>、<span class="hito">ツル</span>と受けつぎ、今は長老<span class="hito">クリ</span>が持つ</span></li>
-<li class="nonfood"><span class="amt">6つ</span><span class="nm">クロスナザワの黒い石</span><span class="note">54年目に<span class="hito">ナツ</span>と<span class="hito">クリ</span>が一つずつ拾い、56年目の峰の帰りに四つ足した。大きなホリヤの炉ばたに並べてある</span></li>
-<li class="nonfood"><span class="amt">1つ</span><span class="nm">峰の上の小さな黒い石</span><span class="note">56年目の夏の終わり、<span class="hito">ナツ</span>がクロミネの峰の上で拾った。59年目の春から、長老<span class="hito">コナ</span>のゆるしで、<span class="hito">ツナ</span>が持っている</span></li>
-<li class="nonfood"><span class="amt">1本</span><span class="nm"><span class="hito">コナ</span>の杖</span><span class="note"><span class="hito">コナ</span>が東の森で切った杖。58年目の夏、峰へ行く<span class="hito">クリ</span>にわたした。<span class="hito">コナ</span>が受けとらなかったので、今も<span class="hito">クリ</span>が持っている</span></li>
-<li class="nonfood"><span class="amt">1枚</span><span class="nm">カワネのアシのござ</span><span class="note">49年目の夏、カワネの年寄りたちがナカビに置いたおくり物。大きなホリヤに敷いてある。52年目の夏、年寄りたちがこの上に座った</span></li>
-<li class="nonfood"><span class="amt">15つ</span><span class="nm">青い小石</span><span class="note">ヌクシオの浜で拾った。<span class="hito">ミル</span>のホリヤのスエグツに入れてあり、ワライヨの夜は<span class="hito">ミル</span>が首にかける</span></li>
-<li class="nonfood"><span class="amt">1つ</span><span class="nm">クボイシ（くぼみを彫った台の石）</span><span class="note"><span class="hito">ナツ</span>が彫った。大きなホリヤの炉ばたに置いてある</span></li>
-<li class="nonfood"><span class="amt">30たば</span><span class="nm">たきぎ</span><span class="note">丘の分。浜のヨリギヤマにも流木がある</span></li>
+<section class="card" id="arama">
+<h2>今年のあらまし</h2>
+<ul class="arama">
+<li><b>天の答え</b><span class="badge t-hint">ヒント</span> 葉は裏を見れば見分けられる、という手がかりが<span class="hito">ソヨ</span>に届いた</li>
+<li><b>今年の場面</b><a href="#kaiwa">葉の裏・トリダマリの大漁・二つの白い石</a></li>
+<li>発明・発見：葉の裏で薬草を見分け、結び目の数を変えたひもで種類ごとに束ねる</li>
+<li>ことば：ウラヨミ</li>
+<li>掟：「カエシイシで谷の人を待つときは、石のそばで火をたき、こちらからは谷へ下りない」</li>
+<li><b>今年の願い</b><a href="#yoriai">「次の夏の終わり、カエシイシでたく火のけむりに、谷の人が気づいてくれますように」</a></li>
+<li><b>うごいたすじ</b><a href="#suji-s01">食べ物をためる工夫</a>、<a href="#suji-s03">海へ出る（ウルと島）</a>、<a href="#suji-s06">カエシイシのやり取り（峰の向こうの人）</a>、<a href="#suji-s07">薬草と手当て</a>、<a href="#suji-s10">数える・しるす</a></li>
 </ul>
-<p class="small">1かご＝1人がおよそ1か月食べられる量（食べ物だけ数える。たきぎは別）。冬（3か月）を越すには「人数×3かご」がいる。</p>
-<h3>住まい（9）</h3>
-<ul class="plain">
-<li><span class="nm">丘の大きい小屋</span><span class="note">木の枝を組み、草と木の皮をかぶせた小屋。床は地面のまま<br>住む人：いまはだれも住んでいない<br>まん中に炉がある。6年目に大きなホリヤができてからは、かごや道具を置く物置と、夏の寝床にしている。16年目の冬からは、梁にカチガイのかごを高くつるしている。24年目からは、<span class="hito">ヨシ</span>が縄をなう仕事場もここに移した。34年目からは、カブレギの汁を塗った物を、乾くまで梁につるしている</span></li>
-<li><span class="nm">丘の小さい小屋</span><span class="note">大きい小屋と同じ作り。少し小さい<br>住む人：いまはだれも住んでいない<br><span class="hito">ヨシ</span>が建てた。6年目からは<span class="hito">ヨシ</span>の縄の仕事場だったが、24年目の春、<span class="hito">ヨシ</span>と<span class="hito">カシ</span>が屋根をふき直し、連れ合いになった<span class="hito">コナ</span>と<span class="hito">ツル</span>の住まいになった。<span class="hito">ヨシ</span>が編んだ新しい寝ござが敷いてある</span></li>
-<li><span class="nm">浜の小屋</span><span class="note">浜の高い所に柱をひざより深く埋め、草の屋根の上に土と草の根をのせた（オモヤネ）小屋。夏だけ使う<br>住む人：いまはだれも住んでいない<br>3年目の夏から41年目まで、<span class="hito">イソ</span>が一人で寝起きして浜を守った（ハマモリ）。42年目の夏からは、<span class="hito">ソヨ</span>と<span class="hito">オキ</span>が二人で守る。毎朝たき火の煙を上げて、丘に無事を知らせる。16年目からは、梁にカチガイのかごをつるして干す。16年目までは大風のたびに屋根が飛んだが、17年目の夏に建て直してオモヤネをのせ、秋の強い風にも飛ばなくなった。25年目の秋から、ハナの浜に流れ着いた幅の広い木のかいを梁にかけている。52年目の夏は、<span class="hito">オキ</span>が一人で守った</span></li>
-<li><span class="nm">ホリヤ（丘の掘った小屋）</span><span class="note">ひざの深さに丸く掘った床に、倒れた木と細い木の柱を立て、草と木の皮の屋根をかけた小屋。まん中に炉<br>住む人：いまはだれも住んでいない<br>4年目の秋に建てた試しの小屋。風が入らず、炉の火がゆれない。11年目の秋、<span class="hito">カシ</span>が倒れた木から柱を一本足し、屋根をふき直して、<span class="hito">ホムラ</span>と<span class="hito">イソ</span>が二人で暮らしはじめた。16年目の大風の夜に<span class="hito">ソヨ</span>が、17年目の秋の終わりに<span class="hito">オキ</span>が、ここで生まれた。薬草は丘の大きい小屋で干す</span></li>
-<li><span class="nm">大きなホリヤ</span><span class="note">ひざより深く丸く掘った床に、ケヤキの太い柱を四本立て、草と木の皮の屋根をかけた小屋。まん中に炉<br>住む人：<span class="hito">クリ</span><br>6年目の春、大風で倒れたケヤキをヒカリオノで切った柱で建てた。みんなが入れる。冬もすきま風が入らない。25年目の夏から、炉の真上に細い木の棚（ケムダナ）を組み、乾いた魚をいぶしている</span></li>
-<li><span class="nm">ハマホリヤ（スナカゲの浜のホリヤ）</span><span class="note">浜の小屋のうしろの砂山の南のかげに、ひざの深さに掘った床。かべに流木とヨシの束を立て並べ、流木の柱に草の屋根をかけて、上にオモヤネをのせた小屋。まん中に炉<br>住む人：いまはだれも住んでいない<br>20年目の夏に建てた。冬のはじめに、<span class="hito">ナギ</span>と<span class="hito">イソ</span>が十夜すごした。北風の夜も炉の火はゆれなかった。21年目の春、砂山の丘の側のくぼ地にシミアナができ、その冬は<span class="hito">イソ</span>と<span class="hito">ホムラ</span>と<span class="hito">ソヨ</span>と<span class="hito">オキ</span>が、シミアナの水をくんで冬じゅう暮らした</span></li>
-<li><span class="nm"><span class="hito">コイシ</span>のホリヤ</span><span class="note">大きなホリヤのとなりに、ひざの深さに丸く掘った小さな床。細い木の柱を縄でしばり、草と木の皮の屋根をかけた小屋。まん中に炉<br>住む人：<span class="hito">コイシ</span>・<span class="hito">ソヨ</span>・<span class="hito">ツナ</span><br>30年目の秋の終わり、<span class="hito">コイシ</span>が一人で暮らすために建てた。柱をしばる縄は、みんな<span class="hito">コイシ</span>が自分でなった。<span class="hito">カシ</span>が杖で柱の場所を指し、<span class="hito">ヨシ</span>が結び目を確かめた。夜は犬のホエもここで眠る。53年目の冬のはじめ、<span class="hito">ソヨ</span>と<span class="hito">コイシ</span>の子<span class="hito">ツナ</span>がここで生まれた。大風の夜も、オサエナワをかけた屋根は動かなかった</span></li>
-<li><span class="nm"><span class="hito">ナツ</span>のホリヤ（南の坂の小さなホリヤ）</span><span class="note">床を掘り下げた小さな小屋<br>住む人：<span class="hito">ナツ</span><br>43年目の夏、<span class="hito">ナツ</span>が丘の南の坂のはしに建てた。ウツシギしたクリの芽を、シカから守るため。<span class="hito">コナ</span>と柱の穴を掘り、<span class="hito">コイシ</span>のなった縄で柱をしばった。毎朝けむりを上げて、丘に無事を知らせる。夜は犬のワタリが番に通う。53年目の秋の大風で屋根が半分飛び、<span class="hito">ナツ</span>と<span class="hito">オキ</span>が二人でふき直して、オサエナワをかけた</span></li>
-<li><span class="nm"><span class="hito">ミル</span>のホリヤ</span><span class="note">大きなホリヤのとなりに、ひざの深さに丸く掘った小さな床。細い木の柱を縄でしばり、草と木の皮の屋根をかけた小屋。まん中に炉。床のはしに、グツを据える丸い穴がいくつもある<br>住む人：<span class="hito">ミル</span>・<span class="hito">オキ</span><br>49年目の秋の終わり、<span class="hito">ミル</span>が一人で暮らすために掘った。<span class="hito">オキ</span>が土を運び、<span class="hito">コイシ</span>が柱を縄でしばった。大きなグツは床の穴に首まで埋めて据えてある（スエグツ）。冬のなかばの小さなツチブルイでも、一つも倒れなかった。55年目の春のワライヨの次の日から、連れ合いになった<span class="hito">オキ</span>もここで暮らす</span></li>
-</ul>
+<p class="small">くわしくは下の「天の答え」「今年の出来事」から。これまでの話は「出来事のすじ」と、いちばん下のたたんだ欄にあります。</p>
 </section>
 <section class="card" id="ten">
 <h2>天の答え</h2>
@@ -371,11 +346,6 @@ details.sec>summary h2::before{content:"";flex:none;width:12px;height:12px;borde
 <div class="season s-summer"><span class="sn" data-t="夏" aria-hidden="true"></span><h3 class="sr">夏</h3><p>夏、ぬるい潮のあと、入り江の外で海鳥がいくつも群れて海に飛びこみました。<span class="hito">オキ</span>と<span class="hito">ナツ</span>がオオウルでトリダマリを囲むと、網を上げるたびに魚がはねました。<span class="hito">オキ</span>は、舟べりが水から手のひら一つ出たところで、もう積まないと言い、オオウルは浜と群れのあいだを四度行き来しました。浜のホシダナは魚でいっぱいになり、<span class="hito">ソヨ</span>と<span class="hito">ミル</span>はナミノコをすりこんで、食べる分より多く干しました。</p></div>
 <div class="season s-autumn"><span class="sn" data-t="秋" aria-hidden="true"></span><h3 class="sr">秋</h3><p>夏の終わり、<span class="hito">ナツ</span>と<span class="hito">オキ</span>は<span class="hito">ハヤ</span>とミネスジを登りました。カエシイシでは、ホシモの包みがなくなり、白い石のとなりに、もう一つ白い石が並んでいました。二人は大漁の干し魚を一つつみ置き、白い石を見ながら長いあいだ話しました。秋、クリの木の実はいつもの年ほど落ち、<span class="hito">ミル</span>と<span class="hito">コイシ</span>はカタミダニをまわりました。<span class="hito">ソヨ</span>はウラヨミで分けた薬草を、ひもの結び目ごとに丘の大きい小屋の梁につるしました。</p></div>
 <div class="season s-winter"><span class="sn" data-t="冬" aria-hidden="true"></span><h3 class="sr">冬</h3><p>冬、縄をなう手のひらがこすれて赤くなった<span class="hito">コイシ</span>に、<span class="hito">ソヨ</span>はウラヨミで選んだヒヤシバを巻きました。<span class="hito">コイシ</span>は五十五の冬をむかえ、太いまゆげに白い毛がまじりはじめました。<span class="hito">ツナ</span>はその手をのぞきこんで、葉の裏を一枚ずつ当てっこしました。冬の終わり、<span class="hito">コイシ</span>は蓄えを数え、四十九かごと言いました。</p></div>
-<div class="newbox"><h3>今年あたらしく生まれた物・変わったこと</h3><ul>
-<li>発明・発見：葉の裏で薬草を見分け、結び目の数を変えたひもで種類ごとに束ねる</li>
-<li>ことば：ウラヨミ</li>
-<li>掟：「カエシイシで谷の人を待つときは、石のそばで火をたき、こちらからは谷へ下りない」</li>
-</ul></div>
 </section>
 <section class="card fold" id="kaiwa">
 <details class="sec" open><summary><h2>大事な会話と心の中</h2> <span class="kotoshi-mk" data-t="今年＋5" aria-hidden="true"></span></summary>
@@ -448,330 +418,575 @@ details.sec>summary h2::before{content:"";flex:none;width:12px;height:12px;borde
 <p class="small">願いは、たき火の煙にのせて天に届けました。天の答えは、次の年のはじめに届きます。</p>
 </div>
 </section>
+<section class="card" id="suji">
+<h2>出来事のすじ</h2>
+<p class="small">村の出来事を、まとまりごとに古い順で読めます。今年うごいたすじが上です。</p>
+<div class="suji" id="suji-s01">
+<h3>食べ物をためる工夫 <span class="badge new">今年</span></h3>
+<p class="small">冬におなかをすかせないために、木の実を穴にため、しぶい実をさらし、魚や貝を干していぶし、豆をまいてきた。</p>
+<details><summary>はじめから読む（13）</summary><ol class="suji-st">
+<li><span class="yr">1年目</span>クリの森ナツユキを見つけ、穴ネムリアナに木の実をためて冬を越した</li>
+<li><span class="yr">2年目</span>しぶい実を湧き水にさらすシブニゲで、カシの実が食べられるように</li>
+<li><span class="yr">8年目</span>雪の降らない冬に、蓄えの掟を変えた</li>
+<li><span class="yr">16年目</span>春のための干し貝カチガイができた</li>
+<li><span class="yr">18年目</span>流れ着いたかごの干した海草ホシモで、二年続きの不作の冬を越した</li>
+<li><span class="yr">19年目</span>石のふたのネムリアナ。犬のホエが夜の穴を守った</li>
+<li><span class="yr">23年目</span>はじける豆を見つけて丘のはしにまき、次の春の種を残した</li>
+<li><span class="yr">24年目</span>魚を干す木の棚ホシダナ。嵐でクリの実が落ちた</li>
+<li><span class="yr">25年目</span>炉の上でいぶすケムダナで、魚が春までもつと分かった</li>
+<li><span class="yr">26年目</span>冷たい夏の不作。大きい豆をまく分に選ぶマメエリ</li>
+<li><span class="yr">30年目</span>グツで海の水を煮つめ、しょっぱい白い粉ナミノコを取った</li>
+<li><span class="yr">33年目</span>干した海草からカラミズを取り、たきぎ少しでナミノコを煮た</li>
+<li><span class="yr">42年目</span>クリの木に日を当てるヒアテで、木が実った</li>
+</ol></details>
+<ol class="suji-st">
+<li><span class="yr">43年目</span>日かげのクリの芽を日なたへ移すウツシギ</li>
+<li><span class="yr">50年目</span>くぼみを彫った台の石クボイシで、カタミを割る</li>
+<li class="kotoshi"><span class="yr">62年目</span>トリダマリの大漁で、ナミノコをすりこんだ干し魚をいつもより多く干した <span class="badge new">今年</span></li>
+</ol>
+</div>
+<div class="suji" id="suji-s03">
+<h3>海へ出る（ウルと島） <span class="badge new">今年</span></h3>
+<p class="small">流木から舟ウルが生まれ、二つ目のウル、オオウルと大きくなった。島トリシマへ渡り、遠い海の様子も分かってきた。</p>
+<details><summary>はじめから読む（12）</summary><ol class="suji-st">
+<li><span class="yr">3年目</span>うつろな流木が浜に流れ着いた</li>
+<li><span class="yr">6年目</span>焦がして削った舟ウルが浅瀬に浮かび、大漁の夏</li>
+<li><span class="yr">12年目</span>ハナの先に海の川ウミカワ。二人でこぐ二つ目のウル</li>
+<li><span class="yr">13年目</span>二そうのウルで、はじめて島トリシマへ</li>
+<li><span class="yr">17年目</span>土をのせた浜の小屋の屋根オモヤネ。東の海辺にけむり</li>
+<li><span class="yr">20年目</span>砂山のかげスナカゲに浜のホリヤを建てた</li>
+<li><span class="yr">24年目</span>ハナの先から遠い陸が見えた。魚は山ほどとれた</li>
+<li><span class="yr">37年目</span>ツバメに島の道を教わり、はじめてトリシマで夜をこした</li>
+<li><span class="yr">42年目</span><span class="hito">イソ</span>がかくしていた大きなウルが見つかった</li>
+<li><span class="yr">43年目</span>五人が乗れるオオウルが入り江に浮かんだ</li>
+<li><span class="yr">44年目</span>オオウルがトリシマへ三度渡り、クロミネを目じるしに帰った</li>
+<li><span class="yr">45年目</span>オオウルでトリダマリの大漁</li>
+</ol></details>
+<ol class="suji-st">
+<li><span class="yr">48年目</span><span class="hito">イソ</span>の青い小石は、ぬるい潮ヌクシオから来たと分かった</li>
+<li><span class="yr">50年目</span>オオウルで南へ。ヌクスジの手前で、<span class="hito">オキ</span>が引き返すと決めた</li>
+<li class="kotoshi"><span class="yr">62年目</span>オオウルでトリダマリを囲み、大漁。浜と群れを四度行き来した <span class="badge new">今年</span></li>
+</ol>
+</div>
+<div class="suji" id="suji-s06">
+<h3>カエシイシのやり取り（峰の向こうの人） <span class="badge new">今年</span></h3>
+<p class="small">流れ着いた白い皮の袋を、峰の岩カエシイシに返したことから、会ったことのない谷の人との、物を置き合うやり取りが続いている。</p>
+<details><summary>はじめから読む（3）</summary><ol class="suji-st">
+<li><span class="yr">57年目</span>ナカビに白い皮の袋が流れ着いた</li>
+<li><span class="yr">58年目</span><span class="hito">クリ</span>が峰へ袋を返し、シロハダダニのけむりを見た</li>
+<li><span class="yr">59年目</span>袋はなくなり、かわりに峰の赤い実ミネアカの包みが置いてあった</li>
+</ol></details>
+<ol class="suji-st">
+<li><span class="yr">60年目</span>ミネアカの種をまいた</li>
+<li><span class="yr">61年目</span>ミネアカの芽が、落ち葉の下で二つ冬をこえた</li>
+<li class="kotoshi"><span class="yr">62年目</span>カエシイシの白い石が、二つになった <span class="badge new">今年</span></li>
+</ol>
+</div>
+<div class="suji" id="suji-s07">
+<h3>薬草と手当て <span class="badge new">今年</span></h3>
+<p class="small"><span class="hito">シイ</span>ばあの薬草の袋は、<span class="hito">ツル</span>から<span class="hito">ソヨ</span>へと受けつがれた。けがや病の手当ての工夫も、一つずつ増えてきた。</p>
+<details><summary>はじめから読む（5）</summary><ol class="suji-st">
+<li><span class="yr">7年目</span>薬草の弟子入り</li>
+<li><span class="yr">11年目</span>グツで煮た薬草ユゲグサで、せきの子が走った</li>
+<li><span class="yr">13年目</span><span class="hito">ツル</span>が、<span class="hito">シイ</span>ばあの薬草の袋を受けついだ</li>
+<li><span class="yr">16年目</span><span class="hito">ソヨ</span>が生まれた大風の夜。取り上げを習いたい人が出た</li>
+<li><span class="yr">28年目</span>足をひねった<span class="hito">カシ</span>を、二本の木と縄ハコビアミで運んだ</li>
+</ol></details>
+<ol class="suji-st">
+<li><span class="yr">31年目</span><span class="hito">カシ</span>じいの毛皮で、足に巻くアシマキを作った</li>
+<li><span class="yr">55年目</span>ひねった足首を平たい木ソエギでしばって治した</li>
+<li class="kotoshi"><span class="yr">62年目</span>葉の裏で薬草を見分けるウラヨミ。結び目のひもで種類ごとに束ねた <span class="badge new">今年</span></li>
+</ol>
+</div>
+<div class="suji" id="suji-s10">
+<h3>数える・しるす <span class="badge new">今年</span></h3>
+<p class="small">大きな石で数えることから始まり、月を刻む棒、結び目の縄と、日や数をしるす道具が生まれた。</p>
+<details><summary>はじめから読む（2）</summary><ol class="suji-st">
+<li><span class="yr">1年目</span>オオイシで数えた</li>
+<li><span class="yr">14年目</span>月を刻む棒ツキキザミができた</li>
+</ol></details>
+<ol class="suji-st">
+<li><span class="yr">50年目</span><span class="hito">オキ</span>がツキキザミをわたした</li>
+<li><span class="yr">54年目</span>帰る日までの晩の数を結ぶ縄カゾエナワ</li>
+<li class="kotoshi"><span class="yr">62年目</span><span class="hito">コイシ</span>が、結び目の数を変えたひもで薬草の束をしばった <span class="badge new">今年</span></li>
+</ol>
+</div>
+<details class="suji-more"><summary>ほかのすじ（6）</summary>
+<details class="suji" id="suji-s11"><summary>生まれた子・見送った人<span class="sjl">（いちばん新しいのは61年目）</span></summary>
+<p class="small">村の人は生まれ、育ち、連れ合いになり、静かに眠っていく。長老の役も、順に受けつがれてきた。</p>
+<ol class="suji-st">
+<li><span class="yr">6年目</span>大漁の夏に、<span class="hito">ミル</span>が生まれた</li>
+<li><span class="yr">7年目</span>長老<span class="hito">トチ</span>が<span class="hito">コイシ</span>に名をつけて、静かに眠った</li>
+<li><span class="yr">16年目</span>大風の夜に、<span class="hito">ソヨ</span>が生まれた</li>
+<li><span class="yr">21年目</span>秋の終わりに、長老<span class="hito">シイ</span>を見送った</li>
+<li><span class="yr">22年目</span>眠る所に咲いた花の夜ワライヨ。毎年集まる掟を決めた</li>
+<li><span class="yr">25年目</span><span class="hito">ナツ</span>が生まれた</li>
+<li><span class="yr">29年目</span>秋の終わりに、<span class="hito">ナギ</span>が静かに眠った</li>
+<li><span class="yr">31年目</span>秋の終わりに、<span class="hito">カシ</span>が静かに眠った</li>
+<li><span class="yr">32年目</span>秋の終わりに、<span class="hito">ヨシ</span>が静かに眠った</li>
+<li><span class="yr">40年目</span>長老<span class="hito">アケビ</span>を見送った</li>
+<li><span class="yr">46年目</span>長老<span class="hito">ホムラ</span>が眠り、<span class="hito">コナ</span>が長老に</li>
+<li><span class="yr">47年目</span><span class="hito">ソヨ</span>と<span class="hito">コイシ</span>が連れ合いに。<span class="hito">イソ</span>が眠った</li>
+<li><span class="yr">53年目</span>冬に、<span class="hito">ソヨ</span>と<span class="hito">コイシ</span>の子<span class="hito">ツナ</span>が生まれた</li>
+<li><span class="yr">55年目</span>雲の下のワライヨで、<span class="hito">オキ</span>と<span class="hito">ミル</span>が連れ合いに</li>
+<li><span class="yr">60年目</span>長老<span class="hito">コナ</span>が静かに眠り、<span class="hito">ツル</span>が長老に</li>
+<li><span class="yr">61年目</span><span class="hito">ツル</span>が眠り、<span class="hito">クリ</span>が長老に</li>
+</ol></details>
+<details class="suji" id="suji-s05"><summary>峰を越える<span class="sjl">（いちばん新しいのは58年目）</span></summary>
+<p class="small">黒い石の取れる峰クロミネを、ずっと遠くから目じるしにしてきた。道を作り、縄を張り、とうとう峰の上に立った。</p>
+<ol class="suji-st">
+<li><span class="yr">15年目</span>黒い石の取れる峰クロミネが分かった</li>
+<li><span class="yr">44年目</span>オオウルの帰り道、クロミネの峰を目じるしにした</li>
+<li><span class="yr">51年目</span>シカの足あとをたどり、トオミイワへ登る道ネノミチができた</li>
+<li><span class="yr">53年目</span>峰への筋ミネスジが分かった</li>
+<li><span class="yr">54年目</span>ミネスジを三日登り、黒い石の沢クロスナザワを見つけて、峰の手前で引き返した</li>
+<li><span class="yr">56年目</span>雪の遅い夏を待ちぬき、<span class="hito">ナツ</span>と<span class="hito">クリ</span>がクロミネの峰の上に立った</li>
+<li><span class="yr">58年目</span><span class="hito">クリ</span>が<span class="hito">コナ</span>の杖を持って峰へ行き、峰の向こうにけむりを見た</li>
+</ol></details>
+<details class="suji" id="suji-s04"><summary>川上の人々（カワネ）とのつきあい<span class="sjl">（いちばん新しいのは57年目）</span></summary>
+<p class="small">浅瀬の岩に物を置いて下がることから始まり、言葉を交わし、たがいの村を行き来するまでになった。</p>
+<ol class="suji-st">
+<li><span class="yr">10年目</span>浅瀬の岩で、川上の人々とはじめて会った</li>
+<li><span class="yr">11年目</span>グツで煮た薬草が岩を渡り、せきの子が走った</li>
+<li><span class="yr">29年目</span><span class="hito">クリ</span>が浅瀬で、川上の若者と物の名を交わした</li>
+<li><span class="yr">32年目</span>浅瀬のまん中の砂地ナカビで、<span class="hito">クリ</span>と<span class="hito">ハヤ</span>が一つの火を囲んだ</li>
+<li><span class="yr">35年目</span>川上から流れてきたかごをまねて、モドラズを編んだ</li>
+<li><span class="yr">38年目</span><span class="hito">ヨシ</span>の石の片われが届いた</li>
+<li><span class="yr">45年目</span>父<span class="hito">ヨシ</span>の歌ナエウタで、<span class="hito">ヤナ</span>と話せた</li>
+<li><span class="yr">46年目</span><span class="hito">ミル</span>がトオミイワから川上のけむりを見た</li>
+<li><span class="yr">48年目</span><span class="hito">クリ</span>と<span class="hito">ミル</span>が、父<span class="hito">ヨシ</span>の村カワネへ</li>
+<li><span class="yr">49年目</span>カワネの年寄りたちがナカビへ来た</li>
+<li><span class="yr">52年目</span>浅瀬に縄ワタリナワを張って、カワネの年寄りたちを丘へ招いた</li>
+<li><span class="yr">57年目</span><span class="hito">クリ</span>は、足をひねった<span class="hito">ハヤ</span>のそばにいた</li>
+</ol></details>
+<details class="suji" id="suji-s08"><summary>住まいと大風<span class="sjl">（いちばん新しいのは53年目）</span></summary>
+<p class="small">風の来ない穴から掘った小屋ホリヤが生まれた。大風にたえる工夫と、水の場所が、村の暮らしを支えてきた。</p>
+<ol class="suji-st">
+<li><span class="yr">4年目</span>風の来ない穴から、掘った小屋ホリヤが生まれた</li>
+<li><span class="yr">5年目</span>みがいた石のおのヒカリオノ。大風の夜もホリヤは静かだった</li>
+<li><span class="yr">20年目</span>浜のホリヤ・ハマホリヤと、貝がらを捨てるカイヤマ</li>
+<li><span class="yr">21年目</span>砂山のくぼ地に飲める水シミアナを見つけた</li>
+<li><span class="yr">22年目</span>湧き水を石で囲んだイシイズミ</li>
+<li><span class="yr">30年目</span><span class="hito">コイシ</span>が自分のホリヤを建てた</li>
+<li><span class="yr">36年目</span>大風のあとの流木を積むヨリギヤマ</li>
+<li><span class="yr">39年目</span>三日の大風にたえた</li>
+<li><span class="yr">40年目</span>大風を三日前に知るしるしナガナミを覚えた</li>
+<li><span class="yr">49年目</span>ツチブルイのあと、<span class="hito">ミル</span>がひとり立ち</li>
+<li><span class="yr">53年目</span>大風の秋に、縄オサエナワで屋根をおさえた</li>
+</ol></details>
+<details class="suji" id="suji-s02"><summary>土の器グツ<span class="sjl">（いちばん新しいのは49年目）</span></summary>
+<p class="small">灰から出た土の鳥から、焼いた土の器グツが生まれた。割れないように、大きく、きれいにと、少しずつ工夫が重なった。</p>
+<ol class="suji-st">
+<li><span class="yr">8年目</span>焼いた土の器グツが、一つだけ割れずに残った</li>
+<li><span class="yr">9年目</span>ツバメの巣をまねて草をまぜたツバメツチで、割れないグツがそろった</li>
+<li><span class="yr">11年目</span>グツで薬草を煮るユゲグサ</li>
+<li><span class="yr">30年目</span>グツで海の水を煮つめてナミノコを取った</li>
+<li><span class="yr">34年目</span>赤い小石ヒイシで、グツのふちに赤い線を引いた</li>
+<li><span class="yr">38年目</span>ぬれた土に縄を転がすナワメで、グツに筋をつけた</li>
+<li><span class="yr">39年目</span>黄色い土を焼いて、赤い色アカヤキを作った</li>
+<li><span class="yr">40年目</span>大きなグツが割れた。赤い細い縄アカヨリ</li>
+<li><span class="yr">41年目</span>割れたかけらを砕いてまぜるカケマゼで、大きなグツを焼いた</li>
+<li><span class="yr">49年目</span>大きなグツを床の穴に据えるスエグツ</li>
+</ol></details>
+<details class="suji" id="suji-s09"><summary>狩りと道具<span class="sjl">（いちばん新しいのは47年目）</span></summary>
+<p class="small">はね返る木ハネギ、黒い石の先のササリボ、汁で先をとめるシルヅケ。狩りの道具と、森を守る工夫が育ってきた。</p>
+<ol class="suji-st">
+<li><span class="yr">3年目</span><span class="hito">カシ</span>と<span class="hito">ヨシ</span>が、はね返る木ハネギを作った</li>
+<li><span class="yr">7年目</span>草の縄の手網クモスで、魚をすくった</li>
+<li><span class="yr">10年目</span>黒い石の先をつけた棒ササリボが飛んだ</li>
+<li><span class="yr">15年目</span>カブレギの汁で先をとめるシルヅケ</li>
+<li><span class="yr">19年目</span>東の入り浜から、犬のホエがついて来た</li>
+<li><span class="yr">27年目</span>汁を塗り重ねるヌリカサネで、ハネギを黒く光らせた</li>
+<li><span class="yr">47年目</span>貝がらの鳴る縄ナリナワで、森を守った</li>
+</ol></details>
+</details>
+</section>
+<section class="card" id="mura">
+<h2>いまの村</h2>
+<div class="stats">
+<div class="stat"><span class="k">年</span><span class="v">62年目</span><span class="s">冬の終わり</span></div>
+<div class="stat"><span class="k">人数</span><span class="v">7人</span><span class="s">年寄り3・大人3・若者0・子ども1</span></div>
+<div class="stat wide"><span class="k">時代</span><span class="v">縄文のはじめ（木の実をたくわえ、土の器で煮る暮らし）</span></div>
+<div class="stat wide"><span class="k">暮らし方</span><span class="v">季節で住む所を変える。</span></div>
+</div>
+<details><summary>暮らし方の移り変わり（くわしく）</summary><p class="small">春から秋は浜の小屋と丘を行き来し、冬は丘で火を囲む。食べ物は、その日にとった物を分けて食べるのが中心。秋には木の実を集めてネムリアナ（穴）にため、冬を越すようになった。しぶいカシの実は、くだいて湧き水にさらし（シブニゲ）、冬の蓄えにする。8年目からは、焼いた土の器グツで、しぶい実を煮てその日に食べる。9年目からは、草をまぜた土（ツバメツチ）で焼いたグツがいくつもあり、ネムリアナに入りきらない実もグツに入れてためる。10年目からは、大川の浅瀬の岩を通して、川上の人々とおくり物をやりとりしはじめた。11年目からは、せきや冷えには、薬草をグツで煮て飲む（ユゲグサ）。12年目からは、ウルが二そうになり、晴れた日にはハナの先で潮を見る。14年目からは、炉のそばの流木に毎晩刻み目をつけて、月を数える（ツキキザミ）。15年目からは、ササリボの先をカブレギの汁で固める（シルヅケ）。20年目からは、浜で食べた貝がらを一か所（カイヤマ）に捨てる。22年目からは、丘の湧き水のまわりを石で囲み（イシイズミ）、春のはじめの丸い月の夜には、<span class="hito">シイ</span>と<span class="hito">トチ</span>の眠る所に集まって歌い、思い出して笑う（ワライヨ）。23年目からは、湿地のはしのつる草の豆（ハジケマメ）を丘のはしに少しまいて育て、次の春にまく豆は食べずに残す。24年目からは、魚の群れが来た日は、木の棚（ホシダナ）にたくさん並べて干す。26年目からは、ハジケマメの大きい粒を選んで、次の春にまく分に残す（マメエリ）。27年目からは、カブレギの汁をうすく塗っては乾かすのをくり返し、ハネギを黒く光らせる（ヌリカサネ）。28年目からは、かぶれやひねった所は、ぬらした厚い葉（ヒヤシバ）で包む。29年目からは、浅瀬の岩をはさんで、川上の人と物の名を一つずつ交わす（ナカワシ）。30年目からは、夏の浜で、海の水をグツで煮つめて、しょっぱい白い粉（ナミノコ）を少し取る。31年目からは、岩場へ行くときは、厚い毛皮を足に巻いて縄でしばる（アシマキ）。32年目からは、川の水の低い日に、浅瀬のまん中の砂地で、川上の人と一つの火を囲む（ナカビ）。33年目からは、干した海草に海の水を何度もかけて、とてもしょっぱい水（カラミズ）を取ってから煮つめ、ナミノコを魚にすりこんで干す。ネムリアナのふちを川原の石で囲みはじめた。35年目からは、つるで編んだモドラズを川のよどみに沈めて魚をとり、入った小さい魚は川に返す。ネムリアナは三つとも、ふちを川原の石で囲んだ。36年目からは、大川の岸のアカガケから、二人で組んでヒイシを少しずつ取る。大風のあとの流木は、浜のスナカゲに組んで積み、乾かしてナミノコを煮るたきぎにする（ヨリギヤマ）。37年目からは、海の静かな日に、二そうのウルでトリシマへ渡って夜をこすことがある。島の夜は、島とハナで火を二つずつたいて無事を知らせる（ブジビ）。38年目からは、ぬれた土に縄を転がして筋（ナワメ）をつけてから、グツを焼く。年の終わりの寄り合いでは、川上で覚えた言葉をみんなに話す。39年目からは、アカガケの下の黄色い土をグツで焼いて赤い色（アカヤキ）を作る。大風の来そうな日は、ウルを丘のふもとへ上げて木の根にしばる。40年目からは、風のない日に長い波（ナガナミ）が寄せ、海鳥が丘の上をまわったら、三日のうちに大風が来ると見て、見た者はその日のうちにみんなに知らせ、クリの実を先に拾う。41年目からは、割れたグツのかけらを捨てずにためて、砕いて土にまぜ（カケマゼ）、長く乾かしてから焼くので、ひざより高い大きなグツも割れずに焼ける。秋には、西の谷（カタミダニ）で、かたいからの実（カタミ）を拾う。42年目からは、丘とナツユキの森のはしで、クリの木のまわりの細い木や草を払って日を当てる（ヒアテ）。浅瀬を渡ってきた若い犬ワタリも、ホエといっしょに村で暮らす。夏のハマモリは、<span class="hito">イソ</span>に代わって<span class="hito">ソヨ</span>と<span class="hito">オキ</span>がつとめる。スナカゲでは、みんなで大きな丸木をくりぬいてオオウルを作った。43年目からは、日かげで細くのびたクリの芽を、根の土ごと日の当たる南の坂へ移して植え（ウツシギ）、<span class="hito">ナツ</span>が坂のはしの自分のホリヤで芽の番をする。オオウルは入り江に浮かぶようになり、トリシマまで三度渡って試すことになった。44年目からは、オオウルを幅の広いかい（ヒロカイ）でこぎ、海の上ではクロミネの峰を目じるしに帰る向きを決める（ミネアテ）。オオウルで遠くへ出るときは、クロミネの峰が見えなくなる前に引き返す。45年目からは、海鳥が群れて飛びこむ所（トリダマリ）をオオウルで囲んで魚をとり、オオウルに積むのは、舟べりが水から手のひら一つ出ているところまでにする。ナカビでは、<span class="hito">ヨシ</span>のナエウタの言葉を手がかりに、川上の人と話す。46年目からは、アカガケの上のトオミイワから、川上の山すそのけむりを見る。川上の村へは、ナカビで<span class="hito">ヤナ</span>たちと日を決めてから行く。47年目からは、クリの実が落ちるころ、ナツユキの森の木のあいだに貝がらを結んだ縄（ナリナワ）を張り、夜は二人で番をしてイノシシを追う。48年目からは、南の風の三日あとに来るぬるい潮（ヌクシオ）の日を、ツキキザミにしるす。せきや熱の出た者は、治るまで炉のそばで休み、その人の仕事はほかの者が代わる。川上のカワネの年寄りたちが、水の低い夏にナカビの砂地まで下りてくることがある。50年目からは、ヌクシオの日を読んでツキキザミに刻むのは、<span class="hito">オキ</span>がつとめる。オオウルで南へ出ても、海の色の変わる筋（ヌクスジ）はこえない。カタミは、くぼみを彫った台の石（クボイシ）にのせて、たたき石でからを割る。51年目からは、トオミイワへは、アカガケの裏の林の木の根の道（ネノミチ）を、木から木へ張った縄（スガリナワ）につかまって登る。登る前に、先の者が縄を引いてたしかめる。52年目からは、川上の客をむかえる日は、ナカビの砂地からこちらの岸へ縄（ワタリナワ）を張り、丘のふもとで招く火（マネキビ）をたく。客が帰ったら縄ははずす。53年目からは、ナガナミを見たという知らせを聞いた日は、両はしに石を結んだ縄（オサエナワ）をホリヤの屋根にかける。54年目からは、遠くへ行く者は、帰る日までの晩の数だけ結び目を作った縄（カゾエナワ）を二本なって一本を丘に残し、行く者も丘の者も毎晩一つずつほどく。55年目からは、足をひねった者は、平たい木を二枚あてて縄でしばり（ソエギ）、はれがひくまでネノミチと岩場へは行かない。</p></details>
+<h3>蓄え（食べ物）</h3>
+<div class="meter ok" role="img" aria-label="次の冬に要る量の100パーセント"><span style="width:100%"></span></div>
+<p>いまの食べ物の蓄え <b>49かご</b>／次の冬に要る量 <b>21かご</b>（7人×3かご）</p>
+<p class="small">この年の蓄え：年のはじめ 46かご → 秋に集めた量 24かご → 冬に食べた量 21かご → 残り 49かご。夏の大漁で、干し魚がいつもの年より多い。次の春にまくハジケマメ（大きい粒）は、食べ物とは別に袋二つ残し、<span class="hito">ナツ</span>が持つ。ナミノコは干し魚にすりこんで、少し減った。</p>
+<details><summary>蓄えの中身（29）</summary>
+<ul class="plain">
+<li><span class="amt">14かご</span><span class="nm">クリの実</span><span class="note">62年目は、いつもの年ほど落ちた。南の坂のウツシギした木からも拾った</span></li>
+<li><span class="amt">5かご</span><span class="nm">シブニゲしたカシの実</span></li>
+<li><span class="amt">5かご</span><span class="nm">カタミ（かたいからの木の実）</span><span class="note"><span class="hito">ミル</span>と<span class="hito">コイシ</span>がカタミダニをまわって拾った。クボイシにのせて、たたき石でからを割って食べる</span></li>
+<li><span class="amt">4かご</span><span class="nm">カチガイ（干した貝の身）</span><span class="note">掟のとおり、ネムリアナがからになってから開ける</span></li>
+<li><span class="amt">4かご</span><span class="nm">ホシモ（干した海草）</span></li>
+<li><span class="amt">6かご</span><span class="nm">干し肉と干し魚</span><span class="note">62年目の夏、トリダマリの大漁で、ホシダナにいっぱい干した</span></li>
+<li><span class="amt">5かご</span><span class="nm">ナミノコをすりこんだ干し魚</span><span class="note">大漁の魚に、<span class="hito">ソヨ</span>と<span class="hito">ミル</span>がすりこんだ</span></li>
+<li><span class="amt">3かご</span><span class="nm">ケムダナでいぶした魚</span><span class="note">掟のとおり、冬の終わりのために残した</span></li>
+<li><span class="amt">3かご</span><span class="nm">食べるハジケマメ（小さい粒）</span></li>
+<li class="nonfood"><span class="amt">2袋</span><span class="nm">まくハジケマメ（大きい粒）</span><span class="note">次の春にまく豆。<span class="hito">ナツ</span>が持つ</span></li>
+<li class="nonfood"><span class="amt">2つつみ</span><span class="nm">ナミノコ（しょっぱい白い粉）</span><span class="note">大漁の魚にすりこんで、少し減った</span></li>
+<li class="nonfood"><span class="amt">7たば</span><span class="nm">ウラヨミで分けた薬草の束</span><span class="note">62年目に<span class="hito">ソヨ</span>が葉の裏で見分け、<span class="hito">コイシ</span>の結び目のひもで種類ごとにしばった。丘の大きい小屋の梁につるしてある。<span class="hito">ソヨ</span>が持つ</span></li>
+<li class="nonfood"><span class="amt">1かご</span><span class="nm">ヒイシ（赤い小石と赤い土）</span><span class="note">アカヤキがあるので、とっておく。<span class="hito">ミル</span>が持つ</span></li>
+<li class="nonfood"><span class="amt">1つつみ</span><span class="nm">アカヤキ（焼いて赤くした土）</span><span class="note"><span class="hito">ミル</span>が持つ</span></li>
+<li class="nonfood"><span class="amt">2かご</span><span class="nm">グツのかけら</span><span class="note">掟のとおり、丘の大きい小屋にためて、カケマゼに使う</span></li>
+<li class="nonfood"><span class="amt">2つ</span><span class="nm">モドラズ</span><span class="note">流れてきたかごと、<span class="hito">コナ</span>と<span class="hito">アケビ</span>が編んだかご</span></li>
+<li class="nonfood"><span class="amt">6本</span><span class="nm">ナリナワ</span><span class="note">冬は丘の大きい小屋の梁にかけておく。<span class="hito">コイシ</span>がなった</span></li>
+<li class="nonfood"><span class="amt">3本</span><span class="nm">スガリナワ</span><span class="note">ネノミチの急な所に、木から木へ張ってある。<span class="hito">コイシ</span>がなった</span></li>
+<li class="nonfood"><span class="amt">1本</span><span class="nm">ワタリナワ</span><span class="note">掟のとおり、客が帰ったらはずして、丘の大きい小屋の梁にかけてある。<span class="hito">コイシ</span>がなった</span></li>
+<li class="nonfood"><span class="amt">4本</span><span class="nm">オサエナワ</span><span class="note">両はしに石を結んである。ふだんは丘の大きい小屋の梁にかけ、ナガナミを見た日にホリヤの屋根にかける。<span class="hito">コイシ</span>がなった</span></li>
+<li class="nonfood"><span class="amt">2本</span><span class="nm">カゾエナワ</span><span class="note">60年目の夏、<span class="hito">ナツ</span>がなった。62年目の夏も峰へ持っていった。今は丘の大きい小屋の梁にかけてある</span></li>
+<li class="nonfood"><span class="amt">1かご</span><span class="nm">川上でもらった黒く光る石</span><span class="note">カワネの年寄りたちからのお返し。<span class="hito">コナ</span>、<span class="hito">ツル</span>と受けつぎ、今は長老<span class="hito">クリ</span>が持つ</span></li>
+<li class="nonfood"><span class="amt">6つ</span><span class="nm">クロスナザワの黒い石</span><span class="note">54年目に<span class="hito">ナツ</span>と<span class="hito">クリ</span>が一つずつ拾い、56年目の峰の帰りに四つ足した。大きなホリヤの炉ばたに並べてある</span></li>
+<li class="nonfood"><span class="amt">1つ</span><span class="nm">峰の上の小さな黒い石</span><span class="note">56年目の夏の終わり、<span class="hito">ナツ</span>がクロミネの峰の上で拾った。59年目の春から、長老<span class="hito">コナ</span>のゆるしで、<span class="hito">ツナ</span>が持っている</span></li>
+<li class="nonfood"><span class="amt">1本</span><span class="nm"><span class="hito">コナ</span>の杖</span><span class="note"><span class="hito">コナ</span>が東の森で切った杖。58年目の夏、峰へ行く<span class="hito">クリ</span>にわたした。<span class="hito">コナ</span>が受けとらなかったので、今も<span class="hito">クリ</span>が持っている</span></li>
+<li class="nonfood"><span class="amt">1枚</span><span class="nm">カワネのアシのござ</span><span class="note">49年目の夏、カワネの年寄りたちがナカビに置いたおくり物。大きなホリヤに敷いてある。52年目の夏、年寄りたちがこの上に座った</span></li>
+<li class="nonfood"><span class="amt">15つ</span><span class="nm">青い小石</span><span class="note">ヌクシオの浜で拾った。<span class="hito">ミル</span>のホリヤのスエグツに入れてあり、ワライヨの夜は<span class="hito">ミル</span>が首にかける</span></li>
+<li class="nonfood"><span class="amt">1つ</span><span class="nm">クボイシ（くぼみを彫った台の石）</span><span class="note"><span class="hito">ナツ</span>が彫った。大きなホリヤの炉ばたに置いてある</span></li>
+<li class="nonfood"><span class="amt">30たば</span><span class="nm">たきぎ</span><span class="note">丘の分。浜のヨリギヤマにも流木がある</span></li>
+</ul>
+<p class="small">1かご＝1人がおよそ1か月食べられる量（食べ物だけ数える。たきぎは別）。冬（3か月）を越すには「人数×3かご」がいる。</p>
+</details>
+<details><summary>住まい（9）</summary>
+<ul class="plain">
+<li><span class="nm">丘の大きい小屋</span><span class="note">木の枝を組み、草と木の皮をかぶせた小屋。床は地面のまま<br>住む人：いまはだれも住んでいない<br>まん中に炉がある。6年目に大きなホリヤができてからは、かごや道具を置く物置と、夏の寝床にしている。16年目の冬からは、梁にカチガイのかごを高くつるしている。24年目からは、<span class="hito">ヨシ</span>が縄をなう仕事場もここに移した。34年目からは、カブレギの汁を塗った物を、乾くまで梁につるしている</span></li>
+<li><span class="nm">丘の小さい小屋</span><span class="note">大きい小屋と同じ作り。少し小さい<br>住む人：いまはだれも住んでいない<br><span class="hito">ヨシ</span>が建てた。6年目からは<span class="hito">ヨシ</span>の縄の仕事場だったが、24年目の春、<span class="hito">ヨシ</span>と<span class="hito">カシ</span>が屋根をふき直し、連れ合いになった<span class="hito">コナ</span>と<span class="hito">ツル</span>の住まいになった。<span class="hito">ヨシ</span>が編んだ新しい寝ござが敷いてある</span></li>
+<li><span class="nm">浜の小屋</span><span class="note">浜の高い所に柱をひざより深く埋め、草の屋根の上に土と草の根をのせた（オモヤネ）小屋。夏だけ使う<br>住む人：いまはだれも住んでいない<br>3年目の夏から41年目まで、<span class="hito">イソ</span>が一人で寝起きして浜を守った（ハマモリ）。42年目の夏からは、<span class="hito">ソヨ</span>と<span class="hito">オキ</span>が二人で守る。毎朝たき火の煙を上げて、丘に無事を知らせる。16年目からは、梁にカチガイのかごをつるして干す。16年目までは大風のたびに屋根が飛んだが、17年目の夏に建て直してオモヤネをのせ、秋の強い風にも飛ばなくなった。25年目の秋から、ハナの浜に流れ着いた幅の広い木のかいを梁にかけている。52年目の夏は、<span class="hito">オキ</span>が一人で守った</span></li>
+<li><span class="nm">ホリヤ（丘の掘った小屋）</span><span class="note">ひざの深さに丸く掘った床に、倒れた木と細い木の柱を立て、草と木の皮の屋根をかけた小屋。まん中に炉<br>住む人：いまはだれも住んでいない<br>4年目の秋に建てた試しの小屋。風が入らず、炉の火がゆれない。11年目の秋、<span class="hito">カシ</span>が倒れた木から柱を一本足し、屋根をふき直して、<span class="hito">ホムラ</span>と<span class="hito">イソ</span>が二人で暮らしはじめた。16年目の大風の夜に<span class="hito">ソヨ</span>が、17年目の秋の終わりに<span class="hito">オキ</span>が、ここで生まれた。薬草は丘の大きい小屋で干す</span></li>
+<li><span class="nm">大きなホリヤ</span><span class="note">ひざより深く丸く掘った床に、ケヤキの太い柱を四本立て、草と木の皮の屋根をかけた小屋。まん中に炉<br>住む人：<span class="hito">クリ</span><br>6年目の春、大風で倒れたケヤキをヒカリオノで切った柱で建てた。みんなが入れる。冬もすきま風が入らない。25年目の夏から、炉の真上に細い木の棚（ケムダナ）を組み、乾いた魚をいぶしている</span></li>
+<li><span class="nm">ハマホリヤ（スナカゲの浜のホリヤ）</span><span class="note">浜の小屋のうしろの砂山の南のかげに、ひざの深さに掘った床。かべに流木とヨシの束を立て並べ、流木の柱に草の屋根をかけて、上にオモヤネをのせた小屋。まん中に炉<br>住む人：いまはだれも住んでいない<br>20年目の夏に建てた。冬のはじめに、<span class="hito">ナギ</span>と<span class="hito">イソ</span>が十夜すごした。北風の夜も炉の火はゆれなかった。21年目の春、砂山の丘の側のくぼ地にシミアナができ、その冬は<span class="hito">イソ</span>と<span class="hito">ホムラ</span>と<span class="hito">ソヨ</span>と<span class="hito">オキ</span>が、シミアナの水をくんで冬じゅう暮らした</span></li>
+<li><span class="nm"><span class="hito">コイシ</span>のホリヤ</span><span class="note">大きなホリヤのとなりに、ひざの深さに丸く掘った小さな床。細い木の柱を縄でしばり、草と木の皮の屋根をかけた小屋。まん中に炉<br>住む人：<span class="hito">コイシ</span>・<span class="hito">ソヨ</span>・<span class="hito">ツナ</span><br>30年目の秋の終わり、<span class="hito">コイシ</span>が一人で暮らすために建てた。柱をしばる縄は、みんな<span class="hito">コイシ</span>が自分でなった。<span class="hito">カシ</span>が杖で柱の場所を指し、<span class="hito">ヨシ</span>が結び目を確かめた。夜は犬のホエもここで眠る。53年目の冬のはじめ、<span class="hito">ソヨ</span>と<span class="hito">コイシ</span>の子<span class="hito">ツナ</span>がここで生まれた。大風の夜も、オサエナワをかけた屋根は動かなかった</span></li>
+<li><span class="nm"><span class="hito">ナツ</span>のホリヤ（南の坂の小さなホリヤ）</span><span class="note">床を掘り下げた小さな小屋<br>住む人：<span class="hito">ナツ</span><br>43年目の夏、<span class="hito">ナツ</span>が丘の南の坂のはしに建てた。ウツシギしたクリの芽を、シカから守るため。<span class="hito">コナ</span>と柱の穴を掘り、<span class="hito">コイシ</span>のなった縄で柱をしばった。毎朝けむりを上げて、丘に無事を知らせる。夜は犬のワタリが番に通う。53年目の秋の大風で屋根が半分飛び、<span class="hito">ナツ</span>と<span class="hito">オキ</span>が二人でふき直して、オサエナワをかけた</span></li>
+<li><span class="nm"><span class="hito">ミル</span>のホリヤ</span><span class="note">大きなホリヤのとなりに、ひざの深さに丸く掘った小さな床。細い木の柱を縄でしばり、草と木の皮の屋根をかけた小屋。まん中に炉。床のはしに、グツを据える丸い穴がいくつもある<br>住む人：<span class="hito">ミル</span>・<span class="hito">オキ</span><br>49年目の秋の終わり、<span class="hito">ミル</span>が一人で暮らすために掘った。<span class="hito">オキ</span>が土を運び、<span class="hito">コイシ</span>が柱を縄でしばった。大きなグツは床の穴に首まで埋めて据えてある（スエグツ）。冬のなかばの小さなツチブルイでも、一つも倒れなかった。55年目の春のワライヨの次の日から、連れ合いになった<span class="hito">オキ</span>もここで暮らす</span></li>
+</ul>
+</details>
+</section>
+<div class="stock-h"><h2>これまでの記録（ストック）</h2><p class="small">奥まで読みたい人へ。見出しを押すと開きます。新しい物が上・古い物はさらにたたんであります。</p></div>
 <section class="card fold" id="okite">
 <details class="sec"><summary><h2>掟（おきて）の一覧</h2> <span class="kotoshi-mk" data-t="今年＋1" aria-hidden="true"></span></summary>
 <p class="small">いまの掟 64つ・やめた掟 4つ</p>
-<div class="rule">
-<h3>火を絶やさない</h3>
+<details class="rule">
+<summary><h3>火を絶やさない</h3></summary>
 <p class="rt">炉の火は消さない。火の番（ヒモリ）は交代でする。</p>
 <p class="rm">むかしから<br>わけ：火を起こすのはとても大変で、火が消えると冬に凍えるから。</p>
-</div>
-<div class="rule">
-<h3>とった物はみんなで分ける</h3>
+</details>
+<details class="rule">
+<summary><h3>とった物はみんなで分ける</h3></summary>
 <p class="rt">狩りや漁や拾った物は、丘に持ち帰ってみんなで分ける。</p>
 <p class="rm">むかしから<br>わけ：とれる日もとれない日もあるから。</p>
-</div>
-<div class="rule">
-<h3>子どもだけで川と海に入らない</h3>
+</details>
+<details class="rule">
+<summary><h3>子どもだけで川と海に入らない</h3></summary>
 <p class="rt">子どもは、大人といっしょでなければ川と海に入らない。</p>
 <p class="rm">むかしから<br>わけ：大川は雨のあと流れが速く、浜は潮が満ちると深くなるから。</p>
-</div>
-<div class="rule">
-<h3>寄り合いの決め方</h3>
+</details>
+<details class="rule">
+<summary><h3>寄り合いの決め方</h3></summary>
 <p class="rt">寄り合いでは一人ずつ話し、最後は長老が決める。</p>
 <p class="rm">むかしから<br>わけ：いちばん長く生きた人が、いちばん多くのことを知っているから。</p>
-</div>
-<div class="rule">
-<h3>願いは一年に一つ</h3>
+</details>
+<details class="rule">
+<summary><h3>願いは一年に一つ</h3></summary>
 <p class="rt">年の終わりの寄り合いで願いを一つだけ決め、たき火の煙にのせて天に届ける。</p>
 <p class="rm">むかしから<br>わけ：たくさん願うと天がこまるから、と言い伝えられている。</p>
-</div>
-<div class="rule">
-<h3>実をくれる木は切らない</h3>
+</details>
+<details class="rule">
+<summary><h3>実をくれる木は切らない</h3></summary>
 <p class="rt">ナツユキの森のクリの木のように、実をくれる木は切らない。たきぎは枯れ枝や倒れた木から取る。</p>
 <p class="rm">1年目に決めた・発案：<span class="hito">ホムラ</span><br>わけ：木を切ってしまうと、次の秋に実が落ちなくなるから。</p>
-</div>
-<div class="rule">
-<h3>大きな獣の狩りには足あとを読める者が行く</h3>
+</details>
+<details class="rule">
+<summary><h3>大きな獣の狩りには足あとを読める者が行く</h3></summary>
 <p class="rt">大きな獣の狩りには、足あとを読み分けられる者が行く。男か女かでは決めない。獣の前にだれが立つかは、狩りの頭が決める。</p>
 <p class="rm">2年目に決めた・発案：<span class="hito">ホムラ</span><br>わけ：<span class="hito">ホムラ</span>が約束どおり足あとをテノカズ読み分け、けがをした<span class="hito">カシ</span>を森で見つけたから。足あとを読める者は狩りに要る。</p>
-</div>
-<div class="rule">
-<h3>浜の小屋に一人でいる者は煙で知らせる</h3>
+</details>
+<details class="rule">
+<summary><h3>浜の小屋に一人でいる者は煙で知らせる</h3></summary>
 <p class="rt">夏のあいだ浜の小屋に一人で寝起きする者は、毎朝たき火の煙を上げて、丘に無事を知らせる。</p>
 <p class="rm">3年目に決めた・発案：<span class="hito">ナギ</span><br>わけ：<span class="hito">イソ</span>が一人で浜の小屋に寝起きするようになり、大風や嵐のあとも、丘から無事が分かるようにするため。</p>
-</div>
-<div class="rule">
-<h3>浜の火は二人で守る</h3>
+</details>
+<details class="rule">
+<summary><h3>浜の火は二人で守る</h3></summary>
 <p class="rt">浜で火を燃やすときは、火の番を二人でする。丘の火は、丘の火の番が守る。</p>
 <p class="rm">6年目に決めた・発案：<span class="hito">ナギ</span><br>わけ：ウルを焦がす火を浜で何日も燃やしたとき、一人で番をしていて眠ってしまい、焦げすぎて底がうすくなりかけたから。</p>
-</div>
-<div class="rule">
-<h3>よその人に先に手を出さない</h3>
+</details>
+<details class="rule">
+<summary><h3>よその人に先に手を出さない</h3></summary>
 <p class="rt">よその人に会っても、こちらから先に手を出さない。</p>
 <p class="rm">7年目に決めた・発案：<span class="hito">ヨシ</span><br>わけ：大川の上手で、よその人の足あとと黒い石のかけらが見つかったから。川上から来た<span class="hito">ヨシ</span>が、川上の人がみんなこわいわけではないと話した。</p>
-</div>
-<div class="rule">
-<h3>秋の蓄えは北の山が白くなるまで開けない</h3>
+</details>
+<details class="rule">
+<summary><h3>秋の蓄えは北の山が白くなるまで開けない</h3></summary>
 <p class="rt">秋にネムリアナにためた物は、北の山が白くなるまで開けない。開けるときは、<span class="hito">ナギ</span>がオオイシと小石で数える。</p>
 <p class="rm">8年目に決めた・発案：<span class="hito">ナギ</span><br>わけ：8年目の冬は丘に雪が降らず、雪が降るまで待っていては子どもたちが弱るから。北の山が白いかどうかは、だれが見ても分かる。</p>
-</div>
-<div class="rule">
-<h3>かかっているツバメの巣は落とさない</h3>
+</details>
+<details class="rule">
+<summary><h3>かかっているツバメの巣は落とさない</h3></summary>
 <p class="rt">がけや木にかかっているツバメの巣は落とさない。落ちた巣は拾ってよい。</p>
 <p class="rm">9年目に決めた・発案：<span class="hito">ヨシ</span><br>わけ：ツバメの巣に、割れにくい土の器の作り方を教わったから。巣は、ツバメが帰ってくる場所だから。</p>
-</div>
-<div class="rule">
-<h3>おくり物は浅瀬の岩に置く</h3>
+</details>
+<details class="rule">
+<summary><h3>おくり物は浅瀬の岩に置く</h3></summary>
 <p class="rt">川上の人々へのおくり物は、大川の浅瀬の岩に置き、置いたら下がる。こちらから川を渡らない。</p>
 <p class="rm">10年目に決めた・発案：<span class="hito">ナギ</span><br>わけ：浅瀬の岩に袋と薬草を置いて下がったら、けんかをせずに会え、岩に黒い石が返ってきたから。岩を通せば、どちらも近づきすぎずにすむ。</p>
-</div>
-<div class="rule">
-<h3>ウルは潮と風を見てから出す</h3>
+</details>
+<details class="rule">
+<summary><h3>ウルは潮と風を見てから出す</h3></summary>
 <p class="rt">ウルで出る日は、<span class="hito">ナギ</span>が潮と風を見てから決める。行くのは、岸の見える所まで。</p>
 <p class="rm">11年目に決めた・発案：<span class="hito">ナギ</span><br>わけ：ウルでハナまで行けるようになり、島へ渡りたい者が出てきたから。岸の見えない所では、潮も風も読めない。</p>
-</div>
-<div class="rule">
-<h3>島の方へはウルを二つ並べて出す</h3>
+</details>
+<details class="rule">
+<summary><h3>島の方へはウルを二つ並べて出す</h3></summary>
 <p class="rt">ハナの先から島の方へ出るときは、ウルを二つ並べて出す。一つだけでは出さない。</p>
 <p class="rm">12年目に決めた・発案：<span class="hito">カシ</span><br>わけ：ハナと島のあいだには速い潮の流れ（ウミカワ）があり、ウルが一つだけでは、もしものときに助ける者がいないから。二つ目のウルができた。</p>
-</div>
-<div class="rule">
-<h3>島へ渡る日はハナでけむりを上げる</h3>
+</details>
+<details class="rule">
+<summary><h3>島へ渡る日はハナでけむりを上げる</h3></summary>
 <p class="rt">島へウルを出す日は、ハナで火をたいて、けむりを上げておく。帰りの目印にする。</p>
 <p class="rm">13年目に決めた・発案：<span class="hito">ナギ</span><br>わけ：はじめて島へ渡った帰り、海にもやが出てハナが見えなくなったが、ハナのけむりだけは見えて、それを目印に帰れたから。</p>
-</div>
-<div class="rule">
-<h3>森の奥へは火の番に告げてから行く</h3>
+</details>
+<details class="rule">
+<summary><h3>森の奥へは火の番に告げてから行く</h3></summary>
 <p class="rt">森の奥へ行く者は、行き先を火の番（ヒモリ）に言ってから行く。</p>
 <p class="rm">14年目に決めた・発案：<span class="hito">カシ</span><br>わけ：<span class="hito">コナ</span>が一人で黙って東の森の奥へ入り、だれも行き先を知らなかったから。奥の沢には、さわるとかぶれる木もあった。</p>
-</div>
-<div class="rule">
-<h3>カブレギの汁は手を包んで取る</h3>
+</details>
+<details class="rule">
+<summary><h3>カブレギの汁は手を包んで取る</h3></summary>
 <p class="rt">カブレギの汁を取るときは、手を大きな葉と皮で包む。取ったら、すぐ沢の水で手を洗う。</p>
 <p class="rm">15年目に決めた・発案：<span class="hito">ツル</span><br>わけ：<span class="hito">コナ</span>が二度、カブレギの汁で手を真っ赤にかぶれさせたから。汁は、ササリボの先をとめるのに要る。</p>
-</div>
-<div class="rule">
-<h3>カチガイはネムリアナがからになってから開ける</h3>
+</details>
+<details class="rule">
+<summary><h3>カチガイはネムリアナがからになってから開ける</h3></summary>
 <p class="rt">カチガイのかごは、ネムリアナがからになってから開ける。</p>
 <p class="rm">16年目に決めた・発案：<span class="hito">ナギ</span><br>わけ：蓄えの少ない春のはじめがいちばん苦しく、カチガイは長くもつので、春のはじめのために残しておくため。</p>
-</div>
-<div class="rule">
-<h3>おなかのすく冬は、子どもと乳をやる母から先に食べる</h3>
+</details>
+<details class="rule">
+<summary><h3>おなかのすく冬は、子どもと乳をやる母から先に食べる</h3></summary>
 <p class="rt">おなかのすく冬は、子どもと乳をやる母から先に食べる。</p>
 <p class="rm">17年目に決めた・発案：<span class="hito">アケビ</span><br>わけ：不作の年に蓄えが足りず、九年ぶりのおなかのすく冬になった。小さい子と乳をやる母が弱らないようにするため。</p>
-</div>
-<div class="rule">
-<h3>遠くへ出る者は、帰る日をしるしてから行く</h3>
+</details>
+<details class="rule">
+<summary><h3>遠くへ出る者は、帰る日をしるしてから行く</h3></summary>
 <p class="rt">何日もかけて遠くへ出る者は、出る日に、ツキキザミの帰る日の刻み目にしるしをつけてから行く。</p>
 <p class="rm">18年目に決めた・発案：<span class="hito">イソ</span><br>わけ：東の岸づたいにウルで行く話が出て、丘で待つ者がいつまで待てばよいか分かるようにするため。</p>
-</div>
-<div class="rule">
-<h3>ホエには、獣の骨と残りを分ける</h3>
+</details>
+<details class="rule">
+<summary><h3>ホエには、獣の骨と残りを分ける</h3></summary>
 <p class="rt">ホエには、とった獣の骨と、人の食べない残りを分ける。人の分は、ホエに分けない。</p>
 <p class="rm">19年目に決めた・発案：<span class="hito">ホムラ</span><br>わけ：<span class="hito">コイシ</span>が自分の干し魚をホエに分けていたことが分かり、掟「とった物はみんなで分ける」とぶつからないように、人の分を減らさずにホエを村に置くため。</p>
-</div>
-<div class="rule">
-<h3>浜で食べた貝がらは、カイヤマに捨てる</h3>
+</details>
+<details class="rule">
+<summary><h3>浜で食べた貝がらは、カイヤマに捨てる</h3></summary>
 <p class="rt">浜で食べた貝がらは、浜のはしのカイヤマに捨てる。</p>
 <p class="rm">20年目に決めた・発案：<span class="hito">ミル</span><br>わけ：浜に貝がらが散らばると、はだしの足をけがするので。<span class="hito">ミル</span>が一か所に集めはじめると、足をけがしなくなった。</p>
-</div>
-<div class="rule">
-<h3>次の長老は、みんながうなずいて決める</h3>
+</details>
+<details class="rule">
+<summary><h3>次の長老は、みんながうなずいて決める</h3></summary>
 <p class="rt">長老がいなくなったら、寄り合いで一人ずつ話し、みんながうなずいた人を次の長老にする。</p>
 <p class="rm">21年目に決めた・発案：<span class="hito">ヨシ</span><br>わけ：長老<span class="hito">シイ</span>が「みんながうなずく人を選んでおくれ」と言い残した。いちばん年が上の者がなる決まりは無く、よそから来た者も心からうなずける決め方にしたいと<span class="hito">ヨシ</span>が言った。</p>
-</div>
-<div class="rule">
-<h3>春のはじめの丸い月の夜は、眠る所に集まる</h3>
+</details>
+<details class="rule">
+<summary><h3>春のはじめの丸い月の夜は、眠る所に集まる</h3></summary>
 <p class="rt">春のはじめの丸い月の夜に、眠る所に集まって、歌い、思い出して笑う（ワライヨ）。その夜は、<span class="hito">イソ</span>がツキキザミで数えて知らせる。</p>
 <p class="rm">22年目に決めた・発案：<span class="hito">アケビ</span><br>わけ：<span class="hito">シイ</span>と<span class="hito">トチ</span>の眠る所に花が咲いた夜、みんなで歌って笑えた。毎年その夜に集まれば、さびしい冬も越せると<span class="hito">アケビ</span>が言った。</p>
-</div>
-<div class="rule">
-<h3>次の春にまく豆は、冬に食べずに残す</h3>
+</details>
+<details class="rule">
+<summary><h3>次の春にまく豆は、冬に食べずに残す</h3></summary>
 <p class="rt">秋にとったハジケマメのうち、次の春にまく豆は、冬におなかがすいても食べずに残す。豆の袋は<span class="hito">コナ</span>が持つ。</p>
 <p class="rm">23年目に決めた・発案：<span class="hito">コナ</span><br>わけ：食べてしまうと春にまく豆がなくなり、秋に豆がとれなくなると<span class="hito">コナ</span>が言った。<span class="hito">カシ</span>も、クリの実を埋めたときと同じだと言った。</p>
-</div>
-<div class="rule">
-<h3>魚の群れが来た日は、食べる分より多く干す</h3>
+</details>
+<details class="rule">
+<summary><h3>魚の群れが来た日は、食べる分より多く干す</h3></summary>
 <p class="rt">入り江に魚の群れが来た日は、その日に食べる分より多くとって、みんなでホシダナに干す。</p>
 <p class="rm">24年目に決めた・発案：<span class="hito">ヨシ</span><br>わけ：嵐でクリの実が落ちて冬の蓄えが足りなくなった。魚の群れの日に多く干しておけば冬の助けになると、<span class="hito">ヨシ</span>が言った。<span class="hito">ナギ</span>も、群れの来る日は潮で分かると言った。</p>
-</div>
-<div class="rule">
-<h3>遠い陸へウルを出すのは、寄り合いで決めてから</h3>
+</details>
+<details class="rule">
+<summary><h3>遠い陸へウルを出すのは、寄り合いで決めてから</h3></summary>
 <p class="rt">トオカゲのような遠い陸へウルを出すときは、なぜ行くのか、何日かかるのかをみんなに話し、寄り合いで決めてから出す。</p>
 <p class="rm">24年目に決めた・発案：<span class="hito">ホムラ</span><br>わけ：<span class="hito">イソ</span>がトオカゲまでウルを出したいと言い、<span class="hito">ホムラ</span>が、みんなで聞いてから決めてほしいと言った。</p>
-</div>
-<div class="rule">
-<h3>ケムダナの魚は、冬の終わりまで残す</h3>
+</details>
+<details class="rule">
+<summary><h3>ケムダナの魚は、冬の終わりまで残す</h3></summary>
 <p class="rt">ケムダナでいぶした魚は、冬の終わりのために残し、ネムリアナとカチガイがからになってから開ける。</p>
 <p class="rm">25年目に決めた・発案：<span class="hito">コイシ</span><br>わけ：冬のなかばにケムダナの魚を出すかで、<span class="hito">カシ</span>と<span class="hito">コイシ</span>が言い合った。冬の終わりまで残すと、くさらずに残り、足りなくならなかったので、<span class="hito">コイシ</span>が言った。</p>
-</div>
-<div class="rule">
-<h3>まく豆は、大きい粒から選んで残す</h3>
+</details>
+<details class="rule">
+<summary><h3>まく豆は、大きい粒から選んで残す</h3></summary>
 <p class="rt">秋にとったハジケマメは、大きい粒から選んで次の春にまく分に残し、食べるのは小さい粒から。</p>
 <p class="rm">26年目に決めた・発案：<span class="hito">コナ</span><br>わけ：イシイズミに近い太いつるに大きい豆がなり、大きい粒をまけば大きい豆がなると<span class="hito">コナ</span>が言った。不作の年で大きい粒を食べたいと<span class="hito">アケビ</span>が言ったが、先のことを考えてゆずった。</p>
-</div>
-<div class="rule">
-<h3>汁を塗った物は、乾くまで子どもにさわらせない</h3>
+</details>
+<details class="rule">
+<summary><h3>汁を塗った物は、乾くまで子どもにさわらせない</h3></summary>
 <p class="rt">カブレギの汁を塗った物は、乾くまで高い所に置き、子どもにさわらせない。</p>
 <p class="rm">27年目に決めた・発案：<span class="hito">ツル</span><br>わけ：<span class="hito">ミル</span>がハネギに汁を塗り重ねるうちに手首がかぶれた。光る物にすぐ手をのばす小さな子がさわったら大変だと、<span class="hito">ツル</span>が言った。</p>
-</div>
-<div class="rule">
-<h3>年寄りが森の坂へ行くときは、若い者と組んで行く</h3>
+</details>
+<details class="rule">
+<summary><h3>年寄りが森の坂へ行くときは、若い者と組んで行く</h3></summary>
 <p class="rt">年寄りが森の坂へ行くときは、一人で行かず、若い者と組んで行く。</p>
 <p class="rm">28年目に決めた・発案：<span class="hito">ホムラ</span><br>わけ：<span class="hito">カシ</span>が長雨のあとのぬれた坂で足首をひねり、<span class="hito">ホムラ</span>と<span class="hito">コイシ</span>が二人で運んで帰った。一人だったら、だれも運べなかったと<span class="hito">ホムラ</span>が言った。</p>
-</div>
-<div class="rule">
-<h3>ハナの岩場では走らない</h3>
+</details>
+<details class="rule">
+<summary><h3>ハナの岩場では走らない</h3></summary>
 <p class="rt">潮の引いたハナの岩場では、走らない。潮が満ちる前に戻る時は、潮を読む者が言う。</p>
 <p class="rm">30年目に決めた・発案：<span class="hito">イソ</span><br>わけ：<span class="hito">オキ</span>が岩場をかけていき、貝がらで足の裏を切った。潮が満ちる前に戻る時を潮を読む者が言えば、走らなくてすむから。</p>
-</div>
-<div class="rule">
-<h3>岩場へ行く子どもと若者は、アシマキを巻いて行く</h3>
+</details>
+<details class="rule">
+<summary><h3>岩場へ行く子どもと若者は、アシマキを巻いて行く</h3></summary>
 <p class="rt">潮の引いたハナの岩場へ行く子どもと若者は、アシマキを足に巻いて行く。</p>
 <p class="rm">31年目に決めた・発案：<span class="hito">ソヨ</span><br>わけ：アシマキを巻いた<span class="hito">オキ</span>は、岩場で一度も足を切らなかったから。</p>
-</div>
-<div class="rule">
-<h3>ナカビの砂地へは、水の低い日に二人で行く</h3>
+</details>
+<details class="rule">
+<summary><h3>ナカビの砂地へは、水の低い日に二人で行く</h3></summary>
 <p class="rt">浅瀬のまん中のナカビの砂地へは、川の水の低い日に、二人で組んで行く。</p>
 <p class="rm">32年目に決めた・発案：<span class="hito">イソ</span><br>わけ：砂地は雨のあとは水に沈むので、水の高さを見て、一人では行かないため。</p>
-</div>
-<div class="rule">
-<h3>ナミノコを煮るたきぎは、浜の流木だけにする</h3>
+</details>
+<details class="rule">
+<summary><h3>ナミノコを煮るたきぎは、浜の流木だけにする</h3></summary>
 <p class="rt">浜でナミノコを煮るときは、浜で拾った流木だけを燃やし、丘のたきぎは冬のために残す。</p>
 <p class="rm">33年目に決めた・発案：<span class="hito">コイシ</span><br>わけ：丘のたきぎが減ると、冬にみんなが寒くなるため。</p>
-</div>
-<div class="rule">
-<h3>汁を塗った物は、丘の大きい小屋の梁につるして乾かす</h3>
+</details>
+<details class="rule">
+<summary><h3>汁を塗った物は、丘の大きい小屋の梁につるして乾かす</h3></summary>
 <p class="rt">カブレギの汁を塗った物は、乾くまで丘の大きい小屋の梁につるし、かごのうしろなどにしまわない。</p>
 <p class="rm">34年目に決めた・発案：<span class="hito">ツル</span><br>わけ：かごのうしろで乾かしていたグツに子どもがさわり、指がかゆくなったため。</p>
-</div>
-<div class="rule">
-<h3>モドラズに入った小さい魚は、川に返す</h3>
+</details>
+<details class="rule">
+<summary><h3>モドラズに入った小さい魚は、川に返す</h3></summary>
 <p class="rt">モドラズに入った魚のうち、小さい魚は食べずに川に返す。</p>
 <p class="rm">35年目に決めた・発案：<span class="hito">コナ</span><br>わけ：小さい魚まで食べると、次の年に川の魚がいなくなるから。大きくなって、またモドラズに入りに来る。</p>
-</div>
-<div class="rule">
-<h3>アカガケへは二人で行き、取るのはかご一つまで</h3>
+</details>
+<details class="rule">
+<summary><h3>アカガケへは二人で行き、取るのはかご一つまで</h3></summary>
 <p class="rt">アカガケへヒイシを取りに行くときは、二人で組んで行き、一度に取るのはかご一つまでにする。</p>
 <p class="rm">36年目に決めた・発案：<span class="hito">コナ</span><br>わけ：アカガケのがけは大水でくずれたばかりで、くずれやすいから。少しずつ取れば、何年も赤い色が使える。</p>
-</div>
-<div class="rule">
-<h3>トリシマで夜をこすときは、ブジビをたく</h3>
+</details>
+<details class="rule">
+<summary><h3>トリシマで夜をこすときは、ブジビをたく</h3></summary>
 <p class="rt">トリシマで夜をこすときは、日がしずんだら島の浜に火を二つ並べてたく。ハナに残った者も、火を二つたいて返す。</p>
 <p class="rm">37年目に決めた・発案：<span class="hito">ソヨ</span><br>わけ：日がしずむとけむりが見えなくなり、島にいる者もハナにいる者も、たがいの無事が分からないから。</p>
-</div>
-<div class="rule">
-<h3>川上の言葉は、寄り合いでみんなに話す</h3>
+</details>
+<details class="rule">
+<summary><h3>川上の言葉は、寄り合いでみんなに話す</h3></summary>
 <p class="rt">ナカワシやナカビで覚えた川上の言葉は、年の終わりの寄り合いで、みんなに話して教える。</p>
 <p class="rm">38年目に決めた・発案：<span class="hito">クリ</span><br>わけ：<span class="hito">ヨシ</span>が眠ってから、川上の言葉が少しでも分かるのは<span class="hito">クリ</span>だけで、<span class="hito">クリ</span>が行けない日には、だれも川上の人と言葉を交わせないから。</p>
-</div>
-<div class="rule">
-<h3>大風の来そうな日は、ウルを丘のふもとへ上げてしばる</h3>
+</details>
+<details class="rule">
+<summary><h3>大風の来そうな日は、ウルを丘のふもとへ上げてしばる</h3></summary>
 <p class="rt">大風の来そうな空や海の日には、二そうのウルを浜から丘のふもとまで上げ、縄で木の根にしばる。</p>
 <p class="rm">39年目に決めた・発案：<span class="hito">イソ</span><br>わけ：三日の大風で浜の小屋の屋根が飛んだが、前の日に丘のふもとへ上げてしばったウルは、二そうとも無事だったから。</p>
-</div>
-<div class="rule">
-<h3>ナガナミを見たら、その日のうちにみんなに知らせる</h3>
+</details>
+<details class="rule">
+<summary><h3>ナガナミを見たら、その日のうちにみんなに知らせる</h3></summary>
 <p class="rt">ナガナミを見た者は、その日のうちに、丘の火の番とみんなに知らせる。</p>
 <p class="rm">40年目に決めた・発案：<span class="hito">ソヨ</span><br>わけ：ナガナミから大風までは三日ほどしかなく、知らせがその日のうちに届けば、大風の前にクリの実を拾い切れるから。</p>
-</div>
-<div class="rule">
-<h3>割れたグツのかけらは、捨てずにかごにためる</h3>
+</details>
+<details class="rule">
+<summary><h3>割れたグツのかけらは、捨てずにかごにためる</h3></summary>
 <p class="rt">割れたグツのかけらは捨てずに、丘の大きい小屋のかごにためておく。</p>
 <p class="rm">41年目に決めた・発案：<span class="hito">ミル</span><br>わけ：かけらを砕いて土にまぜると（カケマゼ）、大きなグツも割れずに焼けるから。</p>
-</div>
-<div class="rule">
-<h3>遠くへ行く支度は、かくさずに寄り合いで話す</h3>
+</details>
+<details class="rule">
+<summary><h3>遠くへ行く支度は、かくさずに寄り合いで話す</h3></summary>
 <p class="rt">遠くへ行く支度をするときは、かくさないで、寄り合いでみんなに話す。</p>
 <p class="rm">42年目に決めた・発案：<span class="hito">ホムラ</span><br>わけ：<span class="hito">イソ</span>が、止められると思って、オオウルの丸木をひとりでかくれてくりぬいていたから。</p>
-</div>
-<div class="rule">
-<h3>オオウルで遠くへ出たら、クロミネの峰が見えなくなる前に引き返す</h3>
+</details>
+<details class="rule">
+<summary><h3>オオウルで遠くへ出たら、クロミネの峰が見えなくなる前に引き返す</h3></summary>
 <p class="rt">オオウルで遠くへ出るときは、海の上でふり返り、クロミネの峰が見えなくなる前に、かならず引き返す。</p>
 <p class="rm">44年目に決めた・発案：<span class="hito">ソヨ</span><br>わけ：トリシマまで三度渡り、帰る向きはクロミネの峰で決められると分かったが、トオカゲまでの遠さはまだ分からないから。</p>
-</div>
-<div class="rule">
-<h3>オオウルに積むのは、舟べりが水から手のひら一つ出ているところまで</h3>
+</details>
+<details class="rule">
+<summary><h3>オオウルに積むのは、舟べりが水から手のひら一つ出ているところまで</h3></summary>
 <p class="rt">オオウルに積むのは、舟べりが水から手のひら一つ出ているところまでにする。</p>
 <p class="rm">45年目に決めた・発案：<span class="hito">ソヨ</span><br>わけ：トリダマリで魚を積みすぎて、舟べりから水が入ったから。手のひら一つ出ていれば、横から波が来ても水が入らない。</p>
-</div>
-<div class="rule">
-<h3>川上の村へは、ナカビで<span class="hito">ヤナ</span>たちと日を決めてから行く</h3>
+</details>
+<details class="rule">
+<summary><h3>川上の村へは、ナカビで<span class="hito">ヤナ</span>たちと日を決めてから行く</h3></summary>
 <p class="rt">川上の村へ行くときは、先にナカビで<span class="hito">ヤナ</span>たちと行く日を決めてから行く。</p>
 <p class="rm">46年目に決めた・発案：<span class="hito">クリ</span><br>わけ：トオミイワから川上の村のけむりが見えたが、いきなり行くと川上の人がびっくりするから。</p>
-</div>
-<div class="rule">
-<h3>クリの実が落ちるころは、ナツユキの森にナリナワを張り、夜は二人で番をする</h3>
+</details>
+<details class="rule">
+<summary><h3>クリの実が落ちるころは、ナツユキの森にナリナワを張り、夜は二人で番をする</h3></summary>
 <p class="rt">クリの実が落ちはじめたら、ナツユキの森の木のあいだにナリナワを張り、夜は二人で番の火のそばにいて、イノシシを追う。</p>
 <p class="rm">47年目に決めた・発案：<span class="hito">ナツ</span><br>わけ：イノシシの群れが森に住みつき、落ちたクリの実を食べに来るから。ナリナワと番で、森の実を守りきれたから。</p>
-</div>
-<div class="rule">
-<h3>せきの出る者は、治るまで炉のそばで休み、仕事はほかの者が代わる</h3>
+</details>
+<details class="rule">
+<summary><h3>せきの出る者は、治るまで炉のそばで休み、仕事はほかの者が代わる</h3></summary>
 <p class="rt">せきや熱の出た者は、治るまで炉のそばで休み、ユゲグサを飲む。その人の仕事は、ほかの者が代わる。</p>
 <p class="rm">48年目に決めた・発案：<span class="hito">ツル</span><br>わけ：冬のはじめにせきがはやったとき、休んで仕事を代わり合ったら、みんな治ったから。</p>
-</div>
-<div class="rule">
-<h3>大きいグツは、床に掘った穴に据えて置く</h3>
+</details>
+<details class="rule">
+<summary><h3>大きいグツは、床に掘った穴に据えて置く</h3></summary>
 <p class="rt">大きいグツは、高い棚に置かず、床に掘った穴に据えて置く。ツチブルイでゆれても倒れないように。</p>
 <p class="rm">49年目に決めた・発案：<span class="hito">ミル</span><br>わけ：秋の夜のツチブルイで、棚の大きなグツが二つ落ちて割れたが、床に据えたグツは冬のツチブルイでも倒れなかったから。</p>
-</div>
-<div class="rule">
-<h3>オオウルで南へ出ても、ヌクスジはこえない</h3>
+</details>
+<details class="rule">
+<summary><h3>オオウルで南へ出ても、ヌクスジはこえない</h3></summary>
 <p class="rt">オオウルで南へ出ても、海の色の変わる筋（ヌクスジ）の向こうへはこがない。</p>
 <p class="rm">50年目に決めた・発案：<span class="hito">オキ</span><br>わけ：ヌクスジの向こうは潮が強く、オオウルが押しもどされたから。ヌクスジの手前なら、まだクロミネの峰が見えるから。</p>
-</div>
-<div class="rule">
-<h3>ネノミチを登る前に、スガリナワを引いてたしかめる</h3>
+</details>
+<details class="rule">
+<summary><h3>ネノミチを登る前に、スガリナワを引いてたしかめる</h3></summary>
 <p class="rt">ネノミチを登るときは、先に登る者が、スガリナワを引いて結び目がゆるんでいないかたしかめてから登る。</p>
 <p class="rm">51年目に決めた・発案：<span class="hito">コイシ</span><br>わけ：スガリナワは雨や雪でゆるむから。年寄りのひざでも登れたのは、縄があったから。</p>
-</div>
-<div class="rule">
-<h3>ワタリナワは、客の来る日だけ張り、帰ったらはずす</h3>
+</details>
+<details class="rule">
+<summary><h3>ワタリナワは、客の来る日だけ張り、帰ったらはずす</h3></summary>
 <p class="rt">ワタリナワは、客の来る日だけ張る。張ったら渡る前に引いてたしかめ、客が帰ったらはずして丘へ持って帰る。</p>
 <p class="rm">52年目に決めた・発案：<span class="hito">コイシ</span><br>わけ：大水で流木がかかると縄が切れ、杭もぬけるから。</p>
-</div>
-<div class="rule">
-<h3>ナガナミを見た日は、ホリヤの屋根にオサエナワをかける</h3>
+</details>
+<details class="rule">
+<summary><h3>ナガナミを見た日は、ホリヤの屋根にオサエナワをかける</h3></summary>
 <p class="rt">ナガナミを見たという知らせを聞いた日は、ホリヤの屋根にオサエナワをかける。</p>
 <p class="rm">53年目に決めた・発案：<span class="hito">コイシ</span><br>わけ：53年目の大風で、オサエナワをかけたホリヤは屋根が動かず、かけなかったホリヤは屋根が半分飛んだから。</p>
-</div>
-<div class="rule">
-<h3>遠くへ行く者は、カゾエナワを二本なって、一本を丘に残す</h3>
+</details>
+<details class="rule">
+<summary><h3>遠くへ行く者は、カゾエナワを二本なって、一本を丘に残す</h3></summary>
 <p class="rt">遠くへ行く者は、帰る日までの晩の数だけ結び目を作ったカゾエナワを二本なって、一本を丘に残す。</p>
 <p class="rm">54年目に決めた・発案：<span class="hito">コイシ</span><br>わけ：54年目、<span class="hito">ナツ</span>と<span class="hito">クリ</span>がミネスジを歩いたとき、丘に残したカゾエナワで、丘の者も二人が今どこにいるか分かったから。</p>
-</div>
-<div class="rule">
-<h3>足をひねった者は、ソエギをして、はれがひくまでネノミチと岩場へ行かない</h3>
+</details>
+<details class="rule">
+<summary><h3>足をひねった者は、ソエギをして、はれがひくまでネノミチと岩場へ行かない</h3></summary>
 <p class="rt">足をひねった者は、ソエギをして、はれがひくまでネノミチと岩場へは行かない。</p>
 <p class="rm">55年目に決めた・発案：<span class="hito">ツル</span><br>わけ：55年目、<span class="hito">ナツ</span>が足首をひねったとき、ソエギをして坂と岩場へ行かずにいたら、秋にははれがひいて、自分の足で歩けるようになったから。</p>
-</div>
-<div class="rule">
-<h3>峰へは、雪がすっかり消えてから登る</h3>
+</details>
+<details class="rule">
+<summary><h3>峰へは、雪がすっかり消えてから登る</h3></summary>
 <p class="rt">クロミネの峰へは、雪がすっかり消えてから登る。</p>
 <p class="rm">56年目に決めた・発案：<span class="hito">ナツ</span><br>わけ：56年目、峰の雪が夏のなかばまで残ったが、<span class="hito">ナツ</span>が雪の消える夏の終わりまで待って登ったので、足をすべらせずに峰の上まで行けたから。</p>
-</div>
-<div class="rule">
-<h3>知らない人の落とし物は、寄り合いで見てから、持ち主の通る所へ返す</h3>
+</details>
+<details class="rule">
+<summary><h3>知らない人の落とし物は、寄り合いで見てから、持ち主の通る所へ返す</h3></summary>
 <p class="rt">知らない人の落とし物は、寄り合いでみんなで見てから、持ち主の通る所へ返す。</p>
 <p class="rm">57年目に決めた・発案：<span class="hito">ナツ</span><br>わけ：57年目の春、ナカビに、峰の向こうで暮らすらしい知らない人たちの、シロハダの皮の袋が流れ着いたから。</p>
-</div>
-<div class="rule">
-<h3>遠くへ行くときは、いちばん足のおそい者に歩みを合わせる</h3>
+</details>
+<details class="rule">
+<summary><h3>遠くへ行くときは、いちばん足のおそい者に歩みを合わせる</h3></summary>
 <p class="rt">遠くへ行くときは、いちばん足のおそい者に歩みを合わせて歩く。</p>
 <p class="rm">58年目に決めた・発案：<span class="hito">コナ</span><br>わけ：58年目の夏の終わり、<span class="hito">ナツ</span>が<span class="hito">クリ</span>の歩く速さに合わせてミネスジを登り、三人とも足をくじかずに帰ってきたから。</p>
-</div>
-<div class="rule">
-<h3>知らない土地の実は、薬草にくわしい者が見てから口に入れる</h3>
+</details>
+<details class="rule">
+<summary><h3>知らない土地の実は、薬草にくわしい者が見てから口に入れる</h3></summary>
 <p class="rt">知らない土地の実は、薬草にくわしい者が見てから口に入れる。</p>
 <p class="rm">59年目に決めた・発案：<span class="hito">ツル</span><br>わけ：59年目の冬、カエシイシに置かれていた峰の赤い実（ミネアカ）を、<span class="hito">ツル</span>が先に見て、においをかぎ、少しかじって確かめてから分けたから。</p>
-</div>
-<div class="rule">
-<h3>夏の終わりには、カエシイシへ行き、丘の物を一つ置いてくる</h3>
+</details>
+<details class="rule">
+<summary><h3>夏の終わりには、カエシイシへ行き、丘の物を一つ置いてくる</h3></summary>
 <p class="rt">夏の終わりには、カエシイシへ行き、丘の物を一つ置いてくる。</p>
 <p class="rm">60年目に決めた・発案：<span class="hito">ナツ</span><br>わけ：60年目の夏の終わり、カエシイシの小石の山のいちばん上に白い石がのっていて、峰の向こうの人たちも毎年来ていると分かったから。</p>
-</div>
-<div class="rule">
-<h3>芽の出た物には、冬の前に落ち葉を厚くかける</h3>
+</details>
+<details class="rule">
+<summary><h3>芽の出た物には、冬の前に落ち葉を厚くかける</h3></summary>
 <p class="rt">芽の出た物には、冬の前に落ち葉を厚くかける。</p>
 <p class="rm">61年目に決めた・発案：<span class="hito">ツナ</span><br>わけ：61年目の春、ミネアカの芽のうち、落ち葉の厚くかかった二つだけが冬をこえていたから。</p>
-</div>
-<div class="rule">
-<h3>カエシイシで谷の人を待つときは、石のそばで火をたき、こちらからは谷へ下りない <span class="badge new">今年</span></h3>
+</details>
+<details class="rule" open>
+<summary><h3>カエシイシで谷の人を待つときは、石のそばで火をたき、こちらからは谷へ下りない <span class="badge new">今年</span></h3></summary>
 <p class="rt">カエシイシで谷の人を待つときは、石のそばで火をたき、こちらからは谷へ下りない。</p>
 <p class="rm">62年目に決めた・発案：<span class="hito">オキ</span><br>わけ：62年目の夏の終わり、カエシイシの白い石が二つになり、谷の人も毎年来ていると分かった。いきなり谷へ下りてこわがらせず、向こうが来るかどうかを決められるようにするため。</p>
-</div>
-<h3>やめた掟</h3>
+</details>
+<details class="older"><summary>やめた掟（4）</summary>
 <div class="rule ended">
 <h3>大きな獣の狩りは大人の男が行く <span class="badge ended">やめた掟</span></h3>
 <p class="rt">イノシシやシカを追う狩りには、大人の男だけが行く。</p>
@@ -793,6 +1008,7 @@ details.sec>summary h2::before{content:"";flex:none;width:12px;height:12px;borde
 <p class="rm">43年目に決めた → 44年目にやめた<br>やめたわけ：トリシマまで三度渡り終え、寄り合いで、オオウルを遠くへ出すときの新しい掟に引きついだので</p>
 </div>
 </details>
+</details>
 </section>
 <section class="card fold" id="hatsumei">
 <details class="sec"><summary><h2>発明・発見の年表</h2> <span class="kotoshi-mk" data-t="今年＋7" aria-hidden="true"></span></summary>
@@ -805,6 +1021,7 @@ details.sec>summary h2::before{content:"";flex:none;width:12px;height:12px;borde
 <li><span class="yr">52年目</span><br><b>ワタリナワ（浅瀬の杭から杭へ張った、つかまって渡る縄）</b> <span class="badge">工夫</span><span class="how2">生みだした人：<span class="hito">コイシ</span>・<span class="hito">ナツ</span><br>ナカビの砂地からこちらの岸までの流れは少し深く、年寄りの足ではよろけるので、<span class="hito">コイシ</span>が三本より合わせた太い縄を、<span class="hito">ナツ</span>と杭から杭へ張った。縄につかまれば、カワネの年寄りたちも浅瀬を渡って丘まで来られた。</span></li>
 <li><span class="yr">51年目</span><br><b>スガリナワ（坂の木から木へ張った、つかまる縄）</b> <span class="badge">工夫</span><span class="how2">生みだした人：<span class="hito">コイシ</span>・<span class="hito">ナツ</span><br>根の段の坂は急で、ひざの痛む年寄りには登れなかったので、<span class="hito">コイシ</span>が三本より合わせた太い縄を、<span class="hito">ナツ</span>と木から木へ張った。縄につかまって根の上に足をのせれば、年寄りの<span class="hito">コナ</span>も、すべらずにトオミイワまで登れた。</span></li>
 <li><span class="yr">50年目</span><br><b>クボイシ（台の石にくぼみを彫って、カタミを割る）</b> <span class="badge">工夫</span><span class="how2">生みだした人：<span class="hito">ナツ</span><br>毎冬、カタミのかたいからを割るたびに手が痛くなるので、<span class="hito">ナツ</span>が石の台にトギイシで小さなくぼみを彫った。くぼみにのせたカタミは転がらず、たたき石一つで、からだけがぱかりと割れた。年寄りの手でも割れる。</span></li>
+</ul><details class="older"><summary>もっと前の発明・発見（48）</summary><ul class="tl">
 <li><span class="yr">49年目</span><br><b>スエグツ（大きなグツを、床に掘った穴に据える）</b> <span class="badge">工夫</span><span class="how2">生みだした人：<span class="hito">ミル</span><br>ツチブルイの夜、高い棚の大きなグツが落ちて割れたのを見て、<span class="hito">ミル</span>が自分のホリヤの床のはしに丸い穴を掘り、大きなグツを首まで埋めるように据えた。冬のなかばにまたツチブルイがあったが、据えたグツは一つも倒れなかった。</span></li>
 <li><span class="yr">47年目</span><br><b>ナリナワ（貝がらを結んで、イノシシがふれると鳴る縄）</b> <span class="badge">工夫</span><span class="how2">生みだした人：<span class="hito">ミル</span>・<span class="hito">コイシ</span>・<span class="hito">ナツ</span><br>ナツユキの森にイノシシの群れが住みつき、クリの木の根もとを掘り返した。<span class="hito">ミル</span>の思いつきで、<span class="hito">コイシ</span>のなった縄にカイヤマの貝がらをいくつも結び、<span class="hito">ナツ</span>が木のあいだに張りわたした。夜、イノシシがふれるとカラカラ鳴り、ワタリがほえ、番の者が声を上げて追う。</span></li>
 <li><span class="yr">44年目</span><br><b>ヒロカイ（オオウルをこぐ、幅の広いかい）</b> <span class="badge">工夫</span><span class="how2">生みだした人：<span class="hito">ソヨ</span>・<span class="hito">オキ</span><br>25年目にハナの浜に流れ着いた幅の広いかいを、浜の小屋の梁からおろして形をまねた。ヨリギヤマの太い流木を割り、石の刃で薄く削って、オオウルのかいを四本そろえた。水を大きくつかむので、横からの波でも向きを保てる。</span></li>
@@ -854,6 +1071,7 @@ details.sec>summary h2::before{content:"";flex:none;width:12px;height:12px;borde
 <li><span class="yr">1年目</span><br><b>ネムリアナ（木の実をためる穴）</b> <span class="badge">道具</span><span class="how2">生みだした人：<span class="hito">ナギ</span>・<span class="hito">カシ</span>・<span class="hito">ヨシ</span><br>夏、湧き水のそばの穴に入れた貝が夕方まで傷まないことに<span class="hito">ナギ</span>が気づいた。実りの秋、<span class="hito">カシ</span>が丘のはしに深い穴を掘り、<span class="hito">ヨシ</span>が草で編んだふたをかぶせた。</span></li>
 <li><span class="yr">1年目</span><br><b>ナツユキの森（クリの森）</b> <span class="badge">場所</span><span class="how2">生みだした人：<span class="hito">ホムラ</span><br>わなを見回っていた<span class="hito">ホムラ</span>が東の森の入り口の高い木に登り、奥の斜面がクリの花で白くなっているのを見つけた。秋には実が雨のように落ちた。</span></li>
 </ul>
+</details>
 <h3>村の年表（新しい順）</h3>
 <ul class="tl">
 <li><span class="yr">62年目</span> <span class="badge">願い</span> <span class="badge new">今年</span><br><span class="hito">ナツ</span>の願い「次の夏の終わり、カエシイシでたく火のけむりに、谷の人が気づいてくれますように」を天に届けた。</li>
@@ -866,6 +1084,7 @@ details.sec>summary h2::before{content:"";flex:none;width:12px;height:12px;borde
 <li><span class="yr">61年目</span> <span class="badge">寄り合い</span><br>寄り合いで、みんながうなずいて<span class="hito">クリ</span>が長老になり、掟「芽の出た物には、冬の前に落ち葉を厚くかける」ができた。</li>
 <li><span class="yr">61年目</span> <span class="badge">見送り</span><br>冬のはじめ、長老<span class="hito">ツル</span>が日なたで<span class="hito">ツナ</span>の手をにぎったまま静かに眠った。みんなで<span class="hito">コナ</span>の眠る所のとなりに見送った。</li>
 <li><span class="yr">61年目</span> <span class="badge">受けつぎ</span><br>秋の終わり、<span class="hito">ツル</span>が薬草の袋を<span class="hito">ソヨ</span>にあずけ、名前をつけるのは<span class="hito">クリ</span>にまかせた。</li>
+</ul><details class="older"><summary>もっと前の年表（429）</summary><ul class="tl">
 <li><span class="yr">61年目</span> <span class="badge">仲直り</span><br>春、谷へ下りるかどうかで言い合った<span class="hito">ナツ</span>と<span class="hito">オキ</span>が、夏の終わり、<span class="hito">オキ</span>が峰の肩で自分から引き返し、岩かげで仲直りした。</li>
 <li><span class="yr">61年目</span> <span class="badge">大荒れ</span><br>夏、冷たい雨が何日も続き、<span class="hito">クリ</span>がナガアメと名づけた。クリの実も魚も少なく、秋の蓄えはいつもの年の半分ほどだった。</li>
 <li><span class="yr">61年目</span> <span class="badge">発見</span><br>春、<span class="hito">ツル</span>が冬をこえた芽をユキコエと名づけた。落ち葉の厚くかかった芽だけが残ったと、<span class="hito">ナツ</span>と<span class="hito">ツル</span>が気づいた。</li>
@@ -1297,10 +1516,12 @@ details.sec>summary h2::before{content:"";flex:none;width:12px;height:12px;borde
 <li><span class="yr">はじまり</span> <span class="badge">はじまり</span><br>丘と浜を行き来して暮らす10人。石の刃と火、枝と草の小屋がある。その前の冬は食べ物が足りなかった。</li>
 </ul>
 </details>
+</details>
 </section>
 <section class="card fold" id="kotoba">
 <details class="sec"><summary><h2>ことば帳</h2> <span class="kotoshi-mk" data-t="今年＋1" aria-hidden="true"></span></summary>
 <p class="small">村で生まれた言葉 102こ（生まれた順）</p>
+<details class="older"><summary>前に生まれた言葉（90）</summary>
 <div class="words">
 <div class="word"><p class="wd">ヒモリ</p><p class="wmn">火の番をする人。また、その役目。</p><p class="wm">むかしから。火を守るから「ヒモリ」。</p></div>
 <div class="word"><p class="wd">テノカズ</p><p class="wmn">両手の指の数（十）。物を数えるときは指を折る。</p><p class="wm">むかしから</p></div>
@@ -1392,6 +1613,7 @@ details.sec>summary h2::before{content:"";flex:none;width:12px;height:12px;borde
 <div class="word"><p class="wd">ミネスジ</p><p class="wmn">クロミネの峰の肩から、尾根づたいにカワネの上の沢へ下りる筋。クロミネへ行く道すじ。</p><p class="wm">53年目・言いだした人：<span class="hito">ツル</span>。峰から下りる筋なので、<span class="hito">ツル</span>がそう呼んだ。</p></div>
 <div class="word"><p class="wd">オサエナワ</p><p class="wmn">両はしに石を結んで、ホリヤの屋根にかける太い縄。大風でも屋根が飛ばない。</p><p class="wm">53年目・言いだした人：<span class="hito">クリ</span>。屋根をおさえる縄なので、<span class="hito">クリ</span>がそう呼んだ。</p></div>
 <div class="word"><p class="wd">クロスナザワ</p><p class="wmn">ミネスジを三日登った、クロミネの峰の肩の手前の沢。川床の砂が黒く光り、黒く光る石のかけらがたくさん落ちている。</p><p class="wm">54年目・言いだした人：<span class="hito">ナツ</span>。黒い砂の沢なので、<span class="hito">ナツ</span>がそう呼んだ。</p></div>
+</div></details><div class="words">
 <div class="word"><p class="wd">カゾエナワ</p><p class="wmn">遠くへ行く日から帰る日までの晩の数だけ、結び目を作った縄。二本なって一本を丘に残し、行く者も丘の者も毎晩一つずつほどく。</p><p class="wm">54年目・言いだした人：<span class="hito">ツル</span>。晩を数える縄なので、<span class="hito">ツル</span>がそう呼んだ。</p></div>
 <div class="word"><p class="wd">ソエギ</p><p class="wmn">ひねった足首の両がわに平たい木を二枚あてて、上から縄でしばること。足首がぐらぐらせず、杖をついて歩ける。</p><p class="wm">55年目・言いだした人：<span class="hito">ツル</span>。木を添えてしばるので、<span class="hito">ツル</span>がそう呼んだ。</p></div>
 <div class="word"><p class="wd">ヨソビ</p><p class="wmn">よその知らない人たちがたいた火の跡。56年目の夏の終わり、クロスナザワで、まだ灰のあたたかいヨソビを見つけた。</p><p class="wm">56年目・言いだした人：<span class="hito">クリ</span>。よその人の火なので、<span class="hito">クリ</span>がそう呼んだ。</p></div>
@@ -1669,7 +1891,7 @@ details.sec>summary h2::before{content:"";flex:none;width:12px;height:12px;borde
 </details>
 </article>
 </div>
-<div class="ancestors"><h3>ご先祖（みんなに見送られた人）</h3>
+<details class="ancestors older"><summary>ご先祖（みんなに見送られた人・10人）</summary><div>
 <p class="ancestor"><b><span class="hito">トチ</span></b>（とち）7年目に71歳で眠りにつきました。この丘で生まれ育った長老。若いころは石割りの名人。手がふるえてからも口で<span class="hito">コナ</span>に石の目を教え、夢のとおりのトギイシでヒカリオノをみがいた。<span class="hito">ホムラ</span>の「なんで」に答えて狩りの掟を変えた。7年目の秋、<span class="hito">コナ</span>のクリの木の初めての実を食べ、<span class="hito">コイシ</span>に名をつけ、初霜の朝に静かに眠った。</p>
 <p class="ancestor"><b><span class="hito">シイ</span></b>（しい）21年目に82歳で眠りにつきました。この丘の生まれ。<span class="hito">トチ</span>と連れ添い、火と薬草と子守りでみんなの暮らしを支えた。はじまりの7年前に<span class="hito">ヨシ</span>を迎え入れ、<span class="hito">クリ</span>や<span class="hito">ミル</span>を取り上げた。7年目に<span class="hito">トチ</span>を見送って長老になり、13年目、薬草の袋を<span class="hito">ツル</span>にわたした。21年目の秋の終わり、炉のそばで眠るように亡くなり、<span class="hito">トチ</span>のとなりに眠った。</p>
 <p class="ancestor"><b><span class="hito">ナギ</span></b>（なぎ）29年目に63歳で眠りにつきました。浜の小さな群れの生まれ。16で<span class="hito">カシ</span>の連れ合いとして丘に来た。嵐の翌朝の浜で<span class="hito">イソ</span>を見つけて育て、オオイシで数えはじめ、<span class="hito">イソ</span>に潮を、<span class="hito">コイシ</span>に数えを教えた。21年目から長老。29年目の秋の終わり、炉のそばで静かに眠り、海の見える所でみんなに見送られた。</p>
@@ -1680,7 +1902,7 @@ details.sec>summary h2::before{content:"";flex:none;width:12px;height:12px;borde
 <p class="ancestor"><b><span class="hito">イソ</span></b>（いそ）47年目に61歳で眠りにつきました。はじまりの10年前の嵐の翌朝、浜で<span class="hito">ナギ</span>に見つけられ、<span class="hito">カシ</span>と<span class="hito">ナギ</span>の家で育った。ウルとオオウルを作り、<span class="hito">ホムラ</span>と暮らして<span class="hito">ソヨ</span>と<span class="hito">オキ</span>を育てた。長く浜を守り、潮を読んだ。47年目の冬のはじめ、青い小石を<span class="hito">オキ</span>に、ツキキザミを<span class="hito">ソヨ</span>にまかせ、海の話をしながら静かに眠った。</p>
 <p class="ancestor"><b><span class="hito">コナ</span></b>（こな）60年目に68歳で眠りにつきました。<span class="hito">カシ</span>と<span class="hito">ナギ</span>の末っ子。1年目に埋めたクリの実が7年目に実った。<span class="hito">トチ</span>じいの石割りを継ぎ、ハジケマメを見つけ、24年目に<span class="hito">ツル</span>と連れ合いになった。43年目にウツシギを始め、46年目に長老。60年目、丘じゅうのクリの花を見て、ミネアカの種をまき、冬のはじめに炉のそばで眠った。</p>
 <p class="ancestor"><b><span class="hito">ツル</span></b>（つる）61年目に66歳で眠りにつきました。<span class="hito">ヨシ</span>と<span class="hito">アケビ</span>の娘。村の呼び名の多くを名づけた。13年目に薬草の袋を受けつぎ、17年目に<span class="hito">オキ</span>を取り上げた。24年目に<span class="hito">コナ</span>と連れ合い。60年目に長老。61年目、ユキコエと名づけ、ナガアメの日に<span class="hito">ソヨ</span>へ薬草を教えて袋をあずけ、冬のはじめ、日なたで<span class="hito">ツナ</span>の手をにぎったまま眠った。</p>
-</div>
+</div></details>
 </details>
 </section>
 <section class="card fold" id="negai">
@@ -1736,6 +1958,7 @@ details.sec>summary h2::before{content:"";flex:none;width:12px;height:12px;borde
 </ul>
 </div>
 </div>
+<details class="older"><summary>もっと前の願い（57）</summary>
 <div class="wish">
 <p class="wy">57年目の願い</p>
 <p class="wq">「<span class="hito">ハヤ</span>の足が、次の夏までにすっかり治りますように」</p>
@@ -2442,12 +2665,14 @@ details.sec>summary h2::before{content:"";flex:none;width:12px;height:12px;borde
 </ul>
 </div>
 </div>
+</details>
 <h3>天のヒント</h3><ul class="plain">
 <li><span class="small">62年目・<span class="hito">ソヨ</span>へ</span> <span class="badge">村が使った</span> <span class="badge new">今年</span><br>冬の終わりの夜、<span class="hito">ソヨ</span>の夢で、湧き水のそばの<span class="hito">ツル</span>が葉を一枚ずつ裏返して日にかざしていた。目がさめると、薬草の袋のそばに葉が二枚、裏を上にして並んでいた</li>
 <li><span class="small">57年目・<span class="hito">ナツ</span>へ</span> <span class="badge">村が使った</span><br>春のはじめ、雪どけの水が引いた朝、ナカビの砂地の流木に、白い木の皮を細く裂いて編んだ小さな袋が引っかかり、中に黒い石のかけらが三つ入っていた</li>
 <li><span class="small">53年目・<span class="hito">ナツ</span>へ</span> <span class="badge">村が使った</span><br>雪どけの晴れた朝、クロミネの峰の肩から、雪の消えた黒い筋が尾根づたいに、カワネの上の沢の合う所まで下りていた</li>
 <li><span class="small">51年目・<span class="hito">コナ</span>へ</span> <span class="badge">村が使った</span><br>雪どけの朝、アカガケの裏の林のやわらかい土に、親子のシカの新しい足あとが、木の根の段をえらんでトオミイワの方へ続いていた</li>
 <li><span class="small">48年目・<span class="hito">オキ</span>へ</span> <span class="badge">村が使った</span><br>春のはじめ、ぬるい南の風のあと、ハナの浜に見なれない海草のかたまりが流れ着き、その根に青い小石がいくつもはさまっていた</li>
+</ul><details class="older"><summary>もっと前のヒント（27）</summary><ul class="plain">
 <li><span class="small">43年目・<span class="hito">コナ</span>へ</span> <span class="badge">村が使った</span><br>雪がとけた丘の南の坂の、日の当たる所にだけ、鳥が埋めたクリの実から太い芽がいくつも出ていた。日かげの芽は細かった</li>
 <li><span class="small">42年目・<span class="hito">コナ</span>へ</span> <span class="badge">村が使った</span><br>春のはじめ、重い雪でまわりの細い木が倒れ、日の当たるようになったクリの木だけが、花をびっしりつけた</li>
 <li><span class="small">41年目・<span class="hito">ミル</span>へ</span> <span class="badge">村が使った</span><br>春のはじめ、<span class="hito">ミル</span>のかごの中で割れたグツのかけらがこすれて粒になり、その粒をまぶした土のかたまりが、炉の灰の中で割れずに固く焼けていた</li>
@@ -2476,6 +2701,7 @@ details.sec>summary h2::before{content:"";flex:none;width:12px;height:12px;borde
 <li><span class="small">3年目・<span class="hito">ヨシ</span>へ</span> <span class="badge">村が使った</span><br>雪の重みで曲がったイヌガヤの若木が、はね返って雪を遠くまで飛ばした</li>
 <li><span class="small">2年目・<span class="hito">アケビ</span>へ</span> <span class="badge">村が使った</span><br>湧き水の流れにさらされた割れたカシの実は、しぶくなかった</li>
 </ul>
+</details>
 </details>
 </section>
 <section class="card fold" id="e">
@@ -2562,6 +2788,7 @@ details.sec>summary h2::before{content:"";flex:none;width:12px;height:12px;borde
 <p class="small">55年目に村で起きたことを、台の上の模型（ジオラマ）のアニメにしました。54秒・縄文の音の曲つき。</p>
 <video controls playsinline preload="none" poster="annai/poster_y0055.jpg" width="1280" height="720" style="display:block;width:100%;height:auto;border-radius:12px;background:#000"><source src="annai/jinrui_y0055_720p.mp4" type="video/mp4"></video>
 <p class="small">場面：雲の夜のワライヨで連れ合いに／<span class="hito">オキ</span>は<span class="hito">ミル</span>のホリヤへ／ひねった足首にソエギ／治った足で<span class="hito">クリ</span>拾い／八十二かごの冬／天への願い</p>
+<details class="older"><summary>もっと前のアニメ（54本）</summary>
 <h3>54年目の村のアニメ</h3>
 <p class="small">54年目に村で起きたことを、台の上の模型（ジオラマ）のアニメにしました。54秒・縄文の音の曲つき。</p>
 <video controls playsinline preload="none" poster="annai/poster_y0054.jpg" width="1280" height="720" style="display:block;width:100%;height:auto;border-radius:12px;background:#000"><source src="annai/jinrui_y0054_720p.mp4" type="video/mp4"></video>
@@ -2778,6 +3005,7 @@ details.sec>summary h2::before{content:"";flex:none;width:12px;height:12px;borde
 <p class="small">1年目の村を、台の上の模型（ジオラマ）にして案内します。54秒・縄文の音（土の笛・土の鈴・皮の太鼓）の曲つき。</p>
 <video controls playsinline preload="none" poster="annai/poster.jpg" width="1280" height="720" style="display:block;width:100%;height:auto;border-radius:12px;background:#000"><source src="annai/jinrui_annai_720p.mp4" type="video/mp4"></video>
 <p class="small">場面：はじまり（村の全景）／夏の雪の森を見つける／実りの秋／ネムリアナ／住人の暮らし／天への願い</p>
+</details>
 </details>
 </section>
 <section class="card fold more" id="kuwashiku">
