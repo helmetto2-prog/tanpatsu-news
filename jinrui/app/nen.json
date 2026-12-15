@@ -1,6 +1,6 @@
 {
-  "updated": "2026-12-15 00:51",
-  "latest": 64,
+  "updated": "2026-12-16 00:50",
+  "latest": 65,
   "hito": [
     "クリ",
     "ミル",
@@ -789,8 +789,8 @@
       "img": "../img/y0059.jpg",
       "koe": "../koe/y0059.mp3",
       "anime": "../annai/jinrui_y0059_720p.mp4",
-      "animeReady": false,
-      "poster": null
+      "animeReady": true,
+      "poster": "../annai/poster_y0059.jpg"
     },
     {
       "y": 60,
@@ -854,6 +854,19 @@
       "img": "../img/y0064.jpg",
       "koe": "../koe/y0064.mp3",
       "anime": "../annai/jinrui_y0064_720p.mp4",
+      "animeReady": false,
+      "poster": null
+    },
+    {
+      "y": 65,
+      "title": "65年目　ミチアキの年",
+      "name": "ミチアキの年",
+      "headline": "クリの実の満ちた秋、谷の人を丘へ招くと決めた。峰の肩ではホダが足をひねった",
+      "date": "",
+      "page": "../nen/65/",
+      "img": "../img/y0065.jpg",
+      "koe": "../koe/y0065.mp3",
+      "anime": "../annai/jinrui_y0065_720p.mp4",
       "animeReady": false,
       "poster": null
     }
