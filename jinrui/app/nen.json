@@ -1,6 +1,6 @@
 {
-  "updated": "2026-12-16 00:50",
-  "latest": 65,
+  "updated": "2026-12-17 00:50",
+  "latest": 66,
   "hito": [
     "クリ",
     "ミル",
@@ -22,7 +22,8 @@
     "ハヤ",
     "ヤナ",
     "アサギ",
-    "ホダ"
+    "ホダ",
+    "ヒバ"
   ],
   "years": [
     {
@@ -867,6 +868,19 @@
       "img": "../img/y0065.jpg",
       "koe": "../koe/y0065.mp3",
       "anime": "../annai/jinrui_y0065_720p.mp4",
+      "animeReady": false,
+      "poster": null
+    },
+    {
+      "y": 66,
+      "title": "66年目　トリノクラの年",
+      "name": "トリノクラの年",
+      "headline": "谷のアサギとヒバがはじめて丘へ。不作の秋はワラビの粉とトリノクラで乗りこえた",
+      "date": "",
+      "page": "../nen/66/",
+      "img": "../img/y0066.jpg",
+      "koe": "../koe/y0066.mp3",
+      "anime": "../annai/jinrui_y0066_720p.mp4",
       "animeReady": false,
       "poster": null
     }
