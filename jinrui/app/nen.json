@@ -1,6 +1,6 @@
 {
-  "updated": "2026-12-17 00:50",
-  "latest": 66,
+  "updated": "2026-12-18 00:49",
+  "latest": 67,
   "hito": [
     "クリ",
     "ミル",
@@ -9,6 +9,7 @@
     "オキ",
     "ナツ",
     "ツナ",
+    "アサギ",
     "トチ",
     "シイ",
     "ナギ",
@@ -21,7 +22,6 @@
     "ツル",
     "ハヤ",
     "ヤナ",
-    "アサギ",
     "ホダ",
     "ヒバ"
   ],
@@ -803,8 +803,8 @@
       "img": "../img/y0060.jpg",
       "koe": "../koe/y0060.mp3",
       "anime": "../annai/jinrui_y0060_720p.mp4",
-      "animeReady": false,
-      "poster": null
+      "animeReady": true,
+      "poster": "../annai/poster_y0060.jpg"
     },
     {
       "y": 61,
@@ -881,6 +881,19 @@
       "img": "../img/y0066.jpg",
       "koe": "../koe/y0066.mp3",
       "anime": "../annai/jinrui_y0066_720p.mp4",
+      "animeReady": false,
+      "poster": null
+    },
+    {
+      "y": 67,
+      "title": "67年目　峰の肩の杖の年",
+      "name": "峰の肩の杖の年",
+      "headline": "ホダに送り出され、谷のアサギが村の者に。ナツと連れ合いになった",
+      "date": "",
+      "page": "../nen/67/",
+      "img": "../img/y0067.jpg",
+      "koe": "../koe/y0067.mp3",
+      "anime": "../annai/jinrui_y0067_720p.mp4",
       "animeReady": false,
       "poster": null
     }
