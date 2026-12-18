@@ -1,6 +1,6 @@
 {
-  "updated": "2026-12-18 00:49",
-  "latest": 67,
+  "updated": "2026-12-19 00:53",
+  "latest": 68,
   "hito": [
     "クリ",
     "ミル",
@@ -816,8 +816,8 @@
       "img": "../img/y0061.jpg",
       "koe": "../koe/y0061.mp3",
       "anime": "../annai/jinrui_y0061_720p.mp4",
-      "animeReady": false,
-      "poster": null
+      "animeReady": true,
+      "poster": "../annai/poster_y0061.jpg"
     },
     {
       "y": 62,
@@ -894,6 +894,19 @@
       "img": "../img/y0067.jpg",
       "koe": "../koe/y0067.mp3",
       "anime": "../annai/jinrui_y0067_720p.mp4",
+      "animeReady": false,
+      "poster": null
+    },
+    {
+      "y": 68,
+      "title": "68年目　谷の言葉の年",
+      "name": "谷の言葉の年",
+      "headline": "峰の肩でひざを痛めた谷のヒバを、みんなでかついで丘へ。ひと冬を丘でこす",
+      "date": "",
+      "page": "../nen/68/",
+      "img": "../img/y0068.jpg",
+      "koe": "../koe/y0068.mp3",
+      "anime": "../annai/jinrui_y0068_720p.mp4",
       "animeReady": false,
       "poster": null
     }
