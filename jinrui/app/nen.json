@@ -1,6 +1,6 @@
 {
-  "updated": "2026-12-19 00:53",
-  "latest": 68,
+  "updated": "2026-12-20 00:53",
+  "latest": 69,
   "hito": [
     "クリ",
     "ミル",
@@ -829,8 +829,8 @@
       "img": "../img/y0062.jpg",
       "koe": "../koe/y0062.mp3",
       "anime": "../annai/jinrui_y0062_720p.mp4",
-      "animeReady": false,
-      "poster": null
+      "animeReady": true,
+      "poster": "../annai/poster_y0062.jpg"
     },
     {
       "y": 63,
@@ -907,6 +907,19 @@
       "img": "../img/y0068.jpg",
       "koe": "../koe/y0068.mp3",
       "anime": "../annai/jinrui_y0068_720p.mp4",
+      "animeReady": false,
+      "poster": null
+    },
+    {
+      "y": 69,
+      "title": "69年目　ヌクイシの年",
+      "name": "ヌクイシの年",
+      "headline": "夢の石でヒバのひざがやわらぎ、ヒバは手作りの杖を持ってホダの待つ谷へ帰った",
+      "date": "",
+      "page": "../nen/69/",
+      "img": "../img/y0069.jpg",
+      "koe": "../koe/y0069.mp3",
+      "anime": "../annai/jinrui_y0069_720p.mp4",
       "animeReady": false,
       "poster": null
     }
