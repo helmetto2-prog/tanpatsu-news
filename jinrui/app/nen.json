@@ -1,6 +1,6 @@
 {
-  "updated": "2026-12-20 00:53",
-  "latest": 69,
+  "updated": "2026-12-21 00:56",
+  "latest": 70,
   "hito": [
     "クリ",
     "ミル",
@@ -10,6 +10,8 @@
     "ナツ",
     "ツナ",
     "アサギ",
+    "ヒバ",
+    "結葉",
     "トチ",
     "シイ",
     "ナギ",
@@ -22,8 +24,7 @@
     "ツル",
     "ハヤ",
     "ヤナ",
-    "ホダ",
-    "ヒバ"
+    "ホダ"
   ],
   "years": [
     {
@@ -842,8 +843,8 @@
       "img": "../img/y0063.jpg",
       "koe": "../koe/y0063.mp3",
       "anime": "../annai/jinrui_y0063_720p.mp4",
-      "animeReady": false,
-      "poster": null
+      "animeReady": true,
+      "poster": "../annai/poster_y0063.jpg"
     },
     {
       "y": 64,
@@ -920,6 +921,19 @@
       "img": "../img/y0069.jpg",
       "koe": "../koe/y0069.mp3",
       "anime": "../annai/jinrui_y0069_720p.mp4",
+      "animeReady": false,
+      "poster": null
+    },
+    {
+      "y": 70,
+      "title": "70年目　ナカヤスミの年",
+      "name": "ナカヤスミの年",
+      "headline": "ヒバが峰の肩をこえて村の者に。秋の終わり、アサギに女の子が生まれた",
+      "date": "",
+      "page": "../nen/70/",
+      "img": "../img/y0070.jpg",
+      "koe": "../koe/y0070.mp3",
+      "anime": "../annai/jinrui_y0070_720p.mp4",
       "animeReady": false,
       "poster": null
     }
