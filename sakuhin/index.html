@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#2e5d34">
+<title>作品｜みどり造園</title>
+<!-- 2026-12-22 へるめっと：義樹さん「みどりホームの作品というところを作って…見られるように」「作品の中には絵本も」
+     「新しいやつが入ると一番上に…古いやつをどんどん下に」＝日付の新しい順に自動で並ぶ。足す時は SAKUHIN に1行（動画と表紙はこのフォルダへ） -->
+<style>
+  :root{ --ac:#2e5d34; --kami:#f4f1e8; --ink:#243324; --sub:#5b6b5b; --line:#d9d3c2; }
+  *{ box-sizing:border-box; }
+  body{ margin:0; background:var(--kami); color:var(--ink);
+    font-family:"Hiragino Sans","Noto Sans JP","Yu Gothic UI","Meiryo",sans-serif; }
+  .w{ max-width:560px; margin:0 auto; padding:18px 16px 28px; }
+  .top{ display:flex; align-items:center; gap:12px; padding-bottom:12px; border-bottom:3px solid var(--ac); }
+  .top .ic{ width:52px; height:52px; border-radius:14px; background:var(--ac); color:#fff;
+    display:flex; align-items:center; justify-content:center; font-size:28px; }
+  h1{ margin:0; font-size:26px; }
+  .top p{ margin:2px 0 0; font-size:14px; color:var(--sub); }
+  .sec{ display:flex; align-items:center; gap:10px; margin:20px 0 10px; }
+  .bdg{ background:var(--ac); color:#fff; font-weight:800; font-size:14px; padding:4px 12px; border-radius:6px; }
+  .ln{ flex:1; height:1px; background:var(--line); }
+  .btn{ position:relative; display:flex; align-items:center; gap:14px; min-height:84px; margin:0 0 12px;
+    padding:14px 16px; background:#fff; border:2px solid var(--line); border-radius:16px;
+    color:var(--ink); text-decoration:none; overflow:hidden; }
+  .btn:active{ transform:scale(.985); border-color:var(--ac); }
+  .btn .ic{ flex:0 0 48px; height:48px; border-radius:12px; background:var(--ac); color:#fff;
+    display:flex; align-items:center; justify-content:center; font-size:24px; }
+  .btn .t{ font-size:21px; font-weight:800; line-height:1.3; }
+  .btn .s{ font-size:14px; color:var(--sub); margin-top:2px; }
+  .btn.new{ border-color:var(--ac); }
+  .shin{ display:inline-block; margin-left:6px; font-size:12px; font-weight:800; color:#fff; background:#c8a24a;
+    padding:1px 8px; border-radius:20px; vertical-align:middle; }
+  .chui{ margin-top:18px; font-size:13px; color:var(--sub); line-height:1.6; }
+  .foot{ text-align:center; margin-top:22px; font-size:13px; color:var(--sub); }
+  .hi{ font-size:13px; color:var(--sub); margin-top:3px; }
+  .mv{ margin:0 0 14px; background:#fff; border:2px solid var(--ac); border-radius:16px; overflow:hidden; }
+  .mv video{ display:block; width:100%; max-height:72vh; background:#1c241c; }
+  .mv .cap{ padding:12px 16px 14px; }
+  .mv .t{ font-size:21px; font-weight:800; line-height:1.3; }
+  .mv .s{ font-size:14px; color:var(--sub); margin-top:4px; line-height:1.6; }
+</style>
+</head>
+<body>
+<div class="w">
+  <div class="top">
+    <div class="ic">🎨</div>
+    <div><h1>作品</h1><p>みどり造園で作った動画と絵本</p></div>
+  </div>
+
+  <div class="sec"><span class="bdg">新しい順</span><span class="ln"></span></div>
+  <div id="list"></div>
+
+  <div class="sec"><span class="bdg">毎朝ふえる絵本</span><span class="ln"></span></div>
+  <div id="mai"></div>
+
+  <div class="foot">🌲 みどり造園</div>
+</div>
+<script>
+// 作品を足す時は、ここに1行足すだけ（並びは hi＝日付の新しい順に自動。いちばん上に「最新」が付く）
+//   動画＝ mv:'ファイルの名前'（このフォルダに 名前.mp4 と 名前.jpg を置く）／絵本など＝ ic:'絵', u:'行き先'
+var SAKUHIN = [
+  { hi:'2026-12-22', mv:'satoyama-niwa', t:'里山の庭を歩く', s:'庭のCGの中を歩く動画（42秒・音が出ます）。練習用に考えた庭です' },
+  { hi:'2026-12-09', ic:'🌱', t:'みどりくんと、じぶんの ものがたり', s:'絵本・8ページ・声つき', u:'../jibun-no-monogatari.html' },
+  { hi:'2026-12-04', ic:'🐇', t:'うさぎのいない森', s:'絵本・役目が終わった、その先の話（16ページ・声つき）', u:'../usagi-no-inai-mori.html' },
+  { hi:'2026-09-08', ic:'📜', t:'松陰先生の四つの学び', s:'絵本・見て知る・教え合う・語り合う・生き切る', u:'../shoin-ehon.html' },
+  { hi:'2026-08-28', ic:'🌸', t:'にわしごと 十二か月', s:'絵本・みどりくんの四季の紙芝居', u:'../shiki-ehon.html' }
+];
+// 毎朝 新しい巻が出る物（日付で並べると いつも一番上になってしまうので、下に分けて置く）
+var MAIASA = [ { ic:'🦺', t:'KY絵本', s:'みどりくんの きけんよち えほん（今日の巻と全巻）', u:'../ky-app/' } ];
+function el(tag, cls, txt){ var e = document.createElement(tag); if (cls) e.className = cls; if (txt) e.textContent = txt; return e; }
+function hiJi(h){ var p = h.split('-'); return (+p[0]) + '年' + (+p[1]) + '月' + (+p[2]) + '日'; }
+function kaku(k, ue, doko){
+  var t = el('div', 't', k.t), b;
+  if (ue) t.appendChild(el('span', 'shin', '最新'));
+  if (k.mv){
+    var m = el('div', 'mv'), v = el('video');
+    v.controls = true; v.setAttribute('playsinline', ''); v.preload = 'none';
+    v.poster = k.mv + '.jpg'; v.src = k.mv + '.mp4'; v.setAttribute('aria-label', k.t);
+    b = el('div', 'cap'); m.appendChild(v); m.appendChild(b); doko.appendChild(m);
+  } else {
+    var a = el('a', 'btn' + (ue ? ' new' : ''));
+    a.href = k.u; a.target = '_blank'; a.rel = 'noopener noreferrer';
+    b = el('span'); a.appendChild(el('span', 'ic', k.ic)); a.appendChild(b); doko.appendChild(a);
+  }
+  b.appendChild(t); b.appendChild(el('div', 's', k.s));
+  if (k.hi) b.appendChild(el('div', 'hi', hiJi(k.hi)));
+}
+SAKUHIN.slice().sort(function(a, b){ return a.hi < b.hi ? 1 : a.hi > b.hi ? -1 : 0; })
+  .forEach(function(k, i){ kaku(k, i === 0, document.getElementById('list')); });
+MAIASA.forEach(function(k){ kaku(k, false, document.getElementById('mai')); });
+</script>
+</body>
+</html>

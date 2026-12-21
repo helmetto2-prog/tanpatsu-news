@@ -8,31 +8,54 @@
 <meta name="theme-color" content="#2f5d34">
 <title>みどり ホーム</title>
 <link rel="manifest" href="manifest.webmanifest">
+<link rel="preconnect" href="https://script.google.com">
+<link rel="preconnect" href="https://script.googleusercontent.com" crossorigin>
 <!-- 2026-11-26 絵を「専務」から みんな用（みどりくん・「専務」の字なし）に（義樹さん「専務というのが出ちゃっています…普通の先方が出るアプリの絵に」「やっぱり みどりくんにして 専務という字だけなくしたら良い」）。LINE に貼った時の絵もこれ。2026-11-26 夕方 ヘルメットと作業着・やさしい顔のみどりくんに（義樹さん「ヘルメットと作業着を入れて眼鏡なしの絵に」「顔も見本の優しい感じに」「案３」） -->
 <meta property="og:title" content="みどり ホーム">
 <meta property="og:image" content="https://helmetto2-prog.github.io/tanpatsu-news/icons/midori-home-512.png">
 <link rel="icon" type="image/png" sizes="192x192" href="../icons/midori-home-192.png">
 <link rel="apple-touch-icon" href="../icons/midori-home-192.png">
+<!-- 2026-12-22 作り直し（へるめっと）：義樹さん「表示されるまでの時間が気になる」「白い画面が続くともやもや」「裏で読み込んでおいて」
+     ・ホームはこのページが自分で描く。前に見た中身をスマホが覚えていて、開いた瞬間に出す→裏で新しくする（GAS の ?hw=・速いホーム.gs）
+     ・GAS の画面（日報など）は、みどりくんの「読みこみ中」をかぶせて開く。スケジュールボードは裏で先に開いておく
+     ・?hw= が使えない時・知らないアドレスの時は、前のやり方（GAS のホームをはめ込む）に戻る
+     home と senmu は 出面カレンダー\速いホーム_20261222\入口\build.py で作る＝手で片方だけ直さない -->
 <style>
   :root{ --midori:#2f5d34; --kami:#f4f1e8; --sumi:#22301f; --usui:#e3ecdf; }
   *{ box-sizing:border-box; }
   html,body{ margin:0; height:100%; background:var(--kami); color:var(--sumi);
     font-family:"Hiragino Sans","Noto Sans JP","Yu Gothic UI",sans-serif; }
   body{ overflow:hidden; }
+  /* ホーム（このページが描く） */
+  #ie{ position:fixed; inset:0; overflow-y:auto; -webkit-overflow-scrolling:touch; background:var(--kami);
+    padding-top:env(safe-area-inset-top, 0px); padding-bottom:calc(64px + env(safe-area-inset-bottom, 0px)); }
+  /* 裏で新しくしている間の細い線（画面はもう使える） */
+  #sen{ position:fixed; left:0; right:0; top:0; height:3px; z-index:4; overflow:hidden; pointer-events:none; }
+  #sen::after{ content:""; position:absolute; inset:0; width:35%; background:#c8a24a; animation:nagare 1.1s linear infinite; }
+  @keyframes nagare{ from{ transform:translateX(-100%);} to{ transform:translateX(300%);} }
   /* アプリをはめる枠：上の帯の高さ（--obi）ぶん上へずらして、帯を画面の外へ出す */
-  /* 初めの値は 0（2026-11-08 義樹さんのスマホでは帯がはじめから出ていなかった＝140 だと見出しが切れた） */
-  #waku{ position:fixed; left:0; right:0; top:0; bottom:0; overflow:hidden; }
-  #app{ position:absolute; left:0; width:100%; border:0; display:block;
-    top:calc(-1 * var(--obi, 0px)); height:calc(100% + var(--obi, 0px)); background:#fff; }
-  /* 左上のすみ：2回トンで「設定」を開く（アプリの見出しの余白の上だけ） */
+  #waku{ position:fixed; inset:0; overflow:hidden; z-index:2; background:var(--kami); }
+  #waku.ura{ visibility:hidden; z-index:0; pointer-events:none; }
+  #waku iframe{ position:absolute; left:0; width:100%; border:0; display:block; background:var(--kami);
+    top:calc(-1 * var(--obi, 0px)); height:calc(100% + var(--obi, 0px)); }
+  #waku iframe.ura{ visibility:hidden; pointer-events:none; }
+  /* 読みこみ中（白い画面のかわり） */
+  #ooi{ position:fixed; inset:0; z-index:3; display:flex; flex-direction:column; align-items:center; justify-content:center;
+    gap:14px; padding:24px; text-align:center; background:var(--kami); transition:opacity .22s; }
+  #ooi.kieru{ opacity:0; pointer-events:none; }
+  #ooi img{ width:132px; height:132px; border-radius:30px; animation:yure 1.6s ease-in-out infinite; }
+  @keyframes yure{ 0%,100%{ transform:translateY(0) rotate(-2deg);} 50%{ transform:translateY(-10px) rotate(2deg);} }
+  #ooiT{ text-wrap:balance; font-size:23px; font-weight:800; color:var(--midori); }
+  #ooiS{ font-size:16px; color:#5b6658; line-height:1.6; min-height:1.6em; }
+  .bo{ width:190px; height:8px; border-radius:8px; background:#dfe6d8; overflow:hidden; position:relative; }
+  .bo::after{ content:""; position:absolute; top:0; bottom:0; width:40%; border-radius:8px; background:var(--midori); animation:nagare 1.3s ease-in-out infinite; }
+  @media (prefers-reduced-motion:reduce){ #ooi img{ animation:none; } }
   #sumi{ position:fixed; left:0; top:0; width:48px; height:22px; z-index:5; }
-  /* 設定を開く小さな⚙（2026-11-08 スマホのカスタムタブでは すみの2回トンが効かなかったため）。下の左に半分すけて置く */
   #gear{ position:fixed; z-index:6; left:calc(10px + env(safe-area-inset-left, 0px));
     bottom:calc(12px + env(safe-area-inset-bottom, 0px)); width:44px; height:44px; min-height:0; padding:0;
     border-radius:50%; font-size:22px; line-height:44px; background:rgba(47,93,52,.55); color:#fff;
     box-shadow:0 2px 6px rgba(0,0,0,.3); }
   .hidden{ display:none !important; }
-  /* 設定の板 */
   #ita{ position:fixed; inset:0; z-index:10; overflow:auto; background:var(--kami); padding:20px 16px 32px; }
   #ita.mihon{ inset:auto 0 0 0; max-height:62%; border-top:4px solid var(--midori);
     box-shadow:0 -6px 24px rgba(0,0,0,.25); }
@@ -42,19 +65,31 @@
   .chiisai{ font-size:14px; color:#5b6658; }
   textarea{ width:100%; font-size:16px; padding:10px; border:2px solid #b9c7b3; border-radius:12px;
     min-height:84px; resize:vertical; background:#fff; }
-  .narabi{ display:flex; gap:10px; flex-wrap:wrap; margin-top:10px; }
+  .narabi{ display:flex; gap:10px; flex-wrap:wrap; margin-top:10px; justify-content:center; }
   button{ font:inherit; font-size:18px; font-weight:700; border:0; border-radius:14px;
     padding:14px 18px; min-height:52px; background:var(--usui); color:var(--midori); }
   button.omo{ background:var(--midori); color:#fff; flex:1; }
   .obi-ue{ display:flex; align-items:center; gap:10px; margin-top:6px; }
-  .obi-ue input[type=range]{ flex:1; height:36px; }
+  .obi-ue input[type=range]{ flex:1; height:36px; min-width:0; }
   .obi-ue button{ min-width:60px; }
   #obiAtai{ font-size:18px; font-weight:700; min-width:64px; text-align:right; }
   #ayamari{ color:#b3261e; font-weight:700; }
 </style>
 </head>
 <body>
-<div id="waku" class="hidden"><iframe id="app" title="みどり ホーム" allow="clipboard-write"></iframe></div>
+<main id="ie" class="hidden"></main>
+<div id="sen" class="hidden" aria-hidden="true"></div>
+<div id="waku" class="ura"></div>
+<div id="ooi" class="hidden" role="status" aria-live="polite">
+  <img src="../icons/midori-home-192.png" alt="">
+  <div id="ooiT"></div>
+  <div class="bo"></div>
+  <div id="ooiS"></div>
+  <div class="narabi hidden" id="ooiB">
+    <button id="ooiMou" type="button">もう一度ひらく</button>
+    <button id="ooiIe" type="button">◀ ホームへ</button>
+  </div>
+</div>
 <div id="sumi" class="hidden" aria-hidden="true"></div>
 <button id="gear" class="hidden" type="button" aria-label="入口の設定（帯の高さ）" title="入口の設定">⚙</button>
 
@@ -62,7 +97,7 @@
   <!-- ① アドレスを入れる -->
   <section id="dan1">
     <h1>みどりのホームの入口</h1>
-    <p>みどりのホームを、上の帯を出さずに開くための入口です。</p>
+    <p>みどりのホームを、上の帯を出さずに、すばやく開くための入口です。</p>
     <h2>① アプリのアドレスを貼る（最初の1回だけ）</h2>
     <p class="chiisai">専務から届いた自分用のアドレスを長押しして「コピー」し、ここに貼ってください。アドレスはこのスマホの中だけに覚えます（人に見せない・送らない）。</p>
     <textarea id="adoresu" inputmode="url" autocomplete="off" autocapitalize="off" spellcheck="false"
@@ -77,7 +112,7 @@
   <section id="dan2" class="hidden">
     <h2 style="margin-top:0">② 上の帯があれば、かくれるまで動かす</h2>
     <p class="chiisai">アプリの見出し（日付など）がそのまま見えていれば、0 のままで「決定」。<br>
-      上に「このアプリケーションは Google Apps Script の…」の帯が出ていたら、＋で帯がちょうど見えなくなる所まで動かして「決定」。アプリの上の部分まで切れたら − で戻してください。</p>
+      日報などの画面の上に「このアプリケーションは Google Apps Script の…」の帯が出ていたら、＋で帯がちょうど見えなくなる所まで動かして「決定」。</p>
     <div class="obi-ue">
       <button id="hiku" type="button">−</button>
       <input id="obi" type="range" min="0" max="260" step="2" value="0" aria-label="帯の高さ">
@@ -91,127 +126,353 @@
     <div class="narabi">
       <button id="home" type="button" style="flex:1">◀ ホームへ戻る</button>
     </div>
-    <p class="chiisai">あとで直したい時は、画面の<b>左下の ⚙</b> を押すとこの板が出ます（左上のすみを2回トンでも出ます）。<br>
+    <p class="chiisai">あとで直したい時は、画面の<b>左下の ⚙</b> を押すとこの板が出ます。<br>
       アプリが真っ白・「接続が拒否されました」と出る時は、専務に知らせてください。</p>
   </section>
 </div>
 
 <script>
 "use strict";
-const KEY = "midori-home-wrap-v1";   // 専務の入口（senmu-wrap-v1）とは別に覚える
+const KEY = "midori-home-wrap-v1";
+const KEY_IE = KEY + "-ie", KEY_KZ = KEY + "-kazu";     // 前に見たホームの中身／件数（このスマホの中だけ・自分のキーだけを触る）
 const OK_URL = /^https:\/\/script\.google\.com\/(a\/[^/]+\/)?macros\/s\/[A-Za-z0-9_-]+\/(exec|dev)(\?[^#\s]*)?$/;
 const $ = (id) => document.getElementById(id);
+function yomu(k){ try { return JSON.parse(localStorage.getItem(k) || "null") || {}; } catch (e) { return {}; } }
+function kaku(k, o){ try { localStorage.setItem(k, JSON.stringify(o)); } catch (e) {} }
+function kesu(k){ try { localStorage.removeItem(k); } catch (e) {} }
+let st = Object.assign({ url: "", obi: 0 }, yomu(KEY));
+const kakuSt = () => kaku(KEY, st);
 
-function yomu(){ try { return JSON.parse(localStorage.getItem(KEY) || "null") || {}; } catch (e) { return {}; } }
-function kaku(o){ try { localStorage.setItem(KEY, JSON.stringify(o)); } catch (e) {} }
-let st = Object.assign({ url: "", obi: 0 }, yomu());   // 覚えた値があればそちら（義樹さんのスマホは 0 で決定ずみ）
-
-// はめこむ時は ?wrap=1 を付ける（GAS 側が「入口の中だ」と分かるように）
-function wrapTsuki(u){
-  const x = new URL(u);
-  x.searchParams.set("wrap", "1");
-  return x.toString();
+/* ---------- アドレス ---------- */
+function wrapTsuki(u){ const x = new URL(u); x.searchParams.set("wrap", "1"); return x.toString(); }
+// ホームのアドレスか（?me= ／ ?gh= ／ ?kanri=…&home=1 だけで、ほかの印が無い）。違えば ""、合えば比べる用の字
+function ieKa(u){
+  if (!OK_URL.test(u)) return "";
+  const q = new URL(u).searchParams, aru = [...q.keys()].filter((k) => k !== "wrap").sort().join(",");
+  if (aru === "me") return "me:" + q.get("me");
+  if (aru === "gh") return "gh:" + q.get("gh");
+  if (aru === "home,kanri") return "kanri:" + q.get("kanri");
+  return "";
 }
 function obiWo(n){
-  n = Math.max(0, Math.min(260, Math.round(n)));
-  st.obi = n;
+  n = Math.max(0, Math.min(260, Math.round(n))); st.obi = n;
   document.documentElement.style.setProperty("--obi", n + "px");
   $("obi").value = n; $("obiAtai").textContent = n;
 }
-function hiraku(u){
-  $("app").src = wrapTsuki(u);
-  $("waku").classList.remove("hidden");
+
+/* ---------- 読みこみ中（白い画面のかわり） ---------- */
+let ooiT1 = 0, ooiT2 = 0, ooiMou = null;
+function ooiDasu(dai, mou){
+  clearTimeout(ooiT1); clearTimeout(ooiT2); ooiMou = mou;
+  $("ooiT").textContent = dai; $("ooiS").textContent = "読みこみ中…"; $("ooiB").classList.add("hidden");
+  $("ooi").classList.remove("hidden", "kieru");
+  ooiT1 = setTimeout(() => { $("ooiS").textContent = "もう少しで開きます"; }, 6000);
+  ooiT2 = setTimeout(() => { $("ooiS").textContent = "電波が弱いか、混んでいるようです"; $("ooiB").classList.remove("hidden"); }, 20000);
+}
+function ooiKesu(){
+  clearTimeout(ooiT1); clearTimeout(ooiT2);
+  $("ooi").classList.add("kieru");
+  ooiT1 = setTimeout(() => $("ooi").classList.add("hidden"), 240);
+}
+$("ooiMou").addEventListener("click", () => { if (ooiMou) ooiMou(); });
+$("ooiIe").addEventListener("click", () => ieHe());
+
+/* ---------- GAS の画面（日報・承認・カレンダーなど） ---------- */
+const SAKI_KAGIRI = 180000;   // 裏で開いておいた画面を使うのは3分まで（古い予定を見せないため）
+let ima = null, saki = null;  // ima＝今見えている枠／saki＝裏で開いてある枠  { url, f, at, yomi }
+function wakuTsukuru(url, ura){
+  const f = document.createElement("iframe");
+  f.title = "みどり ホーム"; f.allow = "clipboard-write"; if (ura) f.className = "ura";
+  const o = { url, f, at: Date.now(), yomi: false, go: null };
+  f.addEventListener("load", () => { o.yomi = true; if (o.go) o.go(); });
+  f.src = wrapTsuki(url);
+  $("waku").appendChild(f);
+  return o;
+}
+function wakuSuteru(o){ if (o && o.f.parentNode) o.f.remove(); }
+function gamenDasu(url, dai){
+  if (ima && ima !== saki) wakuSuteru(ima);
+  if (saki && (saki.url !== url || Date.now() - saki.at > SAKI_KAGIRI)) { if (ima === saki) ima = null; wakuSuteru(saki); saki = null; }
+  const o = saki || wakuTsukuru(url, false);
+  ima = o; o.f.className = "";
+  $("waku").classList.remove("ura"); $("ie").classList.add("hidden"); $("sen").classList.add("hidden");
   $("sumi").classList.remove("hidden");
-  $("gear").classList.toggle("hidden", !$("ita").classList.contains("hidden"));
+  gearWo();
+  if (o.yomi) { $("ooi").classList.add("hidden"); return; }
+  ooiDasu(dai || "ひらいています", () => { if (saki === o) saki = null; wakuSuteru(o); ima = null; gamenDasu(url, dai); });
+  o.go = () => { if (ima === o) setTimeout(() => { if (ima === o) ooiKesu(); }, 250); };
 }
-function itaDasu(dan){
-  $("ita").classList.remove("hidden");
-  $("dan1").classList.toggle("hidden", dan !== 1);
-  $("dan2").classList.toggle("hidden", dan !== 2);
-  $("ita").classList.toggle("mihon", dan === 2);   // ②はアプリを見ながら合わせる
-  $("gear").classList.add("hidden");
+// 開く：スマホの「戻る」でホームへ戻れるように、しおりを1つ足す
+let kasane = [];
+function gamenHe(url, dai){
+  if (ieKa(url) && ieKa(url) === ieKa(st.url)) { ieHe(); return; }
+  kasane.push({ url, dai });
+  try { history.pushState({ mi: kasane.length }, ""); } catch (e) {}
+  gamenDasu(url, dai);
 }
-function itaShimau(){
-  $("ita").classList.add("hidden");
-  $("gear").classList.toggle("hidden", $("waku").classList.contains("hidden"));
+window.addEventListener("popstate", (e) => {
+  const n = (e.state && e.state.mi) || 0;
+  if (n > 0 && kasane[n - 1]) { kasane.length = n; gamenDasu(kasane[n - 1].url, kasane[n - 1].dai); }
+  else { kasane = []; ieDasu(); }
+});
+function ieHe(){
+  kasane = [];
+  try { if (history.state && history.state.mi) history.replaceState({ mi: 0 }, ""); } catch (e) {}
+  ieDasu();
+}
+// 裏で先に開いておく：ホームを出し終わってから、スケジュールボードだけ（電波を節約する設定・遅い回線の時はしない）
+function sakiYomi(){
+  const c = navigator.connection || {};
+  if (c.saveData || /2g/.test(c.effectiveType || "") || document.visibilityState !== "visible") return;
+  const u = ie && ie.links && ie.links.board;
+  if (!u || !OK_URL.test(u) || ima) return;
+  if (saki && Date.now() - saki.at < SAKI_KAGIRI) return;
+  wakuSuteru(saki); saki = wakuTsukuru(u, true);
 }
 
-// ① アドレス
+/* ---------- ホーム（このページが描く） ---------- */
+let ie = null, ne = null, atIe = 0, atKz = 0, kyuShiki = false;   // ie＝中身／ne＝描いた所（shadow root）／kyuShiki＝前のやり方
+let kz = {};
+const WD = ["日", "月", "火", "水", "木", "金", "土"], SAKKI = "（さっきの数・新しくしています）";
+const q = (s) => ne.querySelector(s), qa = (s) => [...ne.querySelectorAll(s)];
+const el = (tag, cls, t) => { const x = document.createElement(tag); if (cls) x.className = cls; if (t != null) x.textContent = t; return x; };
+const md = (s) => { const m = String(s || "").match(/^\d{4}-(\d{2})-(\d{2})$/); return m ? (+m[1]) + "/" + (+m[2]) : ""; };
+
+async function toru(hw){
+  const x = new URL(st.url); x.searchParams.set("hw", hw);
+  const ac = new AbortController(), t = setTimeout(() => ac.abort(), 30000);
+  try {
+    const r = await fetch(x, { credentials: "omit", referrerPolicy: "no-referrer", signal: ac.signal });
+    return JSON.parse(await r.text());
+  } finally { clearTimeout(t); }
+}
+function tsunagu(a, url, dai){
+  a.href = url; a.target = "_blank"; a.rel = "noopener noreferrer";
+  if (OK_URL.test(url)) a.addEventListener("click", (ev) => { ev.preventDefault(); gamenHe(url, dai); });
+}
+function hiduke(){
+  if (!ne || !q("#hd")) return;
+  const d = new Date();
+  q("#hd").textContent = (d.getMonth() + 1) + "月" + d.getDate() + "日";
+  q("#hw").textContent = "（" + WD[d.getDay()] + "）";
+}
+function egaku(){
+  const moto = $("ie"), ue = moto.scrollTop;
+  ne = moto.shadowRoot || moto.attachShadow({ mode: "open" });
+  const css = ie.css.replace(/:root\b/g, ":host").replace(/(^|\})\s*body\s*\{/g, "$1 .hon{");
+  ne.innerHTML = "";
+  const s = document.createElement("style"); s.textContent = css; ne.appendChild(s);
+  const h = el("div", "hon"); h.innerHTML = ie.html; ne.appendChild(h);
+  const dai = (a) => { const t = a.querySelector(".t"); return t ? (t.firstChild ? t.firstChild.textContent : "") : ""; };
+  const L = ie.links || {}, A = ie.asa || {}, wn = q(".top .who") ? q(".top .who").textContent.replace(/\s+/g, "") : "";
+  const na = wn ? "#w=" + encodeURIComponent(wn) : "", P = "https://helmetto2-prog.github.io/";
+  qa("a[data-go]").forEach((a) => { const u = L[a.dataset.go]; if (u && /^https:\/\//.test(u)) tsunagu(a, u, dai(a)); });
+  qa("a[data-pr]").forEach((a) => { if (L.insatsu) tsunagu(a, L.insatsu, dai(a)); });
+  qa("a[data-gp]").forEach((a) => { if (L.gprint) tsunagu(a, L.gprint, dai(a)); });
+  qa("a[data-asa]").forEach((a) => { const u = A[a.dataset.asa]; if (u) { a.href = u; a.target = "_blank"; a.rel = "noopener noreferrer"; } });
+  const soto = { oosuji: L.oosuji, map: P + "shanaimap/" + na, sanpo: P + "shanaimap/sanpo/", doko: P + "shanaimap/doko/" + na,
+                 game: P + "midori-games/", skill: P + "tanpatsu-news/skill/", sakuhin: P + "tanpatsu-news/sakuhin/" };
+  Object.keys(soto).forEach((k) => qa("a[data-" + k + "]").forEach((a) => {
+    if (!soto[k]) return; a.href = soto[k]; a.target = "_blank"; a.rel = "noopener noreferrer"; }));
+  qa(".pv[data-pv]").forEach((b) => b.addEventListener("click", (ev) => { ev.preventDefault(); ev.stopPropagation(); pvDasu(b.dataset.pv); }));
+  hiduke(); kazuEgaku(true);
+  moto.scrollTop = ue;
+}
+/* 件数：前の数をすぐ出して、裏で新しくする */
+function kazuEgaku(mae){
+  const fuda = (n, ari, nashi) => { const p = el("span", "pill " + (n ? "many" : "none"), n ? ari : nashi); return p; };
+  const oku = (id, x) => { const e = q("#" + id); if (!e) return null; e.textContent = ""; if (typeof x === "string") e.textContent = x; else if (x) e.appendChild(x); return e; };
+  const c = kz.cnt;
+  if (ie.kind === "kanri" && q("#cnt") && c) {
+    if (c.err || typeof c.n !== "number") { oku("cnt", "件数を出せませんでした（押すと開きます）"); oku("cnt2", ""); }
+    else {
+      oku("cnt", fuda(c.n, "承認待ち " + c.n + "件", "承認待ちなし"));
+      const a = [], o = md(c.oldest);
+      if (c.n && o && c.oldest !== c.today) a.push("いちばん古いのは " + o);
+      if (c.over > 0) a.push("ほかの責任者の分で" + (c.hours || 24) + "時間こえ " + c.over + "件");
+      oku("cnt2", mae ? SAKKI : a.join("／"));
+    }
+  }
+  const l = kz.list, ichi = q("#list");
+  if (ie.kind === "me" && ichi && l) {
+    ichi.textContent = "";
+    if (l.err) oku("cnt", "読めませんでした。少しして開き直してください");
+    else {
+      oku("cnt", fuda(l.n, "承認待ち " + l.n + "件", "承認待ちなし"));
+      if (mae || !l.items) ichi.appendChild(el("div", "msg", l.n ? SAKKI + " 一覧はこのあと出ます" : SAKKI));
+      else if (!l.items.length) ichi.appendChild(el("div", "msg", "協力者さんが日報を出すと、ここに出ます。"));
+      else {
+        l.items.forEach((it) => {
+          if (!/^https:\/\//.test(String(it.url || ""))) return;
+          const a = el("a", "item"), bd = el("span", "bd"), x = [];
+          a.appendChild(el("span", "dt", md(it.date)));
+          bd.appendChild(el("div", "v", it.vendor + (it.n > 1 ? "　" + it.n + "人" : "")));
+          if (it.site) x.push(it.site);
+          if (it.kyuReq) x.push("休工");
+          if (it.state === "不一致") x.push("業者さんと人数が違う");
+          bd.appendChild(el("div", "x", x.join("・") || "　"));
+          a.appendChild(bd); a.appendChild(el("span", "go", "見て承認 ›"));
+          tsunagu(a, it.url, "協力者さんの承認"); ichi.appendChild(a);
+        });
+        ichi.appendChild(el("div", "msg", "承認したら、この画面に戻ると一覧が新しくなります。"));
+      }
+    }
+  }
+  const p = kz.pr;
+  if (q("#prb") && p && p.ok === true && typeof p.n === "number") {
+    const ot = p.ot > 0 ? "時間外勤務届 あと" + p.ot + "件（2件たまると刷れます）" : "";
+    oku("prc", fuda(p.n, "印刷待ち " + p.n + "件", "印刷待ちなし"));
+    oku("prc2", mae ? SAKKI : (p.n ? "押すと、まとめて印刷の画面（パソコンで刷ります）" + (ot ? "／" + ot : "") : ot));
+    q("#prb").style.display = "";
+  }
+  const g = kz.gp;
+  if (q("#gpc") && g && g.ok === true && typeof g.n === "number") {
+    oku("gpc", fuda(g.n, "印刷待ち " + g.n + "枚", "印刷待ちなし"));
+    oku("gpc2", mae ? SAKKI : (g.n ? "押すと、印刷の画面（パソコンで B5 に刷ります）" : ""));
+    if (q("#gpb")) q("#gpb").style.display = "";
+  }
+}
+function kazuOboe(){   // 覚えるのは数と日付だけ（一覧の中身・承認のアドレスは覚えない）
+  const o = { u: ieKa(st.url), at: Date.now() };
+  if (kz.cnt && !kz.cnt.err) o.cnt = kz.cnt;
+  if (kz.list && !kz.list.err) o.list = { n: kz.list.n };
+  if (kz.pr) o.pr = { ok: kz.pr.ok, n: kz.pr.n, ot: kz.pr.ot, at: kz.pr.at };
+  if (kz.gp) o.gp = { ok: kz.gp.ok, n: kz.gp.n };
+  kaku(KEY_KZ, o);
+}
+async function kazuToru(){
+  atKz = Date.now();
+  const shi = [];
+  const go = (hw, ato) => shi.push(toru(hw).then((o) => ato(o && o.ok ? o.r : null), () => ato(null)).then(() => { kazuEgaku(false); kazuOboe(); }));
+  if (ie.kind === "kanri" && q("#cnt")) go("cnt", (r) => { kz.cnt = r || (kz.cnt && !kz.cnt.err ? kz.cnt : { err: 1 }); });
+  if (ie.kind === "me" && q("#list")) go("list", (r) => { kz.list = r && r.items ? r : { err: 1 }; });
+  // 日報の印刷待ちは事務所の人だけ。「出さない人」と分かったら、次に聞くのは1日後（無駄な待ちを減らす）
+  if (ie.kind === "me" && q("#prb") && ie.links.insatsu && !(kz.pr && kz.pr.ok === false && Date.now() - (kz.pr.at || 0) < 86400000))
+    go("pr", (r) => { if (r) { kz.pr = r; kz.pr.at = Date.now(); } });
+  if (q("#gpc")) go("gp", (r) => { if (r) kz.gp = r; });
+  await Promise.all(shi);
+}
+async function pvDasu(k){
+  const box = q(k === "n" ? "#pvn" : "#pvg"); if (!box) return;
+  if (box.style.display !== "none") { box.style.display = "none"; return; }
+  box.style.display = ""; box.textContent = ""; box.appendChild(el("div", "pvm", "読みこみ中…"));
+  let r = null; try { const o = await toru(k === "n" ? "pvn" : "pvg"); r = o && o.ok ? o.r : null; } catch (e) {}
+  box.textContent = "";
+  if (!r || r.ok !== true) { box.appendChild(el("div", "pvm", "一覧を出せませんでした（押すと印刷の画面は開きます）")); return; }
+  const day = (d) => { const p = String(d).split("-"); return p.length === 3 ? (+p[1]) + "/" + (+p[2]) + "（" + WD[new Date(+p[0], +p[1] - 1, +p[2]).getDay()] + "）" : d; };
+  const gyo = k === "n"
+    ? (r.list || []).map((x) => [day(x.date), x.site, x.owner, ""]).concat((r.otList || []).map((x) => [day(x.date), x.site, x.owner, "時間外勤務届だけ"]))
+    : (r.items || []).map((x) => [day(x.date), x.vendor + "　" + (x.site || "（現場未記入）"), (Number(x.nin) || 0) + "人", x.again ? "刷り直し" : ""]);
+  if (!gyo.length) { box.appendChild(el("div", "pvm", "今、刷る物はありません")); return; }
+  const zen = k === "n" ? gyo.length : (Number(r.n) || gyo.length), t = el("table");
+  box.appendChild(el("div", "pvh", "今から刷る物　" + zen + "枚" + (zen > gyo.length ? "（はじめの " + gyo.length + "枚）" : "")));
+  gyo.forEach((x) => { const tr = el("tr"); x.forEach((v, i) => tr.appendChild(el("td", ["d", "", "", "m"][i], v))); t.appendChild(tr); });
+  box.appendChild(t);
+}
+/* 裏で新しくする。中身が同じなら描き直さない */
+let toriChu = false;
+async function atarashiku(){
+  if (toriChu || kyuShiki) return; toriChu = true;
+  const kagi = ieKa(st.url);
+  if (ie && !ima) $("sen").classList.remove("hidden");
+  try {
+    const [o] = await Promise.all([toru("ie"), ie ? kazuToru() : null]);
+    if (kagi !== ieKa(st.url)) return;
+    if (o && o.ng) { kesu(KEY_IE); kesu(KEY_KZ); ie = null; kz = {}; furui(); return; }   // 鍵を止めた・変えた：覚えた物を消して「開けません」を出す
+    if (!o || !o.ok) throw new Error("ie");
+    atIe = Date.now();
+    const atara = { u: kagi, kind: o.kind, css: o.css, html: o.html, links: o.links, asa: o.asa };
+    const hajime = !ie, onaji = ie && JSON.stringify(atara) === JSON.stringify(ie);
+    if (!onaji) { ie = atara; kaku(KEY_IE, ie); egaku(); if (!hajime) kazuEgaku(false); }
+    if (hajime) { if (!ima) { ieDasu(true); ooiKesu(); } await kazuToru(); }
+    setTimeout(sakiYomi, 600);
+  } catch (e) {
+    if (!ie) furui();               // はじめてで取れない：前のやり方で開く
+  } finally { toriChu = false; $("sen").classList.add("hidden"); }
+}
+// 前のやり方：GAS のホームをそのままはめ込む
+function furui(){ kyuShiki = true; gamenDasu(st.url, "みどり ホーム"); }
+function ieDasu(shizuka){
+  if (!st.url) { itaDasu(1); return; }
+  if (kyuShiki) { gamenDasu(st.url, "みどり ホーム"); return; }
+  if (!ie) { ooiDasu("みどり ホーム", () => { toriChu = false; atarashiku(); }); atarashiku(); return; }
+  if (ima) { if (ima === saki) { saki.f.className = "ura"; } else wakuSuteru(ima); ima = null; }
+  $("waku").classList.add("ura"); $("ie").classList.remove("hidden"); $("sumi").classList.add("hidden");
+  $("ooi").classList.add("hidden"); clearTimeout(ooiT2);
+  hiduke(); gearWo();
+  if (!shizuka && Date.now() - atKz > 5000) kazuToru();
+}
+function hajimeru(){
+  kyuShiki = false; ie = null; kz = {}; wakuSuteru(saki); saki = null; wakuSuteru(ima); ima = null;
+  const kagi = ieKa(st.url);
+  if (!kagi) { furui(); return; }                       // ホームでないアドレス（出面カレンダーなど）は前のやり方
+  const m = yomu(KEY_IE), k = yomu(KEY_KZ);
+  if (m.u === kagi && m.html && m.css) { ie = m; if (k.u === kagi && Date.now() - k.at < 43200000) kz = k; egaku(); ieDasu(true); atarashiku(); }
+  else ieDasu();
+}
+document.addEventListener("visibilitychange", () => {
+  if (document.visibilityState !== "visible" || kyuShiki || !ie || ima) return;
+  hiduke();
+  if (Date.now() - atIe > 600000) atarashiku(); else if (Date.now() - atKz > 20000) kazuToru();
+});
+
+/* ---------- 設定の板 ---------- */
+function gearWo(){ $("gear").classList.toggle("hidden", !$("ita").classList.contains("hidden") || !st.url); }
+function itaDasu(dan){
+  $("ita").classList.remove("hidden");
+  $("dan1").classList.toggle("hidden", dan !== 1); $("dan2").classList.toggle("hidden", dan !== 2);
+  $("ita").classList.toggle("mihon", dan === 2); $("gear").classList.add("hidden");
+}
+function itaShimau(){ $("ita").classList.add("hidden"); gearWo(); }
 $("hari").addEventListener("click", async () => {
-  try { $("adoresu").value = (await navigator.clipboard.readText()).trim(); }
-  catch (e) { $("adoresu").focus(); }
+  try { $("adoresu").value = (await navigator.clipboard.readText()).trim(); } catch (e) { $("adoresu").focus(); }
 });
 $("kimeru1").addEventListener("click", () => {
-  // 2026-11-26 置き方つきの文や入口つきのアドレス（…/home/#https://script…）を丸ごと貼っても、中のアドレスを拾う
+  // 置き方つきの文や入口つきのアドレスを丸ごと貼っても、中のアドレスを拾う（2026-11-26）
   let u = $("adoresu").value.trim();
   const hiroi = u.match(/https:\/\/script\.google\.com\/(a\/[^\/\s]+\/)?macros\/s\/[A-Za-z0-9_-]+\/(exec|dev)(\?[^#\s]*)?/);
   if (hiroi) u = hiroi[0];
   if (!OK_URL.test(u)) {
     $("ayamari").textContent = "script.google.com/macros/s/…/exec の形のアドレスを貼ってください。";
-    $("ayamari").classList.remove("hidden");
-    return;
+    $("ayamari").classList.remove("hidden"); return;
   }
   $("ayamari").classList.add("hidden");
-  st.url = u; kaku(st);
-  hiraku(u);
-  itaDasu(2);
+  st.url = u; kakuSt(); itaShimau(); hajimeru();
 });
-// ② 帯の高さ
 $("obi").addEventListener("input", (e) => obiWo(+e.target.value));
 $("hiku").addEventListener("click", () => obiWo(st.obi - 2));
 $("tasu").addEventListener("click", () => obiWo(st.obi + 2));
-$("kimeru2").addEventListener("click", () => { kaku(st); itaShimau(); });
+$("kimeru2").addEventListener("click", () => { kakuSt(); itaShimau(); });
 $("kaeru").addEventListener("click", () => { $("adoresu").value = st.url; itaDasu(1); });
-// ホーム（最初に貼ったアドレス）を開き直す。src を差し替える＝スマホの「戻る」で前の画面へも戻れる
-function homeHe(){ if (st.url && OK_URL.test(st.url)) $("app").src = wrapTsuki(st.url); }
-$("home").addEventListener("click", () => { kaku(st); homeHe(); itaShimau(); });
-
-// 左下の ⚙：押すと設定（帯の高さ）
+$("home").addEventListener("click", () => { kakuSt(); itaShimau(); ieHe(); });
 $("gear").addEventListener("click", () => itaDasu(2));
-
-// 左上のすみ：2回トンで設定
 let maeTon = 0;
-$("sumi").addEventListener("click", () => {
-  const ima = Date.now();
-  if (ima - maeTon < 450) { itaDasu(2); maeTon = 0; } else { maeTon = ima; }
-});
+$("sumi").addEventListener("click", () => { const t = Date.now(); if (t - maeTon < 450) { itaDasu(2); maeTon = 0; } else maeTon = t; });
 
-// GAS からの知らせ（リンクで入口の外へ出ないように）
-//   ほかの画面へ：window.top.postMessage({ midori: "nav", url: "https://script.google.com/macros/s/…/exec?…" }, "https://helmetto2-prog.github.io")
-//   ホームへ戻る：window.top.postMessage({ midori: "back" }, "https://helmetto2-prog.github.io")
-//     → 入口が覚えている専務のホーム（最初に貼ったアドレス）を開き直す。ホームのアドレスを知らない GAS（仮日報など）用
+/* ---------- GAS の画面からの知らせ（リンクで入口の外へ出ないように） ----------
+   { midori:"nav", url } ＝次の画面へ ／ { midori:"back" } ＝ホームへ */
 window.addEventListener("message", (ev) => {
   const kara = String(ev.origin || "");
-  const gas = /^https:\/\/[a-z0-9-]+-script\.googleusercontent\.com$/.test(kara) || kara === "https://script.google.com";
-  if (!gas) return;
-  const d = ev.data;
-  if (!d) return;
-  if (d.midori === "back" || d.midori === "home") { homeHe(); return; }
+  if (!(/^https:\/\/[a-z0-9-]+-script\.googleusercontent\.com$/.test(kara) || kara === "https://script.google.com")) return;
+  const d = ev.data; if (!d) return;
+  if (d.midori === "back" || d.midori === "home") { ieHe(); return; }
   if (d.midori !== "nav" || typeof d.url !== "string") return;
   if (!OK_URL.test(d.url.replace(/#.*$/, ""))) return;
-  $("app").src = wrapTsuki(d.url);
+  gamenHe(d.url, "ひらいています");
 });
 
-// アドレスつきの入口（…/home/#https://script.google.com/macros/s/…/exec?me=…）で開いた時は、そのアドレスを覚える（# から後ろは消さない＝2026-11-26）
-//   ＝貼る手間なしで始められる。# から後ろはサーバーへ送られない（このスマホの中だけ）
+// アドレスつきの入口（…/#https://script.google.com/…）で開いた時は、そのアドレスを覚える（# から後ろはサーバーへ送られない・消さない＝2026-11-26）
 (function(){
   let hs = location.hash.slice(1);
   try { hs = decodeURIComponent(hs); } catch (e) {}
   if (!OK_URL.test(hs)) return;
-  st.url = hs; kaku(st);
-  // 2026-11-26 # から後ろを消すのをやめた：LINE WORKS などの中で開いてから「ブラウザで開く」で Chrome へ移る時、
-  //   消してあるとアドレスが付いて行かず、Chrome の側で「アドレスを貼る」が出ていた（# から後ろはサーバーへは送られない）
+  st.url = hs; kakuSt();
 })();
 obiWo(st.obi);
-// アドレスに ?settei=1 か #settei が付いていたら、はじめから設定の板を出す（2026-11-08 へるめっとの頼み）
 const setteiDe = new URLSearchParams(location.search).has("settei") || /^#settei$/i.test(location.hash);
-if (st.url && OK_URL.test(st.url)) { hiraku(st.url); if (setteiDe) itaDasu(2); }
-else { itaDasu(1); }
-if (setteiDe) { try { history.replaceState(null, "", location.pathname); } catch (e) {} }   // 次に開いた時は板を出さない
-
-if ("serviceWorker" in navigator && location.protocol === "https:") {
-  navigator.serviceWorker.register("sw.js").catch(() => {});
-}
+if (st.url && OK_URL.test(st.url)) { hajimeru(); if (setteiDe) itaDasu(2); } else itaDasu(1);
+if (setteiDe) { try { history.replaceState(null, "", location.pathname); } catch (e) {} }
+if ("serviceWorker" in navigator && location.protocol === "https:") navigator.serviceWorker.register("sw.js").catch(() => {});
 </script>
 </body>
 </html>
