@@ -1,6 +1,6 @@
 {
-  "updated": "2026-12-21 00:56",
-  "latest": 70,
+  "updated": "2026-12-22 00:52",
+  "latest": 71,
   "hito": [
     "クリ",
     "ミル",
@@ -856,8 +856,8 @@
       "img": "../img/y0064.jpg",
       "koe": "../koe/y0064.mp3",
       "anime": "../annai/jinrui_y0064_720p.mp4",
-      "animeReady": false,
-      "poster": null
+      "animeReady": true,
+      "poster": "../annai/poster_y0064.jpg"
     },
     {
       "y": 65,
@@ -934,6 +934,19 @@
       "img": "../img/y0070.jpg",
       "koe": "../koe/y0070.mp3",
       "anime": "../annai/jinrui_y0070_720p.mp4",
+      "animeReady": false,
+      "poster": null
+    },
+    {
+      "y": 71,
+      "title": "71年目　ホワタの年",
+      "name": "ホワタの年",
+      "headline": "風に舞うガマのわたで、冷えない足巻き。谷へ招かれたツナは父と言い合った",
+      "date": "",
+      "page": "../nen/71/",
+      "img": "../img/y0071.jpg",
+      "koe": "../koe/y0071.mp3",
+      "anime": "../annai/jinrui_y0071_720p.mp4",
       "animeReady": false,
       "poster": null
     }
