@@ -39,6 +39,22 @@
   .hi{ font-size:13px; color:var(--sub); margin-top:3px; }
   .mv{ margin:0 0 14px; background:#fff; border:2px solid var(--ac); border-radius:16px; overflow:hidden; }
   .mv video{ display:block; width:100%; max-height:72vh; background:#1c241c; }
+  /* 横向きの全画面（2026-12-22 義樹さん「横向きにしたら全画面…全画面で見たい」）。縦長の動画（yoko:true）は、真ん中の横長の絵だけを画面いっぱいに */
+  .mv .st{ position:relative; }
+  .zbtn{ display:flex; align-items:center; justify-content:center; gap:8px; width:calc(100% - 32px); margin:14px 16px 0; min-height:54px;
+    border:0; border-radius:12px; background:var(--ac); color:#fff; font:inherit; font-size:18px; font-weight:800; cursor:pointer; }
+  .st .bt{ display:none; }
+  .st.zen{ position:fixed; left:0; top:0; width:100vw; height:100vh; height:100dvh; z-index:50; background:#000; overflow:hidden; }
+  .st.zen .dai{ position:absolute; left:50%; top:50%; width:var(--w); height:var(--h); transform:translate(-50%,-50%) rotate(var(--r)); }
+  .st.zen .ma{ position:absolute; left:50%; top:50%; width:var(--bw); height:var(--bh); transform:translate(-50%,-50%); overflow:hidden; }
+  .st.zen video{ position:absolute; left:0; top:50%; width:100%; height:var(--vh); max-height:none; transform:translateY(-50%); background:#000; }
+  .st.zen .bt{ display:flex; align-items:center; justify-content:center; position:absolute; border:0; background:rgba(0,0,0,.45); color:#fff; font:inherit; cursor:pointer; transition:opacity .3s; }
+  .st.zen .tojiru{ right:14px; top:14px; width:52px; height:52px; border-radius:50%; font-size:24px; }
+  .st.zen .saisei{ left:50%; top:50%; width:84px; height:84px; margin:-42px 0 0 -42px; border-radius:50%; font-size:34px; }
+  .st.zen .sen{ left:5%; right:5%; bottom:14px; height:26px; background:none; }
+  .st.zen .sen i{ position:absolute; left:0; right:0; top:10px; height:6px; border-radius:6px; background:rgba(255,255,255,.35); overflow:hidden; }
+  .st.zen .sen b{ position:absolute; left:0; top:0; bottom:0; width:0; background:#c8a24a; }
+  .st.zen.kakusu .bt{ opacity:0; pointer-events:none; }
   .mv .cap{ padding:12px 16px 14px; }
   .mv .t{ font-size:21px; font-weight:800; line-height:1.3; }
   .mv .s{ font-size:14px; color:var(--sub); margin-top:4px; line-height:1.6; }
@@ -61,9 +77,9 @@
 </div>
 <script>
 // 作品を足す時は、ここに1行足すだけ（並びは hi＝日付の新しい順に自動。いちばん上に「最新」が付く）
-//   動画＝ mv:'ファイルの名前'（このフォルダに 名前.mp4 と 名前.jpg を置く）／絵本など＝ ic:'絵', u:'行き先'
+//   動画＝ mv:'ファイルの名前'（このフォルダに 名前.mp4 と 名前.jpg を置く。縦長の真ん中に横長の絵がある動画は yoko:true＝全画面の時に真ん中だけ出す）／絵本など＝ ic:'絵', u:'行き先'
 var SAKUHIN = [
-  { hi:'2026-12-22', mv:'satoyama-niwa', t:'里山の庭を歩く', s:'庭のCGの中を歩く動画（42秒・音が出ます）。練習用に考えた庭です' },
+  { hi:'2026-12-22', mv:'satoyama-niwa', yoko:true, t:'里山の庭を歩く', s:'庭のCGの中を歩く動画（42秒・音が出ます）。練習用に考えた庭です' },
   { hi:'2026-12-09', ic:'🌱', t:'みどりくんと、じぶんの ものがたり', s:'絵本・8ページ・声つき', u:'../jibun-no-monogatari.html' },
   { hi:'2026-12-04', ic:'🐇', t:'うさぎのいない森', s:'絵本・役目が終わった、その先の話（16ページ・声つき）', u:'../usagi-no-inai-mori.html' },
   { hi:'2026-09-08', ic:'📜', t:'松陰先生の四つの学び', s:'絵本・見て知る・教え合う・語り合う・生き切る', u:'../shoin-ehon.html' },
@@ -80,7 +96,10 @@ function kaku(k, ue, doko){
     var m = el('div', 'mv'), v = el('video');
     v.controls = true; v.setAttribute('playsinline', ''); v.preload = 'none';
     v.poster = k.mv + '.jpg'; v.src = k.mv + '.mp4'; v.setAttribute('aria-label', k.t);
-    b = el('div', 'cap'); m.appendChild(v); m.appendChild(b); doko.appendChild(m);
+    var st = el('div', 'st'), dai = el('div', 'dai'), ma = el('div', 'ma'), z = el('button', 'zbtn', '⛶ 横向きの全画面で見る');
+    z.type = 'button'; ma.appendChild(v); dai.appendChild(ma); st.appendChild(dai);
+    b = el('div', 'cap'); m.appendChild(st); m.appendChild(z); m.appendChild(b); doko.appendChild(m);
+    zengamen(st, dai, v, z, !!k.yoko);
   } else {
     var a = el('a', 'btn' + (ue ? ' new' : ''));
     a.href = k.u; a.target = '_blank'; a.rel = 'noopener noreferrer';
@@ -88,6 +107,58 @@ function kaku(k, ue, doko){
   }
   b.appendChild(t); b.appendChild(el('div', 's', k.s));
   if (k.hi) b.appendChild(el('div', 'hi', hiJi(k.hi)));
+}
+/* 横向きの全画面。ボタンを押す／再生中にスマホを横に倒す、のどちらでも開く。
+ *  スマホの全画面と向きの固定が使えればそれで、使えない時（iPhone など）は絵を90度まわして出す */
+function zengamen(st, dai, v, z, yoko){
+  var aki = false, kaiten = false, t = 0;
+  var x = el('button', 'bt tojiru', '✕'), p = el('button', 'bt saisei', '▶'), s = el('div', 'bt sen'), i = el('i'), b = el('b');
+  x.type = p.type = 'button'; x.setAttribute('aria-label', '閉じる'); p.setAttribute('aria-label', '再生・一時停止');
+  i.appendChild(b); s.appendChild(i); dai.appendChild(p); dai.appendChild(s); dai.appendChild(x);
+  function hakaru(){
+    if (!aki) return;
+    var W = st.clientWidth, H = st.clientHeight, tate = H > W, w = tate ? H : W, h = tate ? W : H;
+    var ra = yoko ? 16 / 9 : ((v.videoWidth || 16) / (v.videoHeight || 9)), bw = Math.min(w, h * ra), bh = bw / ra;
+    var set = function(n, a){ st.style.setProperty(n, a); };
+    set('--w', w + 'px'); set('--h', h + 'px'); set('--r', tate ? '90deg' : '0deg'); set('--bw', bw + 'px'); set('--bh', bh + 'px');
+    set('--vh', (yoko ? bw * 16 / 9 : bh) + 'px');
+  }
+  function miseru(){ st.classList.remove('kakusu'); clearTimeout(t); t = setTimeout(function(){ if (!v.paused) st.classList.add('kakusu'); }, 2200); }
+  function hiraku(osu){
+    if (aki) return;
+    aki = true; v.controls = false; st.classList.add('zen'); document.body.style.overflow = 'hidden'; hakaru(); miseru();
+    if (osu) v.play().catch(function(){});
+    var f = st.requestFullscreen || st.webkitRequestFullscreen;
+    if (!f) return;
+    try {
+      var r = f.call(st);
+      if (r && r.then) r.then(function(){ if (screen.orientation && screen.orientation.lock) return screen.orientation.lock('landscape'); }).catch(function(){}).then(function(){ setTimeout(hakaru, 200); });
+    } catch(e){}
+  }
+  function shimeru(){
+    if (!aki) return;
+    aki = false; kaiten = false; clearTimeout(t); st.classList.remove('zen', 'kakusu'); v.controls = true; document.body.style.overflow = '';
+    try { if (screen.orientation && screen.orientation.unlock) screen.orientation.unlock(); } catch(e){}
+    try { if (document.fullscreenElement) document.exitFullscreen().catch(function(){}); } catch(e){}
+  }
+  z.addEventListener('click', function(){ hiraku(true); });
+  x.addEventListener('click', function(e){ e.stopPropagation(); shimeru(); });
+  function kiri(){ if (v.paused) v.play().catch(function(){}); else v.pause(); miseru(); }
+  p.addEventListener('click', function(e){ e.stopPropagation(); kiri(); });
+  s.addEventListener('click', function(e){   // 線を押した所へ飛ぶ（90度まわしている時は上から下が始まりから終わり）
+    e.stopPropagation(); var r = i.getBoundingClientRect(), tate = r.height > r.width;
+    var q = tate ? (e.clientY - r.top) / r.height : (e.clientX - r.left) / r.width;
+    if (v.duration) v.currentTime = Math.max(0, Math.min(1, q)) * v.duration; miseru();
+  });
+  st.addEventListener('click', function(){ if (aki) miseru(); });
+  ['play', 'pause'].forEach(function(n){ v.addEventListener(n, function(){ p.textContent = v.paused ? '▶' : '❚❚'; if (aki) miseru(); }); });
+  v.addEventListener('timeupdate', function(){ b.style.width = (v.duration ? v.currentTime / v.duration * 100 : 0) + '%'; });
+  v.addEventListener('loadedmetadata', hakaru);
+  window.addEventListener('resize', hakaru);
+  document.addEventListener('fullscreenchange', function(){ if (!document.fullscreenElement) shimeru(); else setTimeout(hakaru, 200); });
+  var mm = window.matchMedia('(orientation: landscape) and (pointer: coarse)');
+  var muki = function(){ if (mm.matches){ if (!v.paused && !aki){ hiraku(false); kaiten = true; } } else if (aki && kaiten) shimeru(); };
+  if (mm.addEventListener) mm.addEventListener('change', muki);
 }
 SAKUHIN.slice().sort(function(a, b){ return a.hi < b.hi ? 1 : a.hi > b.hi ? -1 : 0; })
   .forEach(function(k, i){ kaku(k, i === 0, document.getElementById('list')); });
