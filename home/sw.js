@@ -1,6 +1,6 @@
 // みどりの入口：入口のページと絵を手元に写す（アプリ本体＝script.google.com は写さない）
 // 2026-12-22 写しを先に出して、裏で新しくする（前は毎回ネットを先に見ていた＝電波が弱い所で待たされた）。新しい版は次に開いた時から
-const CACHE = "home-v05";
+const CACHE = "home-v06";
 const FILES = ["./", "./index.html", "./manifest.webmanifest", "../icons/midori-home-192.png", "../icons/midori-home-512.png"];
 self.addEventListener("install", (e) => {
   e.waitUntil(caches.open(CACHE).then((c) => c.addAll(FILES.map((f) => new Request(f, { cache: "reload" })))).then(() => self.skipWaiting()));

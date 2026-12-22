@@ -293,6 +293,7 @@ function kazuEgaku(mae){
       oku("cnt2", mae ? SAKKI : a.join("／"));
     }
   }
+  if (q("#skn")) oku("skn", c && c.skn > 0 ? el("span", "pill many", "金額の確認 " + c.skn + "件") : "");   // 2026-12-22 協力者さんの請求金額
   const l = kz.list, ichi = q("#list");
   if (ie.kind === "me" && ichi && l) {
     ichi.textContent = "";
