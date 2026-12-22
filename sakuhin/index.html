@@ -79,7 +79,9 @@
 // 作品を足す時は、ここに1行足すだけ（並びは hi＝日付の新しい順に自動。いちばん上に「最新」が付く）
 //   動画＝ mv:'ファイルの名前'（このフォルダに 名前.mp4 と 名前.jpg を置く。縦長の真ん中に横長の絵がある動画は yoko:true＝全画面の時に真ん中だけ出す）／絵本など＝ ic:'絵', u:'行き先'
 var SAKUHIN = [
-  { hi:'2026-12-22', mv:'satoyama-niwa', yoko:true, t:'里山の庭を歩く', s:'庭のCGの中を歩く動画（42秒・音が出ます）。練習用に考えた庭です' },
+  { hi:'2026-12-22', mv:'shanai-hitomawari', t:'社内ひとまわり', s:'女の子が会社をひとまわり。写真を撮ると、本物の写真に入れ替わる動画（1分22秒・音が出ます）' },
+  { hi:'2026-12-22', mv:'kaze-no-toorimichi', t:'風のとおり道', s:'里山の庭の秋。風になって庭を通りぬける動画（42秒・音が出ます）' },
+  { hi:'2026-12-22', mv:'satoyama-aruku', t:'里山の庭を歩く', s:'庭のCGの中を歩く動画（42秒・音が出ます）。練習用に考えた庭です' },
   { hi:'2026-12-09', ic:'🌱', t:'みどりくんと、じぶんの ものがたり', s:'絵本・8ページ・声つき', u:'../jibun-no-monogatari.html' },
   { hi:'2026-12-04', ic:'🐇', t:'うさぎのいない森', s:'絵本・役目が終わった、その先の話（16ページ・声つき）', u:'../usagi-no-inai-mori.html' },
   { hi:'2026-09-08', ic:'📜', t:'松陰先生の四つの学び', s:'絵本・見て知る・教え合う・語り合う・生き切る', u:'../shoin-ehon.html' },
@@ -96,6 +98,7 @@ function kaku(k, ue, doko){
     var m = el('div', 'mv'), v = el('video');
     v.controls = true; v.setAttribute('playsinline', ''); v.preload = 'none';
     v.poster = k.mv + '.jpg'; v.src = k.mv + '.mp4'; v.setAttribute('aria-label', k.t);
+    v.addEventListener('play', function(){ Array.prototype.forEach.call(document.querySelectorAll('video'), function(o){ if (o !== v) o.pause(); }); });   // 音が重ならないように、ほかの動画は止める
     var st = el('div', 'st'), dai = el('div', 'dai'), ma = el('div', 'ma'), z = el('button', 'zbtn', '⛶ 横向きの全画面で見る');
     z.type = 'button'; ma.appendChild(v); dai.appendChild(ma); st.appendChild(dai);
     b = el('div', 'cap'); m.appendChild(st); m.appendChild(z); m.appendChild(b); doko.appendChild(m);
