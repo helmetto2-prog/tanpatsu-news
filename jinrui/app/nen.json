@@ -1,6 +1,6 @@
 {
-  "updated": "2026-12-22 00:52",
-  "latest": 71,
+  "updated": "2026-12-23 00:48",
+  "latest": 72,
   "hito": [
     "クリ",
     "ミル",
@@ -947,6 +947,19 @@
       "img": "../img/y0071.jpg",
       "koe": "../koe/y0071.mp3",
       "anime": "../annai/jinrui_y0071_720p.mp4",
+      "animeReady": false,
+      "poster": null
+    },
+    {
+      "y": 72,
+      "title": "72年目　カエリボシの年",
+      "name": "カエリボシの年",
+      "headline": "峰の肩の上に動かない星。ツナと父コイシは、その星の下で仲直りした",
+      "date": "",
+      "page": "../nen/72/",
+      "img": null,
+      "koe": "../koe/y0072.mp3",
+      "anime": "../annai/jinrui_y0072_720p.mp4",
       "animeReady": false,
       "poster": null
     }
