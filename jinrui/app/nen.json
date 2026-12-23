@@ -1,10 +1,8 @@
 {
-  "updated": "2026-12-23 00:48",
-  "latest": 72,
+  "updated": "2026-12-24 00:48",
+  "latest": 73,
   "hito": [
-    "クリ",
     "ミル",
-    "コイシ",
     "ソヨ",
     "オキ",
     "ナツ",
@@ -22,9 +20,12 @@
     "イソ",
     "コナ",
     "ツル",
+    "クリ",
+    "コイシ",
     "ハヤ",
     "ヤナ",
-    "ホダ"
+    "ホダ",
+    "イブキ"
   ],
   "years": [
     {
@@ -869,8 +870,8 @@
       "img": "../img/y0065.jpg",
       "koe": "../koe/y0065.mp3",
       "anime": "../annai/jinrui_y0065_720p.mp4",
-      "animeReady": false,
-      "poster": null
+      "animeReady": true,
+      "poster": "../annai/poster_y0065.jpg"
     },
     {
       "y": 66,
@@ -960,6 +961,19 @@
       "img": null,
       "koe": "../koe/y0072.mp3",
       "anime": "../annai/jinrui_y0072_720p.mp4",
+      "animeReady": false,
+      "poster": null
+    },
+    {
+      "y": 73,
+      "title": "73年目　谷の火の年",
+      "name": "谷の火の年",
+      "headline": "ツナは谷の村でホダたちと火を囲んだ。秋と冬、コイシとクリが静かに眠った",
+      "date": "2026-12-24",
+      "page": "../nen/73/",
+      "img": null,
+      "koe": "../koe/y0073.mp3",
+      "anime": "../annai/jinrui_y0073_720p.mp4",
       "animeReady": false,
       "poster": null
     }
