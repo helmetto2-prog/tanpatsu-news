@@ -1,8 +1,7 @@
 {
-  "updated": "2026-12-24 00:48",
-  "latest": 73,
+  "updated": "2026-12-25 00:48",
+  "latest": 74,
   "hito": [
-    "ミル",
     "ソヨ",
     "オキ",
     "ナツ",
@@ -22,10 +21,12 @@
     "ツル",
     "クリ",
     "コイシ",
+    "ミル",
     "ハヤ",
     "ヤナ",
     "ホダ",
-    "イブキ"
+    "イブキ",
+    "サナ"
   ],
   "years": [
     {
@@ -883,8 +884,8 @@
       "img": "../img/y0066.jpg",
       "koe": "../koe/y0066.mp3",
       "anime": "../annai/jinrui_y0066_720p.mp4",
-      "animeReady": false,
-      "poster": null
+      "animeReady": true,
+      "poster": "../annai/poster_y0066.jpg"
     },
     {
       "y": 67,
@@ -974,6 +975,19 @@
       "img": null,
       "koe": "../koe/y0073.mp3",
       "anime": "../annai/jinrui_y0073_720p.mp4",
+      "animeReady": false,
+      "poster": null
+    },
+    {
+      "y": 74,
+      "title": "74年目　同じ火の年",
+      "name": "同じ火の年",
+      "headline": "谷のイブキとサナが丘へ来て、眠る所で火を囲んだ。冬、長老ミルが静かに眠った",
+      "date": "2026-12-25",
+      "page": "../nen/74/",
+      "img": null,
+      "koe": "../koe/y0074.mp3",
+      "anime": "../annai/jinrui_y0074_720p.mp4",
       "animeReady": false,
       "poster": null
     }
