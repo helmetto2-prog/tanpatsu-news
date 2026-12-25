@@ -1,6 +1,6 @@
 {
-  "updated": "2026-12-25 00:48",
-  "latest": 74,
+  "updated": "2026-12-26 00:47",
+  "latest": 75,
   "hito": [
     "ソヨ",
     "オキ",
@@ -26,7 +26,8 @@
     "ヤナ",
     "ホダ",
     "イブキ",
-    "サナ"
+    "サナ",
+    "トビ"
   ],
   "years": [
     {
@@ -897,8 +898,8 @@
       "img": "../img/y0067.jpg",
       "koe": "../koe/y0067.mp3",
       "anime": "../annai/jinrui_y0067_720p.mp4",
-      "animeReady": false,
-      "poster": null
+      "animeReady": true,
+      "poster": "../annai/poster_y0067.jpg"
     },
     {
       "y": 68,
@@ -988,6 +989,19 @@
       "img": null,
       "koe": "../koe/y0074.mp3",
       "anime": "../annai/jinrui_y0074_720p.mp4",
+      "animeReady": false,
+      "poster": null
+    },
+    {
+      "y": 75,
+      "title": "75年目　トモドリの年",
+      "name": "トモドリの年",
+      "headline": "峰の雪が秋まで消えず、谷の子トビから結葉へ木の鳥がとどいた",
+      "date": "2026-12-26",
+      "page": "../nen/75/",
+      "img": null,
+      "koe": "../koe/y0075.mp3",
+      "anime": "../annai/jinrui_y0075_720p.mp4",
       "animeReady": false,
       "poster": null
     }
