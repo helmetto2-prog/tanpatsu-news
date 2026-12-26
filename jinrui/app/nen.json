@@ -1,6 +1,6 @@
 {
-  "updated": "2026-12-26 00:47",
-  "latest": 75,
+  "updated": "2026-12-27 00:51",
+  "latest": 76,
   "hito": [
     "ソヨ",
     "オキ",
@@ -9,6 +9,7 @@
     "アサギ",
     "ヒバ",
     "結葉",
+    "サナ",
     "トチ",
     "シイ",
     "ナギ",
@@ -26,7 +27,6 @@
     "ヤナ",
     "ホダ",
     "イブキ",
-    "サナ",
     "トビ"
   ],
   "years": [
@@ -911,8 +911,8 @@
       "img": "../img/y0068.jpg",
       "koe": "../koe/y0068.mp3",
       "anime": "../annai/jinrui_y0068_720p.mp4",
-      "animeReady": false,
-      "poster": null
+      "animeReady": true,
+      "poster": "../annai/poster_y0068.jpg"
     },
     {
       "y": 69,
@@ -1002,6 +1002,19 @@
       "img": null,
       "koe": "../koe/y0075.mp3",
       "anime": "../annai/jinrui_y0075_720p.mp4",
+      "animeReady": false,
+      "poster": null
+    },
+    {
+      "y": 76,
+      "title": "76年目　トリサガシの年",
+      "name": "トリサガシの年",
+      "headline": "子ジカでナツとアサギが仲直り。谷のサナが丘に残り、村の者になった",
+      "date": "2026-12-27",
+      "page": "../nen/76/",
+      "img": "../img/y0076.jpg",
+      "koe": "../koe/y0076.mp3",
+      "anime": "../annai/jinrui_y0076_720p.mp4",
       "animeReady": false,
       "poster": null
     }
