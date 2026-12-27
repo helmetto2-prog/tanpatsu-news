@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#243324">
+<link rel="icon" href="../icon-192.png">
+<title>友達（管理者画面）</title>
+<style>
+  :root { --midori: #2e5d34; --kinari: #f4f1e8; --ji: #243324; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--kinari); color: var(--ji); font-family: "BIZ UDPGothic", "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif; line-height: 1.6; font-size: 17px; }
+  header { background: var(--ji); color: #fff; padding: calc(14px + env(safe-area-inset-top)) 16px 14px; }
+  h1 { margin: 0; font-size: 24px; } header p { margin: 2px 0 0; font-size: 15px; }
+  main { max-width: 640px; margin: 0 auto; padding: 16px; }
+  button, input[type=text], .oshu { font: inherit; min-height: 48px; border-radius: 8px; border: 2px solid var(--midori); }
+  button, .oshu { background: #fff; color: var(--midori); font-weight: 700; padding: 8px 14px; cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; justify-content: center; }
+  .koi { background: var(--midori); color: #fff; }
+  input[type=text] { background: #fff; color: var(--ji); padding: 8px 12px; flex: 1; min-width: 0; font-size: 18px; }
+  #tasu { display: flex; gap: 8px; margin-bottom: 20px; }
+  .tomo { background: #fff; border-left: 8px solid var(--midori); padding: 14px 14px 16px; margin-bottom: 18px; }
+  .tomo h2 { margin: 0 0 6px; font-size: 24px; }
+  .tomo label { display: flex; align-items: center; gap: 12px; min-height: 48px; border-top: 1px solid var(--kinari); font-size: 18px; }
+  .tomo input[type=checkbox] { width: 26px; height: 26px; accent-color: var(--midori); flex: none; }
+  .te { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 12px; }
+  .kesu { border-color: var(--ji); color: var(--ji); }
+  .chu { font-size: 15px; margin: 8px 0 0; }
+  #shirase { position: fixed; left: 16px; right: 16px; bottom: calc(16px + env(safe-area-inset-bottom)); background: var(--ji); color: #fff; padding: 12px 16px; border-radius: 8px; text-align: center; }
+  #shirase:empty { display: none; }
+  button:focus-visible, .oshu:focus-visible, input:focus-visible { outline: 4px solid var(--ji); outline-offset: 2px; }
+</style>
+</head>
+<body>
+<header><h1>友達</h1><p>みどりの あそびば の管理者画面</p></header>
+<main>
+  <form id="tasu"><input type="text" id="na" maxlength="12" placeholder="名前（例：〇〇さん）" aria-label="友達の名前" autocomplete="off"><button class="koi">友達を足す</button></form>
+  <div id="retsu"></div>
+  <p class="chu">名前と選んだ物は、このスマホの中と、送ったアドレスの中だけに入ります。ゲームを変えた時は、アドレスをもう一度送ってください。</p>
+  <button id="utsusu">この一覧を ほかのスマホに うつす</button>
+</main>
+<div id="shirase" role="status"></div>
+<script src="../ichiran.js"></script>
+<script>
+'use strict';
+const KAGI = 'midori-asobiba-kanri-v1', $ = id => document.getElementById(id); let L = [], tm;
+try { const j = JSON.parse(localStorage.getItem(KAGI)); if (Array.isArray(j)) L = j.map(s => Fuda.yomu(s)).filter(Boolean); } catch (e) { }
+const hozon = () => { try { localStorage.setItem(KAGI, JSON.stringify(L.map(t => Fuda.tsukuru(t.n, t.i)))); } catch (e) { shirase('このブラウザでは 保存できません'); } };
+const shirase = s => { $('shirase').textContent = s; clearTimeout(tm); tm = setTimeout(() => $('shirase').textContent = '', 3500); };
+const ie = t => new URL('../', location.href.split(/[?#]/)[0]).href + '?openExternalBrowser=1#' + Fuda.tsukuru(t.n, t.i);
+const utsushi = async (s, ok) => { try { await navigator.clipboard.writeText(s); shirase(ok); } catch (e) { prompt('長押しして コピーしてください', s); } };
+// うつすアドレス（#t=札.札）で開いた時：まだ いない友達だけ 足す
+function uketoru() {
+  const m = /^#t=([\w.-]+)$/.exec(location.hash); if (!m) return; let k = 0;
+  for (const s of m[1].split('.')) { const t = Fuda.yomu(s); if (t && t.n && !L.some(x => x.n === t.n)) { L.push(t); k++; } }
+  history.replaceState(null, '', location.pathname); if (k) { hozon(); shirase(k + '人 足しました'); }
+}
+function kaku() {
+  const r = $('retsu'); r.textContent = ''; const el = (t, x, p, c) => { const e = document.createElement(t); if (x) e.textContent = x; if (c) e.className = c; p.append(e); return e; };
+  if (!L.length) el('p', 'まだ だれも いません。上に 名前を 入れて「友達を足す」を 押してください。', r);
+  L.forEach((t, ix) => {
+    const d = el('section', '', r, 'tomo'); el('h2', t.n, d);
+    ICHIRAN.forEach(x => { const l = el('label', '', d), c = el('input', '', l); c.type = 'checkbox'; c.checked = t.i.includes(x.id); el('span', x.name, l); c.onchange = () => { t.i = ICHIRAN.map(y => y.id).filter(id => id === x.id ? c.checked : t.i.includes(id)); hozon(); kaku(); shirase('変えました。アドレスを もう一度 送ってください'); }; });
+    const te = el('div', '', d, 'te'), a = el('a', 'LINEで送る', te, 'oshu koi'); a.href = 'https://line.me/R/share?text=' + encodeURIComponent(t.n + 'の みどりの あそびば\n' + ie(t)); a.target = '_blank'; a.rel = 'noopener';
+    el('button', 'コピー', te).onclick = () => utsushi(ie(t), 'コピーしました');
+    const v = el('a', '画面を見る', te, 'oshu'); v.href = ie(t); v.target = '_blank'; v.rel = 'noopener';
+    const k = el('button', '消す', te, 'kesu'); k.onclick = () => { if (k.dataset.ok) { L.splice(ix, 1); hozon(); kaku(); shirase('消しました'); } else { k.dataset.ok = 1; k.textContent = 'もう一度で消す'; setTimeout(() => { delete k.dataset.ok; k.textContent = '消す'; }, 4000); } };
+  });
+}
+$('tasu').onsubmit = e => { e.preventDefault(); const n = $('na').value.trim(); if (!n) return shirase('名前を 入れてください'); if (L.some(t => t.n === n)) return shirase('同じ 名前が います'); L.push({ n, i: [...FUTSUU] }); $('na').value = ''; hozon(); kaku(); shirase('足しました'); };
+$('utsusu').onclick = () => L.length ? utsushi(location.href.split(/[?#]/)[0] + '#t=' + L.map(t => Fuda.tsukuru(t.n, t.i)).join('.'), 'うつす用のアドレスを コピーしました。自分にだけ 送ってください') : shirase('まだ だれも いません');
+addEventListener('hashchange', () => { uketoru(); kaku(); }); uketoru(); kaku();
+</script>
+</body>
+</html>
