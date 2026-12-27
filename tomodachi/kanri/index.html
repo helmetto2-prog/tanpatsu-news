@@ -41,8 +41,9 @@
   .haba { grid-column: 1 / -1; } .koi.haba { min-height: 60px; font-size: 20px; }
   #mado { position: fixed; inset: 0; background: var(--ji); display: flex; flex-direction: column; z-index: 5; }
   #mado[hidden] { display: none; }
-  #mado div { display: flex; align-items: center; gap: 12px; padding: calc(6px + env(safe-area-inset-top)) 10px 6px; color: #fff; font-weight: 700; }
-  #mado span { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  #mado div { display: flex; align-items: center; gap: 8px; padding: calc(6px + env(safe-area-inset-top)) 10px 6px; color: #fff; font-weight: 700; }
+  #mado button { min-height: 44px; padding: 6px 10px; font-size: 15px; }
+  #mado span { flex: 1; text-align: center; font-size: 16px; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   #mado iframe { flex: 1; width: 100%; border: 0; background: var(--kinari); }
   #shirase { position: fixed; left: 16px; right: 16px; bottom: calc(16px + env(safe-area-inset-bottom)); background: var(--ji); color: #fff; padding: 12px 16px; border-radius: 8px; text-align: center; }
   #shirase:empty { display: none; }
