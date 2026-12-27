@@ -5,7 +5,7 @@ const ICHIRAN = [
   { id: 'neko',     midashi: 'ゲーム', name: 'ねこ置きパズル',   hitokoto: 'ねこを 1ぴきずつ おく パズル', url: 'https://helmetto2-prog.github.io/midori-games/neko-oki/' },
   { id: 'nanpure',  midashi: 'ゲーム', name: 'ナンプレ',         hitokoto: 'すうじの パズル。5もんだけ', url: 'https://helmetto2-prog.github.io/midori-games/nanpure5/' },
 ];
-// 専用アドレスの #より後ろに、名前と えらんだ物を 入れる・取り出す
+// 管理者画面の 一覧の 1人分（よび名と えらんだ物）を 文字に する・もどす。友達に 渡す アドレスには 使わない
 const Fuda = {
   tsukuru(n, i) { return btoa(String.fromCharCode(...new TextEncoder().encode(JSON.stringify({ n, i })))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, ''); },
   yomu(s) {

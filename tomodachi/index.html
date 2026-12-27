@@ -18,7 +18,6 @@
   header { background: var(--midori); color: #fff; padding: calc(26px + env(safe-area-inset-top)) 20px 0; text-align: center; overflow: hidden; }
   h1 { margin: 0; font-size: clamp(28px, 8.6vw, 44px); line-height: 1.35; font-weight: 700; }
   @media (min-width: 600px) { header { padding-left: calc(50% - 280px); padding-right: calc(50% - 280px); } header svg { width: 100% !important; margin-left: 0 !important; margin-right: 0 !important; } }
-  h1 span { display: block; }
   header svg { display: block; width: calc(100% + 40px); margin: 14px -20px -1px; overflow: visible; }
   .buranko { transform-origin: 280px 18px; animation: yure 3.6s ease-in-out infinite alternate; }
   @keyframes yure { from { transform: rotate(-9deg); } to { transform: rotate(9deg); } }
@@ -39,7 +38,7 @@
 </head>
 <body>
 <header>
-  <h1><span id="dare"></span><span>みどりの あそびば</span></h1>
+  <h1>みどりの あそびば</h1>
   <svg viewBox="0 0 560 170" preserveAspectRatio="xMidYMax meet" aria-hidden="true">
     <path d="M40 170 C52 120 46 70 60 30 L78 30 C80 72 82 124 98 170Z" fill="#243324"/>
     <path d="M58 30 C150 4 300 6 420 22 L418 30 C300 18 160 18 66 46Z" fill="#243324"/>
@@ -65,16 +64,17 @@ const KAGI = 'midori-asobiba-v1', iPhone = /iP(hone|ad|od)/.test(navigator.userA
 // Android は manifest で置く。iPhone は 専用アドレスのまま 置けるように、manifest を付けない
 if (!iPhone) { const l = document.createElement('link'); l.rel = 'manifest'; l.href = 'manifest.webmanifest'; document.head.append(l); }
 function kaku() {
-  let s = location.hash.slice(1), f = s && Fuda.yomu(s);
-  try { if (f) { if (window === top) localStorage.setItem(KAGI, s); } else { s = localStorage.getItem(KAGI); f = s && Fuda.yomu(s); } } catch (e) { }
-  // #より後ろが 消えた時も、ゲームだけは ?g= から 出す（名前は 出ない）
-  const g = (new URLSearchParams(location.search).get('g') || '').split('.'), gi = ICHIRAN.map(x => x.id).filter(id => g.includes(id));
-  f = f && f.i.length ? f : { n: '', i: gi.length ? gi : FUTSUU };
-  const dare = document.getElementById('dare'), box = document.getElementById('narabi'); box.textContent = '';
-  dare.textContent = f.n ? f.n + 'の' : '';
+  // 出す物は ?g=（ゲームの id だけ）で 決まる。よび名は この画面では 使わない
+  const erabu = s => { const g = (s || '').split('.'); return ICHIRAN.map(x => x.id).filter(id => g.includes(id)); };
+  let i = erabu(new URLSearchParams(location.search).get('g')); const f0 = Fuda.yomu(location.hash.slice(1));
+  // 前の形の アドレス（#の後ろに よび名と えらんだ物）も 開ける。よび名は アドレスからも 消す
+  if (f0) { if (f0.i.length) i = f0.i; history.replaceState(null, '', location.pathname + '?openExternalBrowser=1&g=' + i.join('.')); }
+  try { if (!i.length) { const s = localStorage.getItem(KAGI) || '', m = Fuda.yomu(s); i = m ? m.i : erabu(s); } if (i.length && window === top) localStorage.setItem(KAGI, i.join('.')); } catch (e) { }
+  if (!i.length) i = FUTSUU;
+  const box = document.getElementById('narabi'); box.textContent = '';
   const el = (t, x, p) => { const e = document.createElement(t); if (x) e.textContent = x; p.append(e); return e; };
   const app = window === top && (matchMedia('(display-mode: standalone)').matches || navigator.standalone); let mae = '';
-  for (const x of ICHIRAN.filter(x => f.i.includes(x.id))) {
+  for (const x of ICHIRAN.filter(x => i.includes(x.id))) {
     if (x.midashi !== mae) { el('h2', x.midashi, box); mae = x.midashi; }
     const a = el('a', '', box); a.className = 'mono'; a.href = x.url; if (app) { a.target = '_blank'; a.rel = 'noopener'; }
     const g = el('img', '', a); g.src = 'e/' + x.id + '.jpg'; g.alt = ''; g.width = 720; g.height = 450; el('b', x.name, a); el('span', x.hitokoto, a);

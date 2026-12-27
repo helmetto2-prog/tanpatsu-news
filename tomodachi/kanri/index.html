@@ -54,7 +54,7 @@
 <main>
   <form id="tasu"><input type="text" id="na" maxlength="12" placeholder="名前（例：〇〇さん）" aria-label="友達の名前" autocomplete="off"><button class="koi">友達を足す</button></form>
   <div id="retsu"></div>
-  <p class="chu">名前と選んだ物は、このスマホの中と、送ったアドレスの中だけに入ります。ほかのスマホやパソコンには、下のボタンでうつすまで出ません。ゲームを変えた時は、アドレスをもう一度送ってください。</p>
+  <p class="chu">名前はこの管理画面だけに出ます。友達の画面・送るアドレス・送る文には入りません。一覧はこのスマホの中だけにあります。ほかのスマホやパソコンには、下のボタンでうつすまで出ません。ゲームを変えた時は、アドレスをもう一度送ってください。</p>
   <button id="utsusu">この一覧を ほかのスマホに うつす</button>
   <p class="chu">みどり造園</p>
 </main>
@@ -68,21 +68,22 @@ const iPhone = /iP(hone|ad|od)/.test(navigator.userAgent) || (/Mac/.test(navigat
 if (!iPhone) { const l = document.createElement('link'); l.rel = 'manifest'; l.href = 'manifest.webmanifest'; document.head.append(l); }
 // 友達の画面を この中で 開く。ゲームも この中で 遊べる。とじると 音も 止まる
 let waku = null, ima = null, hiraita = null;
-function hiraku(t) { ima = t; if (waku) waku.remove(); waku = document.createElement('iframe'); waku.title = t.n + 'の画面'; waku.allow = 'autoplay; fullscreen; gamepad'; waku.src = ie(t); $('mado').append(waku); $('madona').textContent = t.n; if ($('mado').hidden) { $('mado').hidden = false; history.pushState({ mado: 1 }, ''); } }
+function hiraku(t) { ima = t; if (waku) waku.remove(); waku = document.createElement('iframe'); waku.title = t.n + 'の画面'; waku.allow = 'autoplay; fullscreen; gamepad'; waku.src = ie(t); $('mado').append(waku); $('madona').textContent = t.n + ' 専用'; if ($('mado').hidden) { $('mado').hidden = false; history.pushState({ mado: 1 }, ''); } }
 function tojiru() { if (waku) waku.remove(); waku = ima = null; $('mado').hidden = true; }
 try { const j = JSON.parse(localStorage.getItem(KAGI)); if (Array.isArray(j)) L = j.map(s => Fuda.yomu(s)).filter(Boolean); } catch (e) { }
 const hozon = () => { try { localStorage.setItem(KAGI, JSON.stringify(L.map(t => Fuda.tsukuru(t.n, t.i)))); } catch (e) { shirase('このブラウザでは 保存できません'); } };
 const shirase = s => { $('shirase').textContent = s; clearTimeout(tm); tm = setTimeout(() => $('shirase').textContent = '', 3500); };
-const ie = t => new URL('../', location.href.split(/[?#]/)[0]).href + '?openExternalBrowser=1&g=' + t.i.join('.') + '#' + Fuda.tsukuru(t.n, t.i);
+const ie = t => new URL('../', location.href.split(/[?#]/)[0]).href + '?openExternalBrowser=1&g=' + t.i.join('.');
 const utsushi = async (s, ok) => { try { await navigator.clipboard.writeText(s); shirase(ok); } catch (e) { prompt('長押しして コピーしてください', s); } };
 // うつすアドレス（#t=札.札）で開いた時：まだ いない友達だけ 足す
 function uketoru() {
   const m = /^#t=([\w.-]+)$/.exec(location.hash); if (!m) return; let k = 0;
   for (const s of m[1].split('.')) { const t = Fuda.yomu(s); if (t && t.n && !L.some(x => x.n === t.n)) { L.push(t); k++; } }
-  if (!iPhone) history.replaceState(null, '', location.pathname); // iPhone は ホーム画面に 置いた時も 一覧が 残るように そのまま if (k) { hozon(); shirase(k + '人 足しました'); }
+  if (!iPhone) history.replaceState(null, '', location.pathname); // iPhone は ホーム画面に 置いた時も 一覧が 残るように そのまま
+  if (k) { hozon(); shirase(k + '人 足しました'); }
 }
 // 置き方つきの文（LINE に そのまま 貼れる）
-const okikata = t => t.n + 'へ\n「みどりの あそびば」のアドレスです。スマホのホーム画面に置くと、アプリのように使えます。\nこのアドレスは' + t.n + '専用です。\n\n' + ie(t) + `
+const okikata = t => '「みどりの あそびば」のアドレスです。スマホのホーム画面に置くと、アプリのように使えます。\n\n' + ie(t) + `
 
 【Android の置き方】
 ① 上の青い字のアドレスを押して開く
@@ -102,7 +103,7 @@ function kaku() {
   $('kazu').textContent = '全部で ' + L.length + '人';
   if (!L.length) el('p', 'まだ だれも いません。上に 名前を 入れて「友達を足す」を 押してください。', r);
   L.forEach((t, ix) => {
-    const d = el('section', '', r, 'tomo'); el('h2', t.n, d);
+    const d = el('section', '', r, 'tomo'); el('h2', t.n + ' 専用', d);
     const s = el('button', '', d, 'sumaho'), w = el('iframe', '', el('i', '', s)); s.setAttribute('aria-label', t.n + 'の画面を開く'); w.tabIndex = -1; w.title = t.n + 'の画面（見本）'; w.src = ie(t); s.onclick = () => hiraku(t);
     el('button', '画面を開いて遊ぶ', el('div', '', d, 'te'), 'koi haba').onclick = () => hiraku(t);
     el('h3', t.n + 'に渡すアドレス', d); const at = el('div', '', d, 'ate'), ad = el('input', '', at); ad.type = 'text'; ad.readOnly = true; ad.value = ie(t); ad.setAttribute('aria-label', t.n + 'に渡すアドレス'); ad.onfocus = () => ad.select();
