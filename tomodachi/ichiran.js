@@ -1,9 +1,9 @@
 // のせる物の一覧。1行 足せば、ボタンが 1つ 増える（id は 英数字・ほかと 重ならない物。絵は e/<id>.jpg）
 const ICHIRAN = [
+  { id: 'kotonoha', midashi: 'ゲーム', name: 'ことのはクロニクル', hitokoto: 'えいごの ことばで たたかう ぼうけん', url: 'https://helmetto2-prog.github.io/midori-games/kotonoha/' },
   { id: 'nyanko',   midashi: 'ゲーム', name: 'ねこ大戦争',       hitokoto: 'ねこを だして おしろを まもる（よこむきで あそぶ）', url: 'https://helmetto2-prog.github.io/midorinyanko/' },
   { id: 'neko',     midashi: 'ゲーム', name: 'ねこ置きパズル',   hitokoto: 'ねこを 1ぴきずつ おく パズル', url: 'https://helmetto2-prog.github.io/midori-games/neko-oki/' },
   { id: 'nanpure',  midashi: 'ゲーム', name: 'ナンプレ',         hitokoto: 'すうじの パズル。5もんだけ', url: 'https://helmetto2-prog.github.io/midori-games/nanpure5/' },
-  { id: 'kotonoha', midashi: 'ゲーム', name: 'ことのはクロニクル', hitokoto: 'えいごの ことばで たたかう ぼうけん', url: 'https://helmetto2-prog.github.io/midori-games/kotonoha/' },
 ];
 // 専用アドレスの #より後ろに、名前と えらんだ物を 入れる・取り出す
 const Fuda = {

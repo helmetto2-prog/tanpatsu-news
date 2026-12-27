@@ -66,7 +66,7 @@ const KAGI = 'midori-asobiba-v1', iPhone = /iP(hone|ad|od)/.test(navigator.userA
 if (!iPhone) { const l = document.createElement('link'); l.rel = 'manifest'; l.href = 'manifest.webmanifest'; document.head.append(l); }
 function kaku() {
   let s = location.hash.slice(1), f = s && Fuda.yomu(s);
-  try { if (f) localStorage.setItem(KAGI, s); else { s = localStorage.getItem(KAGI); f = s && Fuda.yomu(s); } } catch (e) { }
+  try { if (f) { if (window === top) localStorage.setItem(KAGI, s); } else { s = localStorage.getItem(KAGI); f = s && Fuda.yomu(s); } } catch (e) { }
   f = f && f.i.length ? f : { n: '', i: FUTSUU };
   const dare = document.getElementById('dare'), box = document.getElementById('narabi'); box.textContent = '';
   dare.textContent = f.n ? f.n + 'の' : '';
