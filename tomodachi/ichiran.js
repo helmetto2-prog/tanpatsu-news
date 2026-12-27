@@ -5,7 +5,7 @@ const ICHIRAN = [
   { id: 'nanpure',  midashi: 'ゲーム', name: 'ナンプレ',         hitokoto: 'すうじの パズル。5もんだけ', url: 'https://helmetto2-prog.github.io/midori-games/nanpure5/' },
   { id: 'kotonoha', midashi: 'ゲーム', name: 'ことのはクロニクル', hitokoto: 'えいごの ことばで たたかう ぼうけん', url: 'https://helmetto2-prog.github.io/midori-games/kotonoha/' },
 ];
-// 専用アドレスの #より後ろに、よび名と えらんだ物を 入れる・取り出す
+// 専用アドレスの #より後ろに、名前と えらんだ物を 入れる・取り出す
 const Fuda = {
   tsukuru(n, i) { return btoa(String.fromCharCode(...new TextEncoder().encode(JSON.stringify({ n, i })))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, ''); },
   yomu(s) {

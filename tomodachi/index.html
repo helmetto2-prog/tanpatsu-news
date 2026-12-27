@@ -71,7 +71,7 @@ function kaku() {
   const dare = document.getElementById('dare'), box = document.getElementById('narabi'); box.textContent = '';
   dare.textContent = f.n ? f.n + 'の' : '';
   const el = (t, x, p) => { const e = document.createElement(t); if (x) e.textContent = x; p.append(e); return e; };
-  const app = matchMedia('(display-mode: standalone)').matches || navigator.standalone; let mae = '';
+  const app = window === top && (matchMedia('(display-mode: standalone)').matches || navigator.standalone); let mae = '';
   for (const x of ICHIRAN.filter(x => f.i.includes(x.id))) {
     if (x.midashi !== mae) { el('h2', x.midashi, box); mae = x.midashi; }
     const a = el('a', '', box); a.className = 'mono'; a.href = x.url; if (app) { a.target = '_blank'; a.rel = 'noopener'; }

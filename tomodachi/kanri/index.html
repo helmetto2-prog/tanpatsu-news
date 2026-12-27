@@ -6,7 +6,10 @@
 <meta name="robots" content="noindex, nofollow">
 <meta name="referrer" content="no-referrer">
 <meta name="theme-color" content="#243324">
-<link rel="icon" href="../icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="友達の管理">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" href="icon-192.png">
 <title>友達（管理者画面）</title>
 <style>
   :root { --midori: #2e5d34; --kinari: #f4f1e8; --ji: #243324; }
@@ -24,9 +27,15 @@
   .tomo h2 { margin: 0 0 6px; font-size: 24px; }
   .tomo label { display: flex; align-items: center; gap: 12px; min-height: 48px; border-top: 1px solid var(--kinari); font-size: 18px; }
   .tomo input[type=checkbox] { width: 26px; height: 26px; accent-color: var(--midori); flex: none; }
-  .te { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 12px; }
+  .te { display: grid; grid-template-columns: 6fr 5fr 4fr; gap: 8px; margin-top: 12px; }
   .kesu { border-color: var(--ji); color: var(--ji); }
   .chu { font-size: 15px; margin: 8px 0 0; }
+  .haba { grid-column: 1 / -1; min-height: 60px; font-size: 20px; }
+  #mado { position: fixed; inset: 0; background: var(--ji); display: flex; flex-direction: column; z-index: 5; }
+  #mado[hidden] { display: none; }
+  #mado div { display: flex; align-items: center; gap: 12px; padding: calc(6px + env(safe-area-inset-top)) 10px 6px; color: #fff; font-weight: 700; }
+  #mado span { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  #mado iframe { flex: 1; width: 100%; border: 0; background: var(--kinari); }
   #shirase { position: fixed; left: 16px; right: 16px; bottom: calc(16px + env(safe-area-inset-bottom)); background: var(--ji); color: #fff; padding: 12px 16px; border-radius: 8px; text-align: center; }
   #shirase:empty { display: none; }
   button:focus-visible, .oshu:focus-visible, input:focus-visible { outline: 4px solid var(--ji); outline-offset: 2px; }
@@ -40,11 +49,18 @@
   <p class="chu">名前と選んだ物は、このスマホの中と、送ったアドレスの中だけに入ります。ゲームを変えた時は、アドレスをもう一度送ってください。</p>
   <button id="utsusu">この一覧を ほかのスマホに うつす</button>
 </main>
+<div id="mado" hidden><div><button id="tojiru">とじる</button><span id="madona"></span><button id="menyu">ゲームを選ぶ</button></div></div>
 <div id="shirase" role="status"></div>
 <script src="../ichiran.js"></script>
 <script>
 'use strict';
 const KAGI = 'midori-asobiba-kanri-v1', $ = id => document.getElementById(id); let L = [], tm;
+const iPhone = /iP(hone|ad|od)/.test(navigator.userAgent) || (/Mac/.test(navigator.userAgent) && navigator.maxTouchPoints > 1);
+if (!iPhone) { const l = document.createElement('link'); l.rel = 'manifest'; l.href = 'manifest.webmanifest'; document.head.append(l); }
+// 友達の画面を この中で 開く。ゲームも この中で 遊べる。とじると 音も 止まる
+let waku = null, ima = null;
+function hiraku(t) { ima = t; if (waku) waku.remove(); waku = document.createElement('iframe'); waku.title = t.n + 'の画面'; waku.allow = 'autoplay; fullscreen; gamepad'; waku.src = ie(t); $('mado').append(waku); $('madona').textContent = t.n; if ($('mado').hidden) { $('mado').hidden = false; history.pushState({ mado: 1 }, ''); } }
+function tojiru() { if (waku) waku.remove(); waku = ima = null; $('mado').hidden = true; }
 try { const j = JSON.parse(localStorage.getItem(KAGI)); if (Array.isArray(j)) L = j.map(s => Fuda.yomu(s)).filter(Boolean); } catch (e) { }
 const hozon = () => { try { localStorage.setItem(KAGI, JSON.stringify(L.map(t => Fuda.tsukuru(t.n, t.i)))); } catch (e) { shirase('このブラウザでは 保存できません'); } };
 const shirase = s => { $('shirase').textContent = s; clearTimeout(tm); tm = setTimeout(() => $('shirase').textContent = '', 3500); };
@@ -54,7 +70,7 @@ const utsushi = async (s, ok) => { try { await navigator.clipboard.writeText(s);
 function uketoru() {
   const m = /^#t=([\w.-]+)$/.exec(location.hash); if (!m) return; let k = 0;
   for (const s of m[1].split('.')) { const t = Fuda.yomu(s); if (t && t.n && !L.some(x => x.n === t.n)) { L.push(t); k++; } }
-  history.replaceState(null, '', location.pathname); if (k) { hozon(); shirase(k + '人 足しました'); }
+  if (!iPhone) history.replaceState(null, '', location.pathname); // iPhone は ホーム画面に 置いた時も 一覧が 残るように そのまま if (k) { hozon(); shirase(k + '人 足しました'); }
 }
 function kaku() {
   const r = $('retsu'); r.textContent = ''; const el = (t, x, p, c) => { const e = document.createElement(t); if (x) e.textContent = x; if (c) e.className = c; p.append(e); return e; };
@@ -62,13 +78,14 @@ function kaku() {
   L.forEach((t, ix) => {
     const d = el('section', '', r, 'tomo'); el('h2', t.n, d);
     ICHIRAN.forEach(x => { const l = el('label', '', d), c = el('input', '', l); c.type = 'checkbox'; c.checked = t.i.includes(x.id); el('span', x.name, l); c.onchange = () => { t.i = ICHIRAN.map(y => y.id).filter(id => id === x.id ? c.checked : t.i.includes(id)); hozon(); kaku(); shirase('変えました。アドレスを もう一度 送ってください'); }; });
-    const te = el('div', '', d, 'te'), a = el('a', 'LINEで送る', te, 'oshu koi'); a.href = 'https://line.me/R/share?text=' + encodeURIComponent(t.n + 'の みどりの あそびば\n' + ie(t)); a.target = '_blank'; a.rel = 'noopener';
+    const te = el('div', '', d, 'te'); el('button', t.n + 'の画面を開く', te, 'koi haba').onclick = () => hiraku(t);
+    const a = el('a', 'LINEで送る', te, 'oshu'); a.href = 'https://line.me/R/share?text=' + encodeURIComponent(t.n + 'の みどりの あそびば\n' + ie(t)); a.target = '_blank'; a.rel = 'noopener';
     el('button', 'コピー', te).onclick = () => utsushi(ie(t), 'コピーしました');
-    const v = el('a', '画面を見る', te, 'oshu'); v.href = ie(t); v.target = '_blank'; v.rel = 'noopener';
     const k = el('button', '消す', te, 'kesu'); k.onclick = () => { if (k.dataset.ok) { L.splice(ix, 1); hozon(); kaku(); shirase('消しました'); } else { k.dataset.ok = 1; k.textContent = 'もう一度で消す'; setTimeout(() => { delete k.dataset.ok; k.textContent = '消す'; }, 4000); } };
   });
 }
 $('tasu').onsubmit = e => { e.preventDefault(); const n = $('na').value.trim(); if (!n) return shirase('名前を 入れてください'); if (L.some(t => t.n === n)) return shirase('同じ 名前が います'); L.push({ n, i: [...FUTSUU] }); $('na').value = ''; hozon(); kaku(); shirase('足しました'); };
+$('tojiru').onclick = tojiru; $('menyu').onclick = () => hiraku(ima); addEventListener('popstate', () => { if (!$('mado').hidden) tojiru(); });
 $('utsusu').onclick = () => L.length ? utsushi(location.href.split(/[?#]/)[0] + '#t=' + L.map(t => Fuda.tsukuru(t.n, t.i)).join('.'), 'うつす用のアドレスを コピーしました。自分にだけ 送ってください') : shirase('まだ だれも いません');
 addEventListener('hashchange', () => { uketoru(); kaku(); }); uketoru(); kaku();
 </script>
