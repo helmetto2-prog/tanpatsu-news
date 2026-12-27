@@ -1,6 +1,6 @@
 {
-  "updated": "2026-12-27 00:51",
-  "latest": 76,
+  "updated": "2026-12-28 00:49",
+  "latest": 77,
   "hito": [
     "ソヨ",
     "オキ",
@@ -10,6 +10,7 @@
     "ヒバ",
     "結葉",
     "サナ",
+    "冬芽",
     "トチ",
     "シイ",
     "ナギ",
@@ -924,8 +925,8 @@
       "img": "../img/y0069.jpg",
       "koe": "../koe/y0069.mp3",
       "anime": "../annai/jinrui_y0069_720p.mp4",
-      "animeReady": false,
-      "poster": null
+      "animeReady": true,
+      "poster": "../annai/poster_y0069.jpg"
     },
     {
       "y": 70,
@@ -1015,6 +1016,19 @@
       "img": "../img/y0076.jpg",
       "koe": "../koe/y0076.mp3",
       "anime": "../annai/jinrui_y0076_720p.mp4",
+      "animeReady": false,
+      "poster": null
+    },
+    {
+      "y": 77,
+      "title": "77年目　ワケミの年",
+      "name": "ワケミの年",
+      "headline": "不作の秋、ナカヤスミの実を谷の人と分けた。冬芽（ふゆめ）が生まれた",
+      "date": "2026-12-28",
+      "page": "../nen/77/",
+      "img": null,
+      "koe": "../koe/y0077.mp3",
+      "anime": "../annai/jinrui_y0077_720p.mp4",
       "animeReady": false,
       "poster": null
     }
