@@ -73,7 +73,7 @@ function tojiru() { if (waku) waku.remove(); waku = ima = null; $('mado').hidden
 try { const j = JSON.parse(localStorage.getItem(KAGI)); if (Array.isArray(j)) L = j.map(s => Fuda.yomu(s)).filter(Boolean); } catch (e) { }
 const hozon = () => { try { localStorage.setItem(KAGI, JSON.stringify(L.map(t => Fuda.tsukuru(t.n, t.i)))); } catch (e) { shirase('このブラウザでは 保存できません'); } };
 const shirase = s => { $('shirase').textContent = s; clearTimeout(tm); tm = setTimeout(() => $('shirase').textContent = '', 3500); };
-const ie = t => new URL('../', location.href.split(/[?#]/)[0]).href + '?openExternalBrowser=1#' + Fuda.tsukuru(t.n, t.i);
+const ie = t => new URL('../', location.href.split(/[?#]/)[0]).href + '?openExternalBrowser=1&g=' + t.i.join('.') + '#' + Fuda.tsukuru(t.n, t.i);
 const utsushi = async (s, ok) => { try { await navigator.clipboard.writeText(s); shirase(ok); } catch (e) { prompt('長押しして コピーしてください', s); } };
 // うつすアドレス（#t=札.札）で開いた時：まだ いない友達だけ 足す
 function uketoru() {

@@ -67,7 +67,9 @@ if (!iPhone) { const l = document.createElement('link'); l.rel = 'manifest'; l.h
 function kaku() {
   let s = location.hash.slice(1), f = s && Fuda.yomu(s);
   try { if (f) { if (window === top) localStorage.setItem(KAGI, s); } else { s = localStorage.getItem(KAGI); f = s && Fuda.yomu(s); } } catch (e) { }
-  f = f && f.i.length ? f : { n: '', i: FUTSUU };
+  // #より後ろが 消えた時も、ゲームだけは ?g= から 出す（名前は 出ない）
+  const g = (new URLSearchParams(location.search).get('g') || '').split('.'), gi = ICHIRAN.map(x => x.id).filter(id => g.includes(id));
+  f = f && f.i.length ? f : { n: '', i: gi.length ? gi : FUTSUU };
   const dare = document.getElementById('dare'), box = document.getElementById('narabi'); box.textContent = '';
   dare.textContent = f.n ? f.n + 'の' : '';
   const el = (t, x, p) => { const e = document.createElement(t); if (x) e.textContent = x; p.append(e); return e; };
