@@ -1,6 +1,6 @@
 {
-  "updated": "2026-12-28 00:49",
-  "latest": 77,
+  "updated": "2026-12-29 00:48",
+  "latest": 78,
   "hito": [
     "ソヨ",
     "オキ",
@@ -506,7 +506,7 @@
       "headline": "ツバメに島の道を教わり、イソたちがはじめてトリシマで夜をこした年",
       "date": "",
       "page": "../nen/37/",
-      "img": null,
+      "img": "../img/y0037.jpg",
       "koe": "../koe/y0037.mp3",
       "anime": "../annai/jinrui_y0037_720p.mp4",
       "animeReady": true,
@@ -662,7 +662,7 @@
       "headline": "カワネの年寄りがナカビへ。ツチブルイのあと、ミルがひとり立ち",
       "date": "",
       "page": "../nen/49/",
-      "img": null,
+      "img": "../img/y0049.jpg",
       "koe": "../koe/y0049.mp3",
       "anime": "../annai/jinrui_y0049_720p.mp4",
       "animeReady": true,
@@ -740,7 +740,7 @@
       "headline": "雲の下のワライヨでオキとミルが連れ合いになり、ナツの足首をソエギで治した",
       "date": "",
       "page": "../nen/55/",
-      "img": null,
+      "img": "../img/y0055.jpg",
       "koe": "../koe/y0055.mp3",
       "anime": "../annai/jinrui_y0055_720p.mp4",
       "animeReady": true,
@@ -753,7 +753,7 @@
       "headline": "雪の遅い夏を待ちぬき、ナツとクリがクロミネの峰の上に立った",
       "date": "",
       "page": "../nen/56/",
-      "img": null,
+      "img": "../img/y0056.jpg",
       "koe": "../koe/y0056.mp3",
       "anime": "../annai/jinrui_y0056_720p.mp4",
       "animeReady": true,
@@ -938,8 +938,8 @@
       "img": "../img/y0070.jpg",
       "koe": "../koe/y0070.mp3",
       "anime": "../annai/jinrui_y0070_720p.mp4",
-      "animeReady": false,
-      "poster": null
+      "animeReady": true,
+      "poster": "../annai/poster_y0070.jpg"
     },
     {
       "y": 71,
@@ -951,8 +951,8 @@
       "img": "../img/y0071.jpg",
       "koe": "../koe/y0071.mp3",
       "anime": "../annai/jinrui_y0071_720p.mp4",
-      "animeReady": false,
-      "poster": null
+      "animeReady": true,
+      "poster": "../annai/poster_y0071.jpg"
     },
     {
       "y": 72,
@@ -961,11 +961,11 @@
       "headline": "峰の肩の上に動かない星。ツナと父コイシは、その星の下で仲直りした",
       "date": "",
       "page": "../nen/72/",
-      "img": null,
+      "img": "../img/y0072.jpg",
       "koe": "../koe/y0072.mp3",
       "anime": "../annai/jinrui_y0072_720p.mp4",
-      "animeReady": false,
-      "poster": null
+      "animeReady": true,
+      "poster": "../annai/poster_y0072.jpg"
     },
     {
       "y": 73,
@@ -974,11 +974,11 @@
       "headline": "ツナは谷の村でホダたちと火を囲んだ。秋と冬、コイシとクリが静かに眠った",
       "date": "2026-12-24",
       "page": "../nen/73/",
-      "img": null,
+      "img": "../img/y0073.jpg",
       "koe": "../koe/y0073.mp3",
       "anime": "../annai/jinrui_y0073_720p.mp4",
-      "animeReady": false,
-      "poster": null
+      "animeReady": true,
+      "poster": "../annai/poster_y0073.jpg"
     },
     {
       "y": 74,
@@ -987,7 +987,7 @@
       "headline": "谷のイブキとサナが丘へ来て、眠る所で火を囲んだ。冬、長老ミルが静かに眠った",
       "date": "2026-12-25",
       "page": "../nen/74/",
-      "img": null,
+      "img": "../img/y0074.jpg",
       "koe": "../koe/y0074.mp3",
       "anime": "../annai/jinrui_y0074_720p.mp4",
       "animeReady": false,
@@ -1026,9 +1026,22 @@
       "headline": "不作の秋、ナカヤスミの実を谷の人と分けた。冬芽（ふゆめ）が生まれた",
       "date": "2026-12-28",
       "page": "../nen/77/",
-      "img": null,
+      "img": "../img/y0077.jpg",
       "koe": "../koe/y0077.mp3",
       "anime": "../annai/jinrui_y0077_720p.mp4",
+      "animeReady": false,
+      "poster": null
+    },
+    {
+      "y": 78,
+      "title": "78年目　ヒキスの年",
+      "name": "ヒキスの年",
+      "headline": "大きな引き潮の日だけ出る砂の洲ヒキスを見つけた。ツナがひとり立ちした",
+      "date": "2026-12-29",
+      "page": "../nen/78/",
+      "img": null,
+      "koe": "../koe/y0078.mp3",
+      "anime": "../annai/jinrui_y0078_720p.mp4",
       "animeReady": false,
       "poster": null
     }
