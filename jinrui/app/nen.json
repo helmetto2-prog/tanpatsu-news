@@ -1,6 +1,6 @@
 {
-  "updated": "2026-12-29 00:48",
-  "latest": 78,
+  "updated": "2026-12-30 00:52",
+  "latest": 79,
   "hito": [
     "ソヨ",
     "オキ",
@@ -990,8 +990,8 @@
       "img": "../img/y0074.jpg",
       "koe": "../koe/y0074.mp3",
       "anime": "../annai/jinrui_y0074_720p.mp4",
-      "animeReady": false,
-      "poster": null
+      "animeReady": true,
+      "poster": "../annai/poster_y0074.jpg"
     },
     {
       "y": 75,
@@ -1000,11 +1000,11 @@
       "headline": "峰の雪が秋まで消えず、谷の子トビから結葉へ木の鳥がとどいた",
       "date": "2026-12-26",
       "page": "../nen/75/",
-      "img": null,
+      "img": "../img/y0075.jpg",
       "koe": "../koe/y0075.mp3",
       "anime": "../annai/jinrui_y0075_720p.mp4",
-      "animeReady": false,
-      "poster": null
+      "animeReady": true,
+      "poster": "../annai/poster_y0075.jpg"
     },
     {
       "y": 76,
@@ -1016,8 +1016,8 @@
       "img": "../img/y0076.jpg",
       "koe": "../koe/y0076.mp3",
       "anime": "../annai/jinrui_y0076_720p.mp4",
-      "animeReady": false,
-      "poster": null
+      "animeReady": true,
+      "poster": "../annai/poster_y0076.jpg"
     },
     {
       "y": 77,
@@ -1029,8 +1029,8 @@
       "img": "../img/y0077.jpg",
       "koe": "../koe/y0077.mp3",
       "anime": "../annai/jinrui_y0077_720p.mp4",
-      "animeReady": false,
-      "poster": null
+      "animeReady": true,
+      "poster": "../annai/poster_y0077.jpg"
     },
     {
       "y": 78,
@@ -1039,9 +1039,22 @@
       "headline": "大きな引き潮の日だけ出る砂の洲ヒキスを見つけた。ツナがひとり立ちした",
       "date": "2026-12-29",
       "page": "../nen/78/",
-      "img": null,
+      "img": "../img/y0078.jpg",
       "koe": "../koe/y0078.mp3",
       "anime": "../annai/jinrui_y0078_720p.mp4",
+      "animeReady": false,
+      "poster": null
+    },
+    {
+      "y": 79,
+      "title": "79年目　トビが海を見た年",
+      "name": "トビが海を見た年",
+      "headline": "峰の雪が消えるのを待って、谷のトビが浜へ来た。ヒキスの先に岩場が出た",
+      "date": "2026-12-30",
+      "page": "../nen/79/",
+      "img": "../img/y0079.jpg",
+      "koe": "../koe/y0079.mp3",
+      "anime": "../annai/jinrui_y0079_720p.mp4",
       "animeReady": false,
       "poster": null
     }
