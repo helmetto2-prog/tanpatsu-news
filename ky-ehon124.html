@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+<title>みどりくんの きけんよち えほん その124 〜みどり造園 あんぜん紙芝居〜</title>
+<style>
+  :root{
+    --paper:#fdf8ec; --ink:#4a3f2e; --accent:#5a8f3c; --danger:#d0541e; --point:#1e6fa8;
+    --shadow:rgba(90,70,40,.18);
+  }
+  *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
+  html,body{height:100%;}
+  body{
+    background:linear-gradient(160deg,#f5e3a8 0%,#cfe3b8 45%,#7fb97f 100%);
+    font-family:"BIZ UDPMincho","Yu Mincho","Hiragino Mincho ProN",serif;
+    color:var(--ink); overflow:hidden;
+    display:flex;align-items:center;justify-content:center;
+  }
+  #book{
+    width:min(96vw, 168vh); max-width:1100px; height:min(96vh, 100%);
+    display:flex;flex-direction:column;
+    background:var(--paper);
+    border-radius:18px;
+    box-shadow:0 18px 50px rgba(40,60,30,.35), inset 0 0 0 6px #fff, inset 0 0 0 8px #f0d98a;
+    overflow:hidden; position:relative;
+  }
+  .page{
+    position:absolute; inset:0; display:flex; flex-direction:column;
+    opacity:0; pointer-events:none; transition:opacity .55s ease;
+    padding:14px 14px 8px;
+  }
+  .page.show{opacity:1; pointer-events:auto;}
+  .art{
+    flex:1 1 56%; min-height:0; border-radius:12px; overflow:hidden;
+    box-shadow:0 4px 14px var(--shadow); background:#e9e2cf;
+    display:flex;align-items:center;justify-content:center; position:relative;
+  }
+  .art img{width:100%;height:100%;object-fit:cover;display:block;}
+  .txt{ flex:0 0 auto; padding:10px 20px 4px; text-align:center; }
+  .txt p.scene{
+    font-size:clamp(14px, 2.3vmin, 19px); line-height:1.75; text-align:justify;
+    text-align-last:center;
+  }
+  .kv{
+    display:flex; gap:10px; margin-top:8px; text-align:left;
+    flex-wrap:wrap; justify-content:center;
+  }
+  .kv .box{
+    flex:1 1 260px; max-width:480px; border-radius:10px; padding:7px 12px;
+    font-size:clamp(13px, 2.1vmin, 17px); line-height:1.6;
+    background:#fff7ec; box-shadow:0 2px 8px var(--shadow);
+  }
+  .kv .danger{ border-left:6px solid var(--danger); }
+  .kv .danger b{ color:var(--danger); }
+  .kv .yakusoku{ border-left:6px solid var(--point); }
+  .kv .yakusoku b{ color:var(--point); }
+  .kv .sanko{ border-left:6px solid #b08d3a; }
+  .kv .sanko b{ color:#8a6a1c; }
+  .kv .box .src{ display:block; margin-top:3px; font-size:.86em; color:#7d7157; }
+  .coverTitle .coverNote{ margin-top:10px; font-size:clamp(11px,1.9vmin,14px); color:#4a3f2e; letter-spacing:.04em; line-height:1.5; }
+  .pageno{
+    text-align:center; font-size:12px; color:#9b8c6e; padding:4px 0 2px;
+    letter-spacing:.3em;
+  }
+  #p0 .art{flex:1 1 100%;}
+  .coverTitle{
+    position:absolute; left:0; right:0; top:6%; text-align:center;
+    text-shadow:0 2px 10px rgba(255,255,255,.9),0 0 26px rgba(255,255,255,.85);
+  }
+  .coverTitle h1{
+    font-size:clamp(26px,6vmin,50px); letter-spacing:.1em; color:#3c5a24;
+  }
+  .coverTitle h2{
+    margin-top:10px; font-size:clamp(13px,2.6vmin,20px); letter-spacing:.24em; color:#8a5a1c;
+    font-weight:normal;
+  }
+  .coverHint{
+    position:absolute; left:0; right:0; bottom:5%; text-align:center;
+    font-size:clamp(12px,2.2vmin,16px); color:#fff;
+    text-shadow:0 1px 6px rgba(0,0,0,.45); letter-spacing:.2em;
+    animation:blink 2.2s ease-in-out infinite;
+  }
+  @keyframes blink{0%,100%{opacity:.95}50%{opacity:.35}}
+  .fin{
+    margin-top:6px; font-size:clamp(14px,2.5vmin,20px); color:var(--danger);
+    letter-spacing:.4em; text-align:center; font-weight:bold;
+  }
+  .nav{
+    position:absolute; top:0; bottom:0; width:19%; z-index:5; cursor:pointer;
+    display:flex; align-items:center; opacity:.85; transition:opacity .25s;
+  }
+  .nav:hover{opacity:1;}
+  .nav.dis{opacity:.25; pointer-events:none;}
+  #prev{left:0; justify-content:flex-start;}
+  #next{right:0; justify-content:flex-end;}
+  .nav span{
+    font-size:34px; color:#fff; background:rgba(90,120,60,.55);
+    border-radius:50%; width:52px;height:52px; display:flex;align-items:center;justify-content:center;
+    margin:0 8px; user-select:none;
+  }
+  #dots{
+    position:absolute; bottom:6px; left:0; right:0; text-align:center; z-index:6;
+    pointer-events:none;
+  }
+  #dots i{
+    display:inline-block; width:7px;height:7px;border-radius:50%;
+    background:#cbbd97; margin:0 3.5px; transition:all .3s;
+  }
+  #dots i.on{background:var(--accent); transform:scale(1.45);}
+</style>
+<style id="artfix">
+/* 2026-08-31 絵を大きく: 文章が長くても絵は画面の46%以上を確保。あふれた文章はスクロール */
+.page .art{flex:1 1 auto !important; min-height:46% !important;}
+.page .txt{flex:0 1 auto !important; max-height:44% !important; overflow-y:auto !important; -webkit-overflow-scrolling:touch;}
+.kv .box{padding:5px 10px !important; font-size:clamp(12px,1.9vmin,15px) !important; line-height:1.55 !important;}
+.txt p.scene{font-size:clamp(13px,2.1vmin,17px) !important; line-height:1.6 !important;}
+</style>
+<style id="backno-css">
+/* 2026-09-13 バックナンバー導線と短い注意書き */
+  #tomenu{ position:absolute; top:14px; right:16px; z-index:9; text-decoration:none;
+    background:rgba(255,253,246,.92); color:#3a7d44; border:1px solid #e0d8c4;
+    border-radius:999px; padding:5px 12px; font-weight:bold; letter-spacing:.04em;
+    font-family:"Hiragino Maru Gothic ProN","Yu Gothic UI","Meiryo",sans-serif;
+    font-size:clamp(11px,1.8vmin,13px); box-shadow:0 2px 8px rgba(60,70,50,.18); }
+  #tomenu:active{ transform:scale(.96); }
+  .backno{ position:relative; z-index:6; display:flex; gap:8px; justify-content:center;
+    flex-wrap:wrap; margin-top:10px; }
+  .backno a{ text-decoration:none; background:#fff7ec; color:#3a7d44; border:1px solid #e0d8c4;
+    border-radius:999px; padding:5px 14px; font-weight:bold;
+    font-family:"Hiragino Maru Gothic ProN","Yu Gothic UI","Meiryo",sans-serif;
+    font-size:clamp(11px,1.9vmin,14px); box-shadow:0 2px 6px rgba(60,70,50,.14); }
+  .backno a.mid{ background:#3a7d44; color:#fff; border-color:#3a7d44; }
+  #p0 .backno{ position:absolute; left:0; right:0; bottom:4%; z-index:7; margin:0; }
+  #p0 .coverHint{ bottom:13%; }
+  .kv .box a.chui{ display:inline-block; margin-top:4px; color:#1e6fa8; font-weight:bold; }
+</style>
+</head>
+<body>
+<div id="book">
+  <!-- 表紙 -->
+  <div class="page" id="p0">
+    <div class="art"><img src="ky-img/17_00.jpg" alt="">
+      <div class="coverTitle">
+        <h1>みどりくんの<br>きけんよち えほん その124</h1>
+        <h2>〜 「傘と、新しい靴と、熱いやかん」の巻 〜</h2>
+        <p class="coverNote">この絵本は「📘 一般の基準（参考・出典つき）」と「☝ やくそく（みどり造園の現場でやること）」を分けて書いています。</p>
+      </div>
+      <div class="coverHint">タップ・クリックで ページをめくる ▶</div>
+      <div class="backno" id="coverBackno">
+        <a href="ky-ehon123.html">&#9664; 前の巻（その123）</a>
+        <a class="mid" href="ky-ehon-matome.html">&#128218; 全巻もくじ</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="page" id="p1">
+    <div class="art"><img src="ky-img/124_01.jpg" alt=""></div>
+    <div class="txt">
+      <p class="scene">冬の冷たい雨の日。先輩が、片手で傘をさし、もう片方の手に枝の袋をさげて、お庭の通り道を歩いてきた。先輩「小雨だから、傘でじゅうぶんだよ。」みどりくんは、黄色い雨がっぱを差し出した。みどりくん「<b>傘をさしたまま、荷物や道具を運ばない。雨がっぱを着る。</b>」先輩「着るのが、少しめんどうなんだよなあ。」みどりくん「両手がふさがっとると、すべったときに手をつけないよ。」先輩は、傘を少し持ち上げた。先輩「ほんとだ。傘のふちで、前の枝が見えていなかった。」みどりくん「風が吹くと、傘ごと体を持っていかれるでね。」先輩は袋を置いて、軒の下で雨がっぱに着がえた。先輩「これなら、袋を持っても片手があくね。」みどりくん「うん。足もとも、よく見えるよ。」</p>
+      <div class="kv">
+        <div class="box danger"><b>⚠ ここがきけん！</b> 片手に傘、片手に荷物を持つと、両手がふさがる。ぬれた石や土ですべったとき、手をつけずに、顔や腰を打つおそれがある。傘のふちが目の前に下がると、低い枝や、向こうから来る人に気づきにくい。急な風で傘があおられて、よろけることもある。傘の骨の先は、すれちがう人の目の高さに近い。</div>
+        <div class="box sanko"><b>📘 一般の基準（参考）</b> 厚生労働省の「STOP！転倒災害プロジェクト」では、転ばないための対策として、すべりにくいはきものを使うことや、通り道の水をふき取ることなどが紹介されています。傘をさしたまま荷物を運ぶことを名指しした条文があるかは、確かめられていません。<span class="src">出典：厚生労働省「STOP！転倒災害プロジェクト」の一般的な内容（紹介・条文なし・夜間のため原文は未確認）</span></div>
+        <div class="box yakusoku"><b>☝ やくそく</b> <b>傘をさしたまま、荷物や道具を運ばない。雨がっぱを着る。</b>雨がっぱのフードをかぶっているときは、顔を左右に向けて、まわりを見てから歩く。荷物は、片手があく量にする。雨が強くなったら、続けるかどうかを責任者に聞く。</div>
+      </div>
+    </div>
+    <div class="pageno">— 傘をさしたまま、荷物を運ばない —</div>
+  </div>
+
+  <div class="page" id="p2">
+    <div class="art"><img src="ky-img/124_02.jpg" alt=""></div>
+    <div class="txt">
+      <p class="scene">冬の晴れた昼まえ。会社の倉庫の前の長いすで、先輩が片方の靴をぬいで、かかとをおさえていた。先輩「おろしたての安全靴なんだけど、かかとが痛くてね。」みどりくんは、ばんそうこうの箱を持ってきた。みどりくん「かたい靴は、いきなり一日はくと、足がすれてまう。」先輩「がまんして歩いていれば、そのうちなれるかな。」みどりくん「痛い足をかばって歩くと、つまずきやすくなるだら？」先輩「そういえば、さっきも段差に足が引っかかった。」みどりくん「<b>新しい安全靴は、仕事ではく前に、短い時間からはいて足にならす。</b>」先輩「きょうは、はきなれたほうの安全靴にかえるよ。新しいのは、年末年始の休みに家の中で少しずつはいてみる。」みどりくん「いいね。初仕事の日は、足もとも気分もぴかぴかだ。」</p>
+      <div class="kv">
+        <div class="box danger"><b>⚠ ここがきけん！</b> 新しい安全靴は、革やつま先がかたく、足になじんでいない。はいたまま一日歩くと、かかとや小指がすれて、皮がむけることがある。痛い足をかばうと、歩き方がかたよって、段差や飛び石でつまずくおそれがある。足が痛いと、そちらに気を取られて、まわりを見ることもおろそかになる。ひもをゆるめてごまかすと、靴の中で足が動いて、かえって転びやすい。</div>
+        <div class="box sanko"><b>📘 一般の基準（参考）</b> 労働安全衛生規則 第558条は、会社が、通路や作業のようすに合わせて安全靴などの適当なはきものを定め、働く人に使わせることとしています（紹介）。安全靴の取扱説明書には、足に合った大きさを選ぶことが、一般的な注意として書かれています。ならしばきを名指しした条文があるかは、確かめられていません。<span class="src">出典：労働安全衛生規則 第558条（要旨の紹介）、安全靴の取扱説明書の一般的な注意（夜間のため原文は未確認）</span></div>
+        <div class="box yakusoku"><b>☝ やくそく</b> <b>新しい安全靴は、仕事ではく前に、短い時間からはいて足にならす。</b>仕事のときと同じ厚さの靴下で合わせる。ひもは、ゆるめたままにしない。足が痛くなったら、がまんせずに責任者に言って手当てをし、はきなれた安全靴にはきかえる。痛いからといって、ふつうの運動靴で仕事をしない。</div>
+      </div>
+    </div>
+    <div class="pageno">— 新しい安全靴は、ならしてから —</div>
+  </div>
+
+  <div class="page" id="p3">
+    <div class="art"><img src="ky-img/124_03.jpg" alt=""></div>
+    <div class="txt">
+      <p class="scene">寒い冬の朝の事務所。ストーブの上で、やかんがしゅんしゅんと湯気を立てていた。先輩「お湯がわいたね。みんなの分のお茶をいれよう。」先輩は、やかんの持ち手へ素手をのばした。みどりくん「ストップ！ <b>ストーブの上のやかんは、素手で持たない。かわいたなべつかみで持つ。</b>」先輩は、あわてて手を引っこめた。先輩「持ち手まで熱いとは、思わなかったよ。」みどりくん「ずっと火の上にあったもんで。湯気も、手に当たるとやけどをするよ。」先輩「ここにある、ぬれたふきんでもいいかな。」みどりくん「ぬれた布は、熱がすぐに伝わるよ。かわいた厚い物を使おう。」先輩「やかんを置く所も、先に机の上をあけておくよ。」みどりくん「さすが先輩、段取りがいいじゃん。」</p>
+      <div class="kv">
+        <div class="box danger"><b>⚠ ここがきけん！</b> ストーブの上に長くのせたやかんは、持ち手やふたのつまみまで熱くなっている。素手でつかむと、びっくりして手をはなし、熱いお湯を足や、そばの人にかけるおそれがある。ぬれたふきんや軍手は、熱が早く伝わる。水を入れすぎると、わいたお湯がふきこぼれて、湯気や灰が上がる。水がなくなったまま火にかけ続けると、やかんがこわれることもある。</div>
+        <div class="box sanko"><b>📘 一般の基準（参考）</b> 石油ストーブの取扱説明書には、やかんなどを上に置いてよいかどうかが、機種ごとに書かれています。置けない機種もあるので、使うストーブの取扱説明書を見てください。消費者庁などは、熱い湯や湯気によるやけどに気をつけるよう呼びかけています。事務所のやかんを名指しした条文があるかは、確かめられていません。<span class="src">出典：石油ストーブの取扱説明書の一般的な注意、消費者庁などのやけどを防ぐ呼びかけ（紹介・条文なし・夜間のため原文は未確認）</span></div>
+        <div class="box yakusoku"><b>☝ やくそく</b> <b>ストーブの上のやかんは、素手で持たない。かわいたなべつかみで持つ。</b>やかんをのせてよいストーブかどうかを、先に取扱説明書で見る。水は、口からこぼれない量にする。動かす前に、置く所をあけて、まわりの人に「熱いのが通ります」と声をかける。やけどをしたら、すぐに水で冷やして、責任者に伝える。</div>
+      </div>
+    </div>
+    <div class="pageno">— 熱いやかんを、素手で持たない —</div>
+  </div>
+
+  <div class="page" id="p4">
+    <div class="art"><img src="ky-img/107_04.jpg" alt=""></div>
+    <div class="txt">
+      <p class="scene">冬の日なたの縁側。お客さまが出してくださったお茶とお菓子で、二人はひと休みしていた。先輩「ごちそうさまでした。さあ、お皿を返して、続きを始めよう。」先輩は、お皿を両手に持ったまま、立ち上がろうとした。みどりくん「<b>縁側から下りるときは、手に持った物を先に置く。足もとの石を見てから、片足ずつ下りる。</b>」先輩「たった一段だよ。」みどりくん「日かげの石は、霜がとけてぬれとることがあるでね。」先輩は、お皿をおぼんにのせて、下をのぞいた。先輩「ほんとだ。石の手前に、すき間もあるね。」みどりくん「お茶であたたまったあとは、つい気がゆるむんだよ。」先輩は、縁側のはしに手をそえて、片足ずつゆっくりと石の上に下りた。先輩「よし。それじゃあ、続きをやろう。」</p>
+      <div class="kv">
+        <div class="box danger"><b>⚠ ここがきけん！</b> 縁側の下に置いてある石は、上から見ると高さが分かりにくい。物を持ったまま下りると、足もとがかくれて、石のはしを踏みはずすおそれがある。日かげの石は、霜やとけた水ですべりやすい。石がぐらつくこともある。座って足が冷えたあとは、いつものように足が動かず、一歩目でつまずきやすい。お皿や湯のみを持っていると、転んだときに割れて手を切る。</div>
+        <div class="box sanko"><b>📘 一般の基準（参考）</b> 厚生労働省の「STOP！転倒災害プロジェクト」では、転ばないための対策として、足もとが見えにくい状態で歩かないことや、段差のある所を知らせることなどが紹介されています。縁側からの下り方を名指しした条文があるかは、確かめられていません。<span class="src">出典：厚生労働省「STOP！転倒災害プロジェクト」の一般的な内容（紹介・条文なし・夜間のため原文は未確認）</span></div>
+        <div class="box yakusoku"><b>☝ やくそく</b> <b>縁側から下りるときは、手に持った物を先に置く。足もとの石を見てから、片足ずつ下りる。</b>縁側から、ぴょんと飛び下りない。お皿や湯のみは、おぼんにのせて、お客さまに置き場所を聞く。石がぐらついていたら、乗らずにお客さまに伝える。</div>
+      </div>
+    </div>
+    <div class="pageno">— 縁側から下りるときは、石を見る —</div>
+  </div>
+
+  <div class="page" id="p5">
+    <div class="art"><img src="ky-img/33_08.jpg" alt=""></div>
+    <div class="txt">
+      <p class="scene">冬の夕方。きょうの仕事が終わり、空が赤くそまっている。先輩は、もこもこの厚い上着を着たまま、軽トラの運転席に座ろうとした。先輩「外は寒いから、このままベルトをしめて帰るよ。」みどりくん「<b>厚い上着は、ぬいでからシートベルトをしめる。</b>」先輩「上から、しっかりしめれば同じじゃないかな。」みどりくん「上着がふくらんでいると、ベルトと体のあいだにすき間ができるよ。」先輩は上着をぬいで、座席に乗りこんだ。ミラーも、見やすい向きに合わせた。先輩「お、うでも動かしやすい。うしろも見やすくなった。」みどりくん「ベルトは、おなかの上じゃなくて、腰の骨の低い所にかけよう。」先輩「うん、ぴったりだ。車の中は、暖房でゆっくりあたためるよ。」みどりくん「準備ができたら、気をつけて帰ろまい。」</p>
+      <div class="kv">
+        <div class="box danger"><b>⚠ ここがきけん！</b> 厚い上着の上からシートベルトをしめると、上着のふくらみの分だけ、ベルトが体から浮く。ぶつかったときに体が前へ動きやすく、ベルトがおなかに食いこむおそれもある。着ぶくれた腕ではハンドルを回しにくく、うしろをふり返るのもおっくうになる。仕事のあとの疲れた体では、暑くなってから運転しながら上着をぬごうとして、前を見なくなるのもこわい。</div>
+        <div class="box sanko"><b>📘 一般の基準（参考）</b> 道路交通法 第71条の3は、運転する人がシートベルトをすること、ほかの席の人にもさせることを定めています（紹介）。車の取扱説明書には、ベルトはねじれやたるみがないように体に密着させ、腰のベルトは腰の骨の低い所にかけることが、一般的な注意として書かれています。上着をぬぐことを名指しした条文があるかは、確かめられていません。<span class="src">出典：道路交通法 第71条の3（要旨の紹介）、車の取扱説明書の一般的な注意（夜間のため原文は未確認）</span></div>
+        <div class="box yakusoku"><b>☝ やくそく</b> <b>厚い上着は、ぬいでからシートベルトをしめる。</b>ぬいだ上着は、運転席の足もとに置かない。ベルトのねじれとたるみを、手でなでて見る。となりの人のベルトも見てから走り出す。走っている間に暑くなったら、安全な所に止まってから着る物をかえる。</div>
+        <div class="box sanko"><b>&#128216; この絵本の読み方</b> <b>&#128216; 一般の基準（参考）</b>＝法令などの一般的な基準（出典は各ページに記載）。<b>&#9757; やくそく</b>＝みどり造園の現場で実際にやること。／基準どおりにできない現場では、無視せず<b>その場で手を止めて、先輩か責任者に相談</b>してください。／<b>資格・特別教育・事前の取り決めが必要な作業</b>は、見よう見まねで始めないでください。<a class="chui" href="ky-ehon-chui.html">&#9654; 詳しい注意書き</a></div>
+      </div>
+      <div class="fin">きょうの五話は「傘と、新しい靴と、熱いやかん」でした。きょうも みんなそろって ご安全に！</div>
+      <div class="backno">
+        <a href="ky-ehon123.html">&#9664; 前の巻（その123）</a>
+        <a class="mid" href="ky-ehon-matome.html">&#128218; 全巻もくじ</a>
+      </div>
+    </div>
+    <div class="pageno">— 【帰り際】厚い上着は、ぬいでからベルト —</div>
+  </div>
+  </div>
+  <a id="tomenu" href="ky-ehon-matome.html">&#128218; ぜんぶの巻</a>
+  <div class="nav" id="prev"><span>◀</span></div>
+  <div class="nav" id="next"><span>▶</span></div>
+  <div id="dots"></div>
+</div>
+<script>
+(function(){
+  var N = document.querySelectorAll('.page').length, cur = 0;
+  var pages = [];
+  for(var i=0;i<N;i++) pages.push(document.getElementById('p'+i));
+  var dots = document.getElementById('dots');
+  for(var i=0;i<N;i++){ dots.appendChild(document.createElement('i')); }
+  function show(n){
+    if(n<0||n>=N) return;
+    cur = n;
+    for(var i=0;i<N;i++) pages[i].classList.toggle('show', i===n);
+    var ds = dots.children;
+    for(var i=0;i<N;i++) ds[i].classList.toggle('on', i===n);
+    document.getElementById('prev').classList.toggle('dis', n===0);
+    document.getElementById('next').classList.toggle('dis', n===N-1);
+  }
+  document.getElementById('next').addEventListener('click',function(e){e.stopPropagation();show(cur+1);});
+  document.getElementById('prev').addEventListener('click',function(e){e.stopPropagation();show(cur-1);});
+  document.getElementById('book').addEventListener('click',function(e){
+    /* LINKGUARD リンクを押したときはめくらない */ if(e.target && e.target.closest && e.target.closest('a')) return;
+    var r = this.getBoundingClientRect();
+    var x = (e.clientX - r.left)/r.width;
+    if(x < .22) show(cur-1); else show(cur+1);
+  });
+  document.addEventListener('keydown',function(e){
+    if(e.key==='ArrowRight'||e.key===' ') show(cur+1);
+    else if(e.key==='ArrowLeft') show(cur-1);
+  });
+  var sx=null;
+  document.addEventListener('touchstart',function(e){sx=e.touches[0].clientX;},{passive:true});
+  document.addEventListener('touchend',function(e){
+    if(sx===null) return;
+    var dx = e.changedTouches[0].clientX - sx; sx=null;
+    if(dx<-40) show(cur+1); else if(dx>40) show(cur-1);
+  },{passive:true});
+  show(0);
+})();
+</script>
+<style>/* PAGENO-SYNC-v2 ページ番号とドットが重ならないように */
+  .pageno{ padding-bottom:14px !important; }
+  #dots{ bottom:3px !important; }
+</style>
+<script>
+/* PAGENO-SYNC-v2 ページ番号を「n / N」に統一（表紙＝1）。ドットの位置と必ず一致する */
+(function(){
+  var ps = document.querySelectorAll('.page'), N = ps.length;
+  for (var i=0; i<N; i++){
+    var e = ps[i].querySelector('.pageno');
+    if(!e){ e = document.createElement('div'); e.className='pageno'; ps[i].appendChild(e); }
+    var t = e.textContent.replace(/^[\s—-]*/,'').replace(/[\s—-]*$/,'')
+                         .replace(/^\d+\s*[\/／]?\s*\d*\s*/,'');
+    e.textContent = '— ' + (i+1) + ' / ' + N + (t ? '　' + t : '') + ' —';
+  }
+})();
+</script>
+<style>/* NAV-ART-v1 めくる矢印を、いま見ているページの絵の高さの真ん中へ（文字にかぶらないように） */
+  .nav{ top:var(--navT,0) !important; bottom:auto !important; height:var(--navH,50%) !important; }
+</style>
+<script>
+/* NAV-ART-v1 矢印の帯（.nav）を、表示中のページの絵（.art）と同じ高さにそろえる。表紙は絵が全面なので今までどおり真ん中 */
+(function(){
+  var root = document.documentElement;
+  var nav = document.querySelector('.nav'); if(!nav) return;
+  function clear(){ root.style.removeProperty('--navT'); root.style.removeProperty('--navH'); }
+  function fit(){
+    var p = document.querySelector('.page.show'), a = p && p.querySelector('.art');
+    if(!a){ clear(); return; }
+    var ar = a.getBoundingClientRect();
+    if(ar.height < 60){ clear(); return; }
+    /* .nav の基準（親の箱）の上端を、いまの位置と top の値から逆算する */
+    var base = nav.getBoundingClientRect().top - (parseFloat(getComputedStyle(nav).top) || 0);
+    root.style.setProperty('--navT', Math.round(ar.top - base) + 'px');
+    root.style.setProperty('--navH', Math.round(ar.height) + 'px');
+  }
+  var pages = document.querySelectorAll('.page');
+  var mo = new MutationObserver(fit);
+  for(var i=0;i<pages.length;i++) mo.observe(pages[i], {attributes:true, attributeFilter:['class']});
+  window.addEventListener('resize', fit);
+  window.addEventListener('orientationchange', function(){ setTimeout(fit, 250); });
+  if(window.ResizeObserver){
+    var ro = new ResizeObserver(fit), arts = document.querySelectorAll('.art');
+    for(var j=0;j<arts.length;j++) ro.observe(arts[j]);
+  }
+  window.addEventListener('load', fit);
+  fit();
+})();
+</script>
+</body>
