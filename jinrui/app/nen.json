@@ -1,6 +1,6 @@
 {
-  "updated": "2026-12-30 00:52",
-  "latest": 79,
+  "updated": "2026-12-31 00:52",
+  "latest": 80,
   "hito": [
     "ソヨ",
     "オキ",
@@ -1042,8 +1042,8 @@
       "img": "../img/y0078.jpg",
       "koe": "../koe/y0078.mp3",
       "anime": "../annai/jinrui_y0078_720p.mp4",
-      "animeReady": false,
-      "poster": null
+      "animeReady": true,
+      "poster": "../annai/poster_y0078.jpg"
     },
     {
       "y": 79,
@@ -1055,6 +1055,19 @@
       "img": "../img/y0079.jpg",
       "koe": "../koe/y0079.mp3",
       "anime": "../annai/jinrui_y0079_720p.mp4",
+      "animeReady": false,
+      "poster": null
+    },
+    {
+      "y": 80,
+      "title": "80年目　セナワタの年",
+      "name": "セナワタの年",
+      "headline": "ホダの背中が冷えると聞き、丘でわたの袋セナワタを作った。イブキの思いも知れた",
+      "date": "2026-12-31",
+      "page": "../nen/80/",
+      "img": "../img/y0080.jpg",
+      "koe": "../koe/y0080.mp3",
+      "anime": "../annai/jinrui_y0080_720p.mp4",
       "animeReady": false,
       "poster": null
     }
