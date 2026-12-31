@@ -78,7 +78,10 @@
 <script>
 // 作品を足す時は、ここに1行足すだけ（並びは hi＝日付の新しい順に自動。いちばん上に「最新」が付く）
 //   動画＝ mv:'ファイルの名前'（このフォルダに 名前.mp4 と 名前.jpg を置く。縦長の真ん中に横長の絵がある動画は yoko:true＝全画面の時に真ん中だけ出す）／絵本など＝ ic:'絵', u:'行き先'
+//   画面いっぱいの縦長の動画は tate:true＝「横向きの全画面」のボタンを出さない
 var SAKUHIN = [
+  { hi:'2026-12-30', mv:'mochitsuki', tate:true, t:'みどりくんとうさぎの餅つき', s:'みどりくんがついて、うさぎが返す。お正月の餅つきの動画（34秒・音が出ます）' },
+  { hi:'2026-12-23', mv:'niwa-12kagetsu', t:'みどりくんの庭の十二か月', s:'みどりくんが同じ庭で12か月、季節の庭しごとをしていく動画（1分7秒・音が出ます）' },
   { hi:'2026-12-22', mv:'shanai-hitomawari', t:'社内ひとまわり', s:'女の子が会社をひとまわり。写真を撮ると、本物の写真に入れ替わる動画（1分22秒・音が出ます）' },
   { hi:'2026-12-22', mv:'kaze-no-toorimichi', t:'風のとおり道', s:'里山の庭の秋。風になって庭を通りぬける動画（42秒・音が出ます）' },
   { hi:'2026-12-22', mv:'satoyama-aruku', t:'里山の庭を歩く', s:'庭のCGの中を歩く動画（42秒・音が出ます）。練習用に考えた庭です' },
@@ -101,8 +104,8 @@ function kaku(k, ue, doko){
     v.addEventListener('play', function(){ Array.prototype.forEach.call(document.querySelectorAll('video'), function(o){ if (o !== v) o.pause(); }); });   // 音が重ならないように、ほかの動画は止める
     var st = el('div', 'st'), dai = el('div', 'dai'), ma = el('div', 'ma'), z = el('button', 'zbtn', '⛶ 横向きの全画面で見る');
     z.type = 'button'; ma.appendChild(v); dai.appendChild(ma); st.appendChild(dai);
-    b = el('div', 'cap'); m.appendChild(st); m.appendChild(z); m.appendChild(b); doko.appendChild(m);
-    zengamen(st, dai, v, z, !!k.yoko);
+    b = el('div', 'cap'); m.appendChild(st); if (!k.tate) m.appendChild(z); m.appendChild(b); doko.appendChild(m);
+    if (!k.tate) zengamen(st, dai, v, z, !!k.yoko);
   } else {
     var a = el('a', 'btn' + (ue ? ' new' : ''));
     a.href = k.u; a.target = '_blank'; a.rel = 'noopener noreferrer';
