@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#2e5d34">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="あそびば">
+<link rel="apple-touch-icon" href="../icon-180.png">
+<link rel="icon" href="../icon-192.png">
+<title>みどりの あそびば</title>
+<style>
+  :root { --midori: #2e5d34; --kinari: #f4f1e8; --ji: #243324; --r: 1.7778; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--kinari); color: var(--ji); font-family: "Hiragino Maru Gothic ProN", "BIZ UDPGothic", "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif; line-height: 1.6; }
+  header { background: var(--midori); color: #fff; display: flex; align-items: center; gap: 14px; padding: calc(10px + env(safe-area-inset-top)) 16px 10px; }
+  #modoru { flex: none; display: inline-flex; align-items: center; min-height: 48px; padding: 6px 18px; background: #fff; color: var(--midori); font-size: 18px; font-weight: 700; text-decoration: none; border-radius: 10px; }
+  #modoru:focus-visible { outline: 4px solid var(--ji); outline-offset: 2px; }
+  h1 { margin: 0; font-size: 20px; line-height: 1.35; min-width: 0; }
+  main { max-width: 960px; margin: 0 auto; padding: 14px 16px calc(18px + env(safe-area-inset-bottom)); }
+  video { display: block; margin: 0 auto; background: var(--ji); border: 3px solid var(--midori); border-radius: 14px 14px 26px 14px; aspect-ratio: var(--r); height: auto;
+    width: min(100%, max(200px, calc((100vh - 190px) * var(--r)))); width: min(100%, max(200px, calc((100dvh - 190px) * var(--r)))); }
+  p { margin: 12px 4px 0; font-size: 17px; text-align: center; text-wrap: balance; }
+</style>
+</head>
+<body>
+<header><a id="modoru" href="../">もどる</a><h1 id="dai"></h1></header>
+<main><video id="mv" controls playsinline preload="metadata"></video><p id="setsumei"></p></main>
+<script src="../ichiran.js?v=20270101"></script>
+<script>
+'use strict';
+// ?v=（動画の id）＆ ?g=（もどった時に 出す物。ゲームの id だけ）。人の よび名は 使わない
+const $ = id => document.getElementById(id), q = new URLSearchParams(location.search), x = ICHIRAN.find(y => y.mv && y.id === q.get('v'));
+const g = (q.get('g') || '').split('.'), i = ICHIRAN.map(y => y.id).filter(id => g.includes(id)), modoru = '../' + (i.length ? '?openExternalBrowser=1&g=' + i.join('.') : '');
+$('modoru').href = modoru; $('modoru').onclick = e => { e.preventDefault(); location.replace(modoru); };
+if (!x) location.replace(modoru); else {
+  document.title = $('dai').textContent = x.name; $('setsumei').textContent = x.hitokoto;
+  const m = $('mv'); if (x.tate) document.documentElement.style.setProperty('--r', '.5625');
+  m.setAttribute('aria-label', x.name); m.onerror = () => { $('setsumei').textContent = '動画を 開けませんでした。電波の よい所で、もう一度 開いてください。'; };
+  m.poster = '../../sakuhin/' + x.mv + '.jpg'; m.src = '../../sakuhin/' + x.mv + '.mp4';
+}
+</script>
+</body>
+</html>

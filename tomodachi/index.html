@@ -57,7 +57,7 @@
     <p>ゲームは通信を使います。ねこ大戦争は約25MBあるので、Wi-Fi で開くのがおすすめです。</p>
   </details>
 </main>
-<script src="ichiran.js"></script>
+<script src="ichiran.js?v=20270101"></script>
 <script>
 'use strict';
 const KAGI = 'midori-asobiba-v1', iPhone = /iP(hone|ad|od)/.test(navigator.userAgent) || (/Mac/.test(navigator.userAgent) && navigator.maxTouchPoints > 1);
@@ -76,7 +76,7 @@ function kaku() {
   const app = window === top && (matchMedia('(display-mode: standalone)').matches || navigator.standalone); let mae = '';
   for (const x of ICHIRAN.filter(x => i.includes(x.id))) {
     if (x.midashi !== mae) { el('h2', x.midashi, box); mae = x.midashi; }
-    const a = el('a', '', box); a.className = 'mono'; a.href = x.url; if (app) { a.target = '_blank'; a.rel = 'noopener'; }
+    const a = el('a', '', box); a.className = 'mono'; a.href = x.mv ? x.url + '&g=' + i.join('.') : x.url; if (app && !x.mv) { a.target = '_blank'; a.rel = 'noopener'; }
     const g = el('img', '', a); g.src = 'e/' + x.id + '.jpg'; g.alt = ''; g.width = 720; g.height = 450; el('b', x.name, a); el('span', x.hitokoto, a);
   }
 }

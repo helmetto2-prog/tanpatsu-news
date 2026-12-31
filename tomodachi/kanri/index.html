@@ -61,7 +61,7 @@
 </main>
 <div id="mado" hidden><div><button id="tojiru">とじる</button><span id="madona"></span><button id="menyu">ゲームを選ぶ</button></div></div>
 <div id="shirase" role="status"></div>
-<script src="../ichiran.js"></script>
+<script src="../ichiran.js?v=20270101"></script>
 <script>
 'use strict';
 const KAGI = 'midori-asobiba-kanri-v1', $ = id => document.getElementById(id); let L = [], tm;
@@ -103,9 +103,9 @@ const okikata = t => '「みどりの あそびば」のアドレスです。ス
 ⑤ 右上の「追加」を押す`;
 function kaku() {
   const r = $('retsu'); r.textContent = ''; const el = (t, x, p, c) => { const e = document.createElement(t); if (x) e.textContent = x; if (c) e.className = c; p.append(e); return e; };
-  $('kazu').textContent = '全部で ' + L.length + '人';
+  $('kazu').textContent = '全部で ' + L.length + '人' + (L.length > 1 ? '（新しく足した順）' : '');
   if (!L.length) el('p', 'まだ だれも いません。上に 名前を 入れて「友達を足す」を 押してください。', r);
-  L.forEach((t, ix) => {
+  [...L].reverse().forEach(t => { // L は 足した順。画面には 新しい人から 出す
     const d = el('section', '', r, 'tomo'); el('h2', t.n + ' 専用', d);
     const s = el('button', '', d, 'sumaho'), w = el('iframe', '', el('i', '', s)); s.setAttribute('aria-label', t.n + 'の画面を開く'); w.tabIndex = -1; w.title = t.n + 'の画面（見本）'; w.src = ie(t); s.onclick = () => hiraku(t);
     el('button', '画面を開いて遊ぶ', el('div', '', d, 'te'), 'koi haba').onclick = () => hiraku(t);
@@ -115,7 +115,7 @@ function kaku() {
     const a = el('a', '置き方つきでLINEに送る', te, 'oshu haba'); a.href = 'https://line.me/R/share?text=' + encodeURIComponent(okikata(t)); a.target = '_blank'; a.rel = 'noopener';
     const e = el('details', '', d); el('summary', '見せるゲームを変える', e); e.open = t === hiraita; e.ontoggle = () => { if (e.open) hiraita = t; else if (hiraita === t) hiraita = null; };
     ICHIRAN.forEach(x => { const l = el('label', '', e), c = el('input', '', l); c.type = 'checkbox'; c.checked = t.i.includes(x.id); el('span', x.name, l); c.onchange = () => { const j = ICHIRAN.map(y => y.id).filter(id => id === x.id ? c.checked : t.i.includes(id)); if (!j.length) { c.checked = true; return shirase('1つは えらんでください'); } t.i = j; hozon(); kaku(); shirase('変えました。アドレスを もう一度 送ってください'); }; });
-    const k = el('button', 'この友達を消す', e, 'kesu'); k.onclick = () => { if (k.dataset.ok) { L.splice(ix, 1); hozon(); kaku(); shirase('消しました'); } else { k.dataset.ok = 1; k.textContent = 'もう一度で消す'; setTimeout(() => { delete k.dataset.ok; k.textContent = 'この友達を消す'; }, 4000); } };
+    const k = el('button', 'この友達を消す', e, 'kesu'); k.onclick = () => { if (k.dataset.ok) { L.splice(L.indexOf(t), 1); hozon(); kaku(); shirase('消しました'); } else { k.dataset.ok = 1; k.textContent = 'もう一度で消す'; setTimeout(() => { delete k.dataset.ok; k.textContent = 'この友達を消す'; }, 4000); } };
   });
 }
 $('tasu').onsubmit = e => { e.preventDefault(); const n = $('na').value.trim(); if (!n) return shirase('名前を 入れてください'); if (L.some(t => t.n === n)) return shirase('同じ 名前が います'); L.push({ n, i: [...FUTSUU] }); $('na').value = ''; hozon(); kaku(); shirase('足しました'); };
