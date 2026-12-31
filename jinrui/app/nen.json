@@ -1,6 +1,6 @@
 {
-  "updated": "2026-12-31 00:52",
-  "latest": 80,
+  "updated": "2027-01-01 00:47",
+  "latest": 81,
   "hito": [
     "ソヨ",
     "オキ",
@@ -1055,8 +1055,8 @@
       "img": "../img/y0079.jpg",
       "koe": "../koe/y0079.mp3",
       "anime": "../annai/jinrui_y0079_720p.mp4",
-      "animeReady": false,
-      "poster": null
+      "animeReady": true,
+      "poster": "../annai/poster_y0079.jpg"
     },
     {
       "y": 80,
@@ -1068,6 +1068,19 @@
       "img": "../img/y0080.jpg",
       "koe": "../koe/y0080.mp3",
       "anime": "../annai/jinrui_y0080_720p.mp4",
+      "animeReady": false,
+      "poster": null
+    },
+    {
+      "y": 81,
+      "title": "81年目　ミナミブネの年",
+      "name": "ミナミブネの年",
+      "headline": "凪の夏にオオウルでトリシマへ。南の浜から、よその人の乗る舟が見えた",
+      "date": "2027-01-01",
+      "page": "../nen/81/",
+      "img": null,
+      "koe": "../koe/y0081.mp3",
+      "anime": "../annai/jinrui_y0081_720p.mp4",
       "animeReady": false,
       "poster": null
     }
