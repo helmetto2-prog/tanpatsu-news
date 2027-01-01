@@ -36,6 +36,11 @@
   .tomo label { display: flex; align-items: center; gap: 12px; min-height: 48px; border-top: 1px solid var(--kinari); font-size: 18px; }
   .tomo input[type=checkbox] { width: 26px; height: 26px; accent-color: var(--midori); flex: none; }
   .te { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 8px; }
+  .mada { margin: 0 0 8px; padding: 8px 12px; background: var(--kinari); border-left: 5px solid var(--midori); font-size: 16px; }
+  #minna { max-width: 480px; margin-bottom: 16px; } #minna summary { font-weight: 700; min-height: 48px; padding: 11px 0; cursor: pointer; }
+  .hitotsu { display: flex; align-items: center; gap: 10px; min-height: 58px; border-top: 1px solid #d9d3c2; font-size: 18px; } .hitotsu span { flex: 1; min-width: 0; } .hitotsu button { min-height: 44px; font-size: 16px; flex: none; } .hitotsu em { font-style: normal; font-size: 15px; flex: none; }
+  #atarashii { max-width: 480px; margin-bottom: 14px; } .tomo h2 span { white-space: nowrap; }
+  #todoki { margin: 0 0 14px; } #todoki:empty { display: none; }
   .kesu { border-color: var(--ji); color: var(--ji); }
   .chu { font-size: 15px; margin: 8px 0 0; }
   .haba { grid-column: 1 / -1; } .koi.haba { min-height: 60px; font-size: 20px; }
@@ -54,39 +59,94 @@
 <header><b class="fuda">管理者画面</b><h1><span>友達</span>のホームを見る</h1><p id="kazu"></p></header>
 <main>
   <form id="tasu"><input type="text" id="na" maxlength="12" placeholder="名前（例：〇〇さん）" aria-label="友達の名前" autocomplete="off"><button class="koi">友達を足す</button></form>
+  <details id="minna" hidden><summary>みんなに まとめて 入れる</summary><div></div></details>
+  <p id="atarashii" class="mada" hidden>アドレスが 新しくなりました。みんなに 1回ずつ 送ってください。<br>スマホと パソコンの 両方に 一覧がある時は、送る前に、いちばん下の「うつす」で 1つに そろえてください。</p>
+  <p id="todoki" class="chu" role="status"></p>
   <div id="retsu"></div>
-  <p class="chu">名前はこの管理画面だけに出ます。友達の画面・送るアドレス・送る文には入りません。一覧はこのスマホの中だけにあります。ほかのスマホやパソコンには、下のボタンでうつすまで出ません。ゲームを変えた時は、アドレスをもう一度送ってください。</p>
-  <div class="te"><button id="ukeru" class="haba">受け取ったアドレスを 貼って 一覧に入れる</button><button id="utsusu" class="haba">この一覧を ほかのスマホに うつす</button></div>
+  <p class="chu">名前はこの管理画面だけに出ます。友達の画面・送るアドレス・送る文には入りません。</p>
+  <p class="chu">スマホとパソコンの両方で使う時は、片方で「うつす」を押して、できたアドレスをもう片方で開いてください。あとは、どちらで印を変えても両方にそろいます。新しく足した友達は、もう一度うつすと出ます。</p>
+  <div class="te"><button id="utsusu" class="haba">この一覧を ほかのスマホ・パソコンに うつす</button><button id="ukeru" class="haba">受け取ったアドレスを 貼って 一覧に入れる</button></div>
   <p class="chu">みどり造園</p>
 </main>
-<div id="mado" hidden><div><button id="tojiru">とじる</button><span id="madona"></span><button id="menyu">ゲームを選ぶ</button></div></div>
+<div id="mado" hidden><div><button id="tojiru">とじる</button><span id="madona"></span><button id="menyu">見せる物を変える</button></div></div>
 <div id="shirase" role="status"></div>
-<script src="../ichiran.js?v=20270101b"></script>
+<script src="../ichiran.js?v=20270101c"></script>
 <script>
 'use strict';
-const KAGI = 'midori-asobiba-kanri-v1', $ = id => document.getElementById(id); let L = [], tm;
+// L の 1人分：n＝よび名（この端末の 中だけ）／i＝見せる物／b＝番号（ずっと 変わらない）／s＝台帳を 直す鍵／g＝初めに 出す物（アドレスに 入れる分）／o＝アドレスを 送った／m＝台帳に まだ 届いていない／f＝前の形から 来た人／k＝同じ人の ほかの番号と鍵（2台で 別々に 番号が 付いた時の もう片方。どちらの アドレスを 持つ人にも 届くように、いっしょに 書く）
+const KAGI = 'midori-asobiba-kanri-v2', MAE = 'midori-asobiba-kanri-v1', KAGI_U = 'midori-asobiba-kanri-u-v1', $ = id => document.getElementById(id); let L = [], tm, hozonOk = true;
 const iPhone = /iP(hone|ad|od)/.test(navigator.userAgent) || (/Mac/.test(navigator.userAgent) && navigator.maxTouchPoints > 1);
 if (!iPhone) { const l = document.createElement('link'); l.rel = 'manifest'; l.href = 'manifest.webmanifest'; document.head.append(l); }
+const el = (t, x, p, c) => { const e = document.createElement(t); if (x) e.textContent = x; if (c) e.className = c; p.append(e); return e; };
+const shirase = s => { $('shirase').textContent = s; clearTimeout(tm); tm = setTimeout(() => $('shirase').textContent = '', 4500); };
+const ran = n => [...crypto.getRandomValues(new Uint8Array(n))].map(x => 'abcdefghijkmnpqrstuvwxyz23456789'[x & 31]).join('');
+const hito = (n, i, f) => ({ n, i, b: 'b' + ran(9), s: ran(24), g: i.join('.'), o: 0, m: 1, f: f ? 1 : 0 });
+const KAGI_S = /^[a-z0-9]{24}$/, tadashii = t => t && typeof t.n === 'string' && t.n && BAN.test(t.b) && KAGI_S.test(t.s) && Array.isArray(t.i) && t.i.length;
+const hozon = () => { try { localStorage.setItem(KAGI, JSON.stringify(L)); hozonOk = true; } catch (e) { hozonOk = false; shirase('このブラウザでは 保存できません'); } };
+try { // 前の形（v1＝よび名と えらんだ物だけ）の一覧は、1回だけ 番号を付けて 引きつぐ（v1 は 消さない）
+  const j = JSON.parse(localStorage.getItem(KAGI)), k = JSON.parse(localStorage.getItem(MAE));
+  if (Array.isArray(j)) L = j.filter(tadashii); else if (Array.isArray(k)) { L = k.map(s => Fuda.yomu(s)).filter(t => t && t.n && t.i.length).map(t => hito(t.n, t.i, 1)); if (L.length) hozon(); }
+} catch (e) { }
 // 友達の画面を この中で 開く。ゲームも この中で 遊べる。とじると 音も 止まる
-let waku = null, ima = null, hiraita = null;
-function hiraku(t) { ima = t; if (waku) waku.remove(); waku = document.createElement('iframe'); waku.title = t.n + 'の画面'; waku.allow = 'autoplay; fullscreen; gamepad'; waku.src = ie(t); $('mado').append(waku); $('madona').textContent = t.n + ' 専用'; if ($('mado').hidden) { $('mado').hidden = false; history.pushState({ mado: 1 }, ''); } }
+let waku = null, ima = null; const hiraita = new Set();
+const ie = t => new URL('../', location.href.split(/[?#]/)[0]).href + '?openExternalBrowser=1&g=' + t.i.join('.'); // この画面の 見本用
+const ate = t => new URL('../', location.href.split(/[?#]/)[0]).href + '?openExternalBrowser=1&b=' + t.b + '&g=' + t.g;  // 友達に 渡す アドレス（ずっと 同じ）
+function menyu(uchi) { $('menyu').textContent = uchi ? '見せる物を変える' : 'はじめの画面'; $('menyu').onclick = uchi ? erabuHe : () => hiraku(ima); }
+function hiraku(t) {
+  ima = t; if (waku) waku.remove(); const w = waku = document.createElement('iframe'); w.title = t.n + 'の画面'; w.allow = 'autoplay; fullscreen; gamepad'; menyu(true);
+  w.onload = () => { if (w !== waku) return; let p = ''; try { p = w.contentWindow.location.pathname; } catch (e) { } menyu(p === new URL('../', location.href).pathname); };
+  w.src = ie(t); $('mado').append(w); $('madona').textContent = t.n + ' 専用'; if ($('mado').hidden) { $('mado').hidden = false; history.pushState({ mado: 1 }, ''); }
+}
 function tojiru() { if (waku) waku.remove(); waku = ima = null; $('mado').hidden = true; }
-try { const j = JSON.parse(localStorage.getItem(KAGI)); if (Array.isArray(j)) L = j.map(s => Fuda.yomu(s)).filter(Boolean); } catch (e) { }
-const hozon = () => { try { localStorage.setItem(KAGI, JSON.stringify(L.map(t => Fuda.tsukuru(t.n, t.i)))); } catch (e) { shirase('このブラウザでは 保存できません'); } };
-const shirase = s => { $('shirase').textContent = s; clearTimeout(tm); tm = setTimeout(() => $('shirase').textContent = '', 3500); };
-const ie = t => new URL('../', location.href.split(/[?#]/)[0]).href + '?openExternalBrowser=1&g=' + t.i.join('.');
+function erabuHe() { const t = ima; tojiru(); hiraita.add(t.b); const d = naosu(t); d.querySelector('details').scrollIntoView({ block: 'start' }); }
+// 台帳と そろえる。読む（ほかの端末で 変えた分）→ まだ 届いていない分を 送る
+let okuriChuu = false;
+const todoki = k => { $('todoki').textContent = !L.length || !k ? '' : ['', '変えた分は、全部 届いています。', '送っています…', '台帳に つながりません。変えた分は、つながった時に 自動で 送ります。'][k]; };
+const hoka = t => Array.isArray(t.k) ? t.k : [];
+const kakikomu = a => tsunagu('', { method: 'POST', keepalive: true, body: new URLSearchParams({ action: 'okiset', d: JSON.stringify(a) }) });
+let kaetaKai = 0;
+async function yomikomu() {
+  if (!L.length || !hozonOk) return todoki(0); const kai = kaetaKai, d = await toru(L.flatMap(t => [t.b, ...hoka(t).map(x => x[0])])), o = []; if (!d) return todoki(3); if (kai !== kaetaKai) return okuridasu(); // 読んでいる 間に 印を 変えた時は、読んだ分（古い）を 使わない
+  for (const t of L) {
+    const x = d[t.b], j = x ? erabu(x.v) : []; if (!x) t.m = 1; else if (!t.m && j.length && j.join() !== t.i.join()) { t.i = j; naosu(t); }
+    if (x && !t.m) for (const [k, h] of hoka(t)) if (!d[k] || d[k].v !== x.v) o.push({ k, h, v: x.v });
+  }
+  hozon(); minna(); if (o.length) kakikomu(o); okuridasu();
+}
+async function okuridasu(te) {
+  if (okuriChuu || !hozonOk) return; const a = L.filter(t => t.m).map(t => [t, t.i.join('.')]); if (!a.length) return todoki(1);
+  okuriChuu = true; todoki(2); const j = await kakikomu(a.flatMap(([t, v]) => [[t.b, t.s], ...hoka(t)].map(([k, h]) => ({ k, h, v })))); okuriChuu = false;
+  const d = j && j.d || {}; for (const [t, v] of a) if (d[t.b] && t.i.join('.') === v) t.m = 0; hozon();
+  if (!Object.keys(d).length) { todoki(3); if (te) shirase('保存しました。つながった時に 自動で 送ります'); return; }
+  if (te) shirase(a.some(([t]) => !t.o) ? '変えました。まだの人には、アドレスを 1回 送ってください' : '変えました。相手が 次に 開いた時に 変わります');
+  if (L.some(t => t.m && !(j.ng || {})[t.b])) return okuridasu(te); todoki(L.some(t => t.m) ? 3 : 1);
+}
+const kaeta = (t, j) => { t.i = j; t.m = 1; kaetaKai++; };
+// うつす：#u= の後ろに 一覧を 丸ごと（よび名・番号・鍵）。自分の端末どうしだけで 使う。前の形（#t=札.札）も 受け取れる
+const tojiB = o => btoa(String.fromCharCode(...new TextEncoder().encode(JSON.stringify(o)))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+const hiraB = s => JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(s.replace(/-/g, '+').replace(/_/g, '/')), c => c.charCodeAt(0))));
+function morau(h) { // もどす物：足した・そろえた人数。アドレスが ちがう時は -1
+  let m = /#u=([\w-]+)/.exec(h), k = 0;
+  if (m) {
+    let a; try { a = hiraB(m[1]); } catch (e) { } if (!Array.isArray(a)) return -1;
+    for (const r of a) { if (!Array.isArray(r)) continue; const [n, i, b, s, g, o, k2, f] = r, x = { n: [...String(n)].slice(0, 12).join(''), i: erabu(i), b: String(b), s: String(s), g: erabu(g).join('.') || erabu(i).join('.'), o: o ? 1 : 0, m: 0, f: f ? 1 : 0, k: (Array.isArray(k2) ? k2 : []).filter(z => Array.isArray(z) && BAN.test(z[0]) && KAGI_S.test(z[1])).slice(0, 5) }; if (!tadashii(x)) continue;
+      const y = L.find(t => t.n === x.n); if (!y) { L.push(x); k++; continue; }
+      // 同じ よび名の人が もう いる時：番号は 送ってある方に する。もう片方の番号も 残して、どちらの アドレスを 持つ人にも 届くように する
+      x.f = y.f = y.f || x.f; const z = [[y.b, y.s], ...hoka(y), [x.b, x.s], ...hoka(x)], ato = y.b !== x.b && (x.o || !y.o) ? Object.assign(y, x) : y, mae = hoka(y).length; ato.k = z.filter(([q], n) => q !== ato.b && z.findIndex(w => w[0] === q) === n).slice(0, 5); if (y.b === x.b ? ato.k.length > mae : true) k++; }
+  } else if (m = /#t=([\w.-]+)/.exec(h)) { for (const s of m[1].split('.')) { const t = Fuda.yomu(s); if (t && t.n && t.i.length && !L.some(x => x.n === t.n)) { L.push(hito(t.n, t.i, 1)); k++; } } } else return -1;
+  if (k) { hozon(); shirase(k + '人分を 入れました'); } return k;
+}
+function uketoru() { // iPhone は ホーム画面に 置いた時も 一覧が 残るように、アドレスを そのままに して、同じ物は 2回 入れない
+  const h = location.hash; if (!/^#[ut]=/.test(h)) return; let mae = ''; try { mae = localStorage.getItem(KAGI_U); } catch (e) { } if (h === mae) return;
+  if (morau(h) < 0) return; try { localStorage.setItem(KAGI_U, h); } catch (e) { } if (!iPhone) history.replaceState(null, '', location.pathname);
+}
 const utsushi = async (s, ok) => { try { await navigator.clipboard.writeText(s); shirase(ok); } catch (e) { prompt('長押しして コピーしてください', s); } };
-// うつすアドレス（#t=札.札）で開いた時：まだ いない友達だけ 足す
-function tasu(h) {
-  const m = /#t=([\w.-]+)/.exec(h); if (!m) return -1; let k = 0;
-  for (const s of m[1].split('.')) { const t = Fuda.yomu(s); if (t && t.n && !L.some(x => x.n === t.n)) { L.push(t); k++; } }
-  if (k) { hozon(); shirase(k + '人 足しました'); } return k;
-}
-function uketoru() {
-  if (tasu(location.hash) >= 0 && !iPhone) history.replaceState(null, '', location.pathname); // iPhone は ホーム画面に 置いた時も 一覧が 残るように そのまま
-}
 // 置き方つきの文（LINE に そのまま 貼れる）
-const okikata = t => '「みどりの あそびば」のアドレスです。スマホのホーム画面に置くと、アプリのように使えます。\n\n' + ie(t) + `
+const okikata = t => '「みどりの あそびば」のアドレスです。スマホのホーム画面に置くと、アプリのように使えます。\n\n' + ate(t) + '\n\n新しいゲームが入ると、次に開いた時に出てきます。' + (t.f ? `
+
+【前にアイコンを置いた人】
+・Android：上のアドレスを1回開くだけで、アイコンの中身も新しくなります
+・iPhone：前のアイコンを消して、下のやり方でもう一度置いてください` : '') + `
 
 【Android の置き方】
 ① 上の青い字のアドレスを押して開く
@@ -101,28 +161,40 @@ const okikata = t => '「みどりの あそびば」のアドレスです。ス
 ③ Safari の「□に↑」（共有）を押す
 ④「ホーム画面に追加」を押す
 ⑤ 右上の「追加」を押す`;
-function kaku() {
-  const r = $('retsu'); r.textContent = ''; const el = (t, x, p, c) => { const e = document.createElement(t); if (x) e.textContent = x; if (c) e.className = c; p.append(e); return e; };
-  $('kazu').textContent = '全部で ' + L.length + '人' + (L.length > 1 ? '（新しく足した順）' : '');
-  if (!L.length) el('p', 'まだ だれも いません。上に 名前を 入れて「友達を足す」を 押してください。', r);
-  [...L].reverse().forEach(t => { // L は 足した順。画面には 新しい人から 出す
-    const d = el('section', '', r, 'tomo'); el('h2', t.n + ' 専用', d);
-    const s = el('button', '', d, 'sumaho'), w = el('iframe', '', el('i', '', s)); s.setAttribute('aria-label', t.n + 'の画面を開く'); w.tabIndex = -1; w.title = t.n + 'の画面（見本）'; w.src = ie(t); s.onclick = () => hiraku(t);
-    el('button', '画面を開いて遊ぶ', el('div', '', d, 'te'), 'koi haba').onclick = () => hiraku(t);
-    el('h3', t.n + 'に渡すアドレス', d); const at = el('div', '', d, 'ate'), ad = el('input', '', at); ad.type = 'text'; ad.readOnly = true; ad.value = ie(t); ad.setAttribute('aria-label', t.n + 'に渡すアドレス'); ad.onfocus = () => ad.select();
-    el('button', 'コピー', at).onclick = () => utsushi(ie(t), 'アドレスを コピーしました');
-    const te = el('div', '', d, 'te'); el('button', '置き方つきでコピー', te, 'haba').onclick = () => utsushi(okikata(t), '置き方つきで コピーしました。LINE に 貼って 送ってください');
-    const a = el('a', '置き方つきでLINEに送る', te, 'oshu haba'); a.href = 'https://line.me/R/share?text=' + encodeURIComponent(okikata(t)); a.target = '_blank'; a.rel = 'noopener';
-    const e = el('details', '', d); el('summary', '見せるゲームを変える', e); e.open = t === hiraita; e.ontoggle = () => { if (e.open) hiraita = t; else if (hiraita === t) hiraita = null; };
-    ICHIRAN.forEach(x => { const l = el('label', '', e), c = el('input', '', l); c.type = 'checkbox'; c.checked = t.i.includes(x.id); el('span', x.name, l); c.onchange = () => { const j = ICHIRAN.map(y => y.id).filter(id => id === x.id ? c.checked : t.i.includes(id)); if (!j.length) { c.checked = true; return shirase('1つは えらんでください'); } t.i = j; hozon(); kaku(); shirase('変えました。アドレスを もう一度 送ってください'); }; });
-    const k = el('button', 'この友達を消す', e, 'kesu'); k.onclick = () => { if (k.dataset.ok) { L.splice(L.indexOf(t), 1); hozon(); kaku(); shirase('消しました'); } else { k.dataset.ok = 1; k.textContent = 'もう一度で消す'; setTimeout(() => { delete k.dataset.ok; k.textContent = 'この友達を消す'; }, 4000); } };
-  });
+function kado(t) { // 1人分の カード
+  const d = document.createElement('section'); d.className = 'tomo'; d.dataset.b = t.b; el('span', '専用', el('h2', t.n + ' ', d));
+  const s = el('button', '', d, 'sumaho'), w = el('iframe', '', el('i', '', s)); s.setAttribute('aria-label', t.n + 'の画面を開く'); w.tabIndex = -1; w.title = t.n + 'の画面（見本）'; w.src = ie(t); s.onclick = () => hiraku(t);
+  el('button', '画面を開いて遊ぶ', el('div', '', d, 'te'), 'koi haba').onclick = () => hiraku(t);
+  el('h3', t.n + 'に渡すアドレス', d); const mada = t.o ? null : el('p', 'まだ 送っていません。1回だけ 送ってください。そのあとは、下の印を 変えるだけで、相手の画面も 変わります。', d, 'mada');
+  const okutta = () => { if (!t.o) { t.o = 1; hozon(); mada.remove(); atarashii(); } };
+  const at = el('div', '', d, 'ate'), ad = el('input', '', at); ad.type = 'text'; ad.readOnly = true; ad.value = ate(t); ad.setAttribute('aria-label', t.n + 'に渡すアドレス'); ad.onfocus = () => ad.select();
+  el('button', 'コピー', at).onclick = () => { okutta(); utsushi(ate(t), 'アドレスを コピーしました'); };
+  const te = el('div', '', d, 'te'); el('button', '置き方つきでコピー', te, 'haba').onclick = () => { okutta(); utsushi(okikata(t), '置き方つきで コピーしました。LINE に 貼って 送ってください'); };
+  const a = el('a', '置き方つきでLINEに送る', te, 'oshu haba'); a.href = 'https://line.me/R/share?text=' + encodeURIComponent(okikata(t)); a.target = '_blank'; a.rel = 'noopener'; a.onclick = okutta;
+  const e = el('details', '', d); el('summary', '見せるゲームを変える', e); e.open = hiraita.has(t.b); e.ontoggle = () => hiraita[e.open ? 'add' : 'delete'](t.b);
+  ICHIRAN.forEach(x => { const l = el('label', '', e), c = el('input', '', l); c.type = 'checkbox'; c.checked = t.i.includes(x.id); el('span', x.name, l); c.onchange = () => { const j = ICHIRAN.map(y => y.id).filter(id => id === x.id ? c.checked : t.i.includes(id)); if (!j.length) { c.checked = true; return shirase('1つは えらんでください'); } kaeta(t, j); hozon(); w.src = ie(t); minna(); okuridasu(true); }; });
+  const k = el('button', 'この友達を消す', e, 'kesu'); k.onclick = () => nido(k, 'もう一度で消す', () => { L.splice(L.indexOf(t), 1); hozon(); kaku(); shirase('一覧から 消しました。相手の画面は、そのまま 使えます'); });
+  return d;
 }
-$('tasu').onsubmit = e => { e.preventDefault(); const n = $('na').value.trim(); if (!n) return shirase('名前を 入れてください'); if (L.some(t => t.n === n)) return shirase('同じ 名前が います'); L.push({ n, i: [...FUTSUU] }); $('na').value = ''; hozon(); kaku(); shirase('足しました'); };
-$('tojiru').onclick = tojiru; $('menyu').onclick = () => hiraku(ima); addEventListener('popstate', () => { if (!$('mado').hidden) tojiru(); });
-$('ukeru').onclick = () => { const s = prompt('「うつす」のアドレスを ここに 貼ってください'); if (!s) return; const k = tasu(s); if (k > 0) kaku(); else shirase(k ? 'アドレスが ちがうようです' : 'もう 入っています'); };
-$('utsusu').onclick = () => L.length ? utsushi(location.href.split(/[?#]/)[0] + '#t=' + L.map(t => Fuda.tsukuru(t.n, t.i)).join('.'), 'うつす用のアドレスを コピーしました。自分にだけ 送ってください') : shirase('まだ だれも いません');
-addEventListener('hashchange', () => { uketoru(); kaku(); }); uketoru(); kaku();
+function nido(k, s, f) { if (k.dataset.ok) return f(); const mae = k.textContent; k.dataset.ok = 1; k.textContent = s; setTimeout(() => { delete k.dataset.ok; k.textContent = mae; }, 4000); } // 押しまちがい よけ：2回目で 動く
+const naosu = t => { const m = $('retsu').querySelector('[data-b="' + t.b + '"]'), d = kado(t); if (m) m.replaceWith(d); return d; };
+function minna() { // 1つの物を、みんなに まとめて 入れる
+  const m = $('minna'), r = m.lastElementChild; m.hidden = L.length < 2; r.textContent = '';
+  ICHIRAN.forEach(x => { const a = L.filter(t => !t.i.includes(x.id)), d = el('div', '', r, 'hitotsu'); el('span', x.name, d); if (!a.length) return el('em', '全員に 入っています', d);
+    const k = el('button', 'みんなに 入れる', d); k.onclick = () => nido(k, 'もう一度で ' + a.length + '人に', () => { for (const t of a) { kaeta(t, erabu([...t.i, x.id].join('.'))); naosu(t); } hozon(); minna(); okuridasu(true); }); });
+}
+const atarashii = () => { $('atarashii').hidden = !L.some(t => t.f && !t.o); }; // アドレスの形が 変わった時の お知らせ。みんなに 送り終わると 消える
+function kaku() {
+  const r = $('retsu'); r.textContent = ''; atarashii(); $('kazu').textContent = '全部で ' + L.length + '人' + (L.length > 1 ? '（新しく足した順）' : ''); minna();
+  if (!L.length) { todoki(0); return el('p', 'まだ だれも いません。上に 名前を 入れて「友達を足す」を 押してください。', r); }
+  [...L].reverse().forEach(t => r.append(kado(t))); // L は 足した順。画面には 新しい人から 出す
+}
+$('tasu').onsubmit = e => { e.preventDefault(); const n = $('na').value.trim(); if (!n) return shirase('名前を 入れてください'); if (L.some(t => t.n === n)) return shirase('同じ 名前が います'); L.push(hito(n, [...FUTSUU])); $('na').value = ''; hozon(); kaku(); if (hozonOk) shirase('足しました'); okuridasu(); };
+$('tojiru').onclick = tojiru; addEventListener('popstate', () => { if (!$('mado').hidden) tojiru(); });
+$('ukeru').onclick = () => { const s = prompt('「うつす」のアドレスを ここに 貼ってください'); if (!s) return; const k = morau(s); if (k > 0) { kaku(); yomikomu(); } else shirase(k ? 'アドレスが ちがうようです' : 'もう 入っています'); };
+$('utsusu').onclick = () => L.length ? utsushi(location.href.split(/[?#]/)[0] + '#u=' + tojiB(L.map(t => [t.n, t.i.join('.'), t.b, t.s, t.g, t.o, hoka(t), t.f])), 'うつす用のアドレスを コピーしました。自分にだけ 送ってください') : shirase('まだ だれも いません');
+const hajime = () => { uketoru(); kaku(); yomikomu(); }; let miAt = Date.now();
+addEventListener('hashchange', hajime); addEventListener('online', () => okuridasu()); document.addEventListener('visibilitychange', () => { if (document.visibilityState !== 'visible') return okuridasu(); if (Date.now() - miAt > 60000) { miAt = Date.now(); yomikomu(); } }); hajime();
 </script>
 </body>
 </html>

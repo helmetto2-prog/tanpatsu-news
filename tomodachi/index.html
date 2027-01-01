@@ -27,6 +27,7 @@
   .mono img { display: block; width: 100%; height: auto; aspect-ratio: 720 / 450; object-fit: cover; }
   .mono b { display: block; font-size: 26px; line-height: 1.35; padding: 12px 16px 0; color: var(--midori); }
   .mono span { display: block; font-size: 17px; padding: 2px 16px 14px; }
+  .mono { position: relative; } .mono i { position: absolute; top: 10px; left: 10px; background: var(--kinari); color: var(--midori); border: 2px solid var(--midori); border-radius: 999px; padding: 1px 12px; font-style: normal; font-weight: 700; font-size: 16px; }
   .mono:active { background: var(--kinari); transform: translateY(2px); }
   .mono:focus-visible, summary:focus-visible { outline: 4px solid var(--ji); outline-offset: 3px; }
   details { margin-top: 28px; border-top: 2px solid var(--midori); padding: 4px; }
@@ -57,30 +58,43 @@
     <p>ゲームは通信を使います。ねこ大戦争は約25MBあるので、Wi-Fi で開くのがおすすめです。</p>
   </details>
 </main>
-<script src="ichiran.js?v=20270101b"></script>
+<script src="ichiran.js?v=20270101c"></script>
 <script>
 'use strict';
-const KAGI = 'midori-asobiba-v1', iPhone = /iP(hone|ad|od)/.test(navigator.userAgent) || (/Mac/.test(navigator.userAgent) && navigator.maxTouchPoints > 1);
+const KAGI = 'midori-asobiba-v1', KAGI_B = 'midori-asobiba-b-v1', iPhone = /iP(hone|ad|od)/.test(navigator.userAgent) || (/Mac/.test(navigator.userAgent) && navigator.maxTouchPoints > 1);
 // Android は manifest で置く。iPhone は 専用アドレスのまま 置けるように、manifest を付けない
 if (!iPhone) { const l = document.createElement('link'); l.rel = 'manifest'; l.href = 'manifest.webmanifest'; document.head.append(l); }
-function kaku() {
-  // 出す物は ?g=（ゲームの id だけ）で 決まる。よび名は この画面では 使わない
-  const erabu = s => { const g = (s || '').split('.'); return ICHIRAN.map(x => x.id).filter(id => g.includes(id)); };
-  let i = erabu(new URLSearchParams(location.search).get('g')); const f0 = Fuda.yomu(location.hash.slice(1));
+// 出す物の 決め方：番号（?b=）の人は 台帳の一覧。届くまでは 前に見た物（初めてなら ?g=）を 先に出す。番号の無い 前のアドレスは ?g= のまま。よび名は この画面では 使わない
+const ue = window === top; let i = [], bango = '', mita = 0, shin = {}, toriAt = 0;
+const oboeru = () => { if (ue) try { localStorage.setItem(KAGI, i.join('.')); if (bango) localStorage.setItem(KAGI_B, JSON.stringify({ b: bango, i: i.join('.'), t: mita, a: shin })); } catch (e) { } };
+function kimeru() {
+  const q = new URLSearchParams(location.search), f0 = Fuda.yomu(location.hash.slice(1)); i = erabu(q.get('g'));
   // 前の形の アドレス（#の後ろに よび名と えらんだ物）も 開ける。よび名は アドレスからも 消す
   if (f0) { if (f0.i.length) i = f0.i; history.replaceState(null, '', location.pathname + '?openExternalBrowser=1&g=' + i.join('.')); }
-  try { if (!i.length) { const s = localStorage.getItem(KAGI) || '', m = Fuda.yomu(s); i = m ? m.i : erabu(s); } if (i.length && window === top) localStorage.setItem(KAGI, i.join('.')); } catch (e) { }
-  if (!i.length) i = FUTSUU;
+  let k = {}; if (ue) try { k = JSON.parse(localStorage.getItem(KAGI_B)) || {}; } catch (e) { }
+  const b = q.get('b') || ''; bango = !ue ? '' : BAN.test(b) ? b : BAN.test(k.b) ? k.b : ''; mita = 0; shin = {};
+  if (bango && bango === k.b && erabu(k.i).length) { i = erabu(k.i); mita = k.t ? 1 : 0; shin = k.a || {}; }
+  try { if (!i.length) { const s = localStorage.getItem(KAGI) || '', m = Fuda.yomu(s); i = m ? m.i : erabu(s); } } catch (e) { }
+  if (i.length) oboeru(); else i = FUTSUU;
+}
+function kaku() {
   const box = document.getElementById('narabi'); box.textContent = '';
   const el = (t, x, p) => { const e = document.createElement(t); if (x) e.textContent = x; p.append(e); return e; };
-  const app = window === top && (matchMedia('(display-mode: standalone)').matches || navigator.standalone); let mae = '';
+  const app = ue && (matchMedia('(display-mode: standalone)').matches || navigator.standalone); let mae = '';
   for (const x of ICHIRAN.filter(x => i.includes(x.id))) {
     if (x.midashi !== mae) { el('h2', x.midashi, box); mae = x.midashi; }
     const a = el('a', '', box); a.className = 'mono'; a.href = x.mv ? x.url + '&g=' + i.join('.') : x.url; if (app && !x.mv) { a.target = '_blank'; a.rel = 'noopener'; }
-    const g = el('img', '', a); g.src = 'e/' + x.id + '.jpg'; g.alt = ''; g.width = 720; g.height = 450; el('b', x.name, a); el('span', x.hitokoto, a);
+    const g = el('img', '', a); g.src = 'e/' + x.id + '.jpg'; g.alt = ''; g.width = 720; g.height = 450; if (Date.now() - shin[x.id] < 6048e5) el('i', 'あたらしい', a); el('b', x.name, a); el('span', x.hitokoto, a);
   }
 }
-addEventListener('hashchange', kaku); kaku();
+async function atarashiku() { // 台帳の一覧が 変わっていたら 出し直す（増えた物には 7日 しるしを 付ける）
+  if (!bango) return; toriAt = Date.now(); const b = bango, d = await toru([b]), j = d && d[b] ? erabu(d[b].v) : []; if (!j.length || b !== bango) return;
+  if (mita) for (const id of j) if (!i.includes(id)) shin[id] = Date.now();
+  mita = 1; const kawatta = j.join() !== i.join(); i = j; oboeru(); if (kawatta) kaku();
+}
+const modotta = () => { if (document.visibilityState === 'visible' && Date.now() - toriAt > 60000) atarashiku(); };
+const hajime = () => { kimeru(); kaku(); atarashiku(); };
+addEventListener('hashchange', hajime); document.addEventListener('visibilitychange', modotta); addEventListener('pageshow', e => { if (e.persisted) modotta(); }); hajime();
 </script>
 </body>
 </html>

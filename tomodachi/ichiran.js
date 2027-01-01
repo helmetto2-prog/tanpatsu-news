@@ -21,3 +21,11 @@ const Fuda = {
 };
 // 友達を足した時に はじめに 印が付く物・名前なしで開いた時に 出す物
 const FUTSUU = ['nyanko', 'neko', 'nanpure'];
+// 友達ごとの「見せる物」を 置く所（ゲームの順位表と 同じ台帳）。入れるのは でたらめな番号と、上の id だけ。よび名は 入れない
+const OKI = 'https://script.google.com/macros/s/AKfycbz3yJMoui8-HX0iec4dLgW-Wk2nwBxa8t86CmGiuU9-PqqjG8PVb6emUodSweBZfID0Mw/exec', BAN = /^[a-z][a-z0-9]{9}$/;
+const erabu = s => { const g = String(s || '').split('.'); return ICHIRAN.map(x => x.id).filter(id => g.includes(id)); };
+async function tsunagu(saki, naka) { // 12秒で あきらめる。つながらない時は null
+  const ac = new AbortController(), t = setTimeout(() => ac.abort(), 12000);
+  try { const j = await (await fetch(OKI + saki, { credentials: 'omit', referrerPolicy: 'no-referrer', signal: ac.signal, ...naka })).json(); return j && j.ok ? j : null; } catch (e) { return null; } finally { clearTimeout(t); }
+}
+const toru = async b => ((await tsunagu('?action=oki&k=' + b.join('.') + '&t=' + Date.now())) || {}).d || null; // {番号:{v:見せる物}}
