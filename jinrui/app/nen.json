@@ -1,6 +1,6 @@
 {
-  "updated": "2027-01-01 00:47",
-  "latest": 81,
+  "updated": "2027-01-02 00:51",
+  "latest": 82,
   "hito": [
     "ソヨ",
     "オキ",
@@ -1068,8 +1068,8 @@
       "img": "../img/y0080.jpg",
       "koe": "../koe/y0080.mp3",
       "anime": "../annai/jinrui_y0080_720p.mp4",
-      "animeReady": false,
-      "poster": null
+      "animeReady": true,
+      "poster": "../annai/poster_y0080.jpg"
     },
     {
       "y": 81,
@@ -1081,6 +1081,19 @@
       "img": null,
       "koe": "../koe/y0081.mp3",
       "anime": "../annai/jinrui_y0081_720p.mp4",
+      "animeReady": false,
+      "poster": null
+    },
+    {
+      "y": 82,
+      "title": "82年目　アカワの年",
+      "name": "アカワの年",
+      "headline": "トリシマの岩のナミノコに、南の海の人が赤い貝の腕輪でこたえた",
+      "date": "2027-01-02",
+      "page": "../nen/82/",
+      "img": "../img/y0082.jpg",
+      "koe": "../koe/y0082.mp3",
+      "anime": "../annai/jinrui_y0082_720p.mp4",
       "animeReady": false,
       "poster": null
     }
