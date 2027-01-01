@@ -6,7 +6,7 @@ const ICHIRAN = [
   { id: 'neko',     midashi: 'ゲーム', name: 'ねこ置きパズル',   hitokoto: 'ねこを 1ぴきずつ おく パズル', url: 'https://helmetto2-prog.github.io/midori-games/neko-oki/' },
   { id: 'nanpure',  midashi: 'ゲーム', name: 'ナンプレ',         hitokoto: 'すうじの パズル。5もんだけ', url: 'https://helmetto2-prog.github.io/midori-games/nanpure5/' },
   { id: 'sakuhin',  midashi: '作品',   name: '作品',             hitokoto: '庭のCGの 動画と 絵本', url: 'https://helmetto2-prog.github.io/tanpatsu-news/sakuhin/' },
-  { id: 'mochitsuki', midashi: '作品', name: 'みどりくんの餅つき', hitokoto: 'うさぎと おもちを つく 34びょうの 動画。音が 出ます', url: 'douga/?v=mochitsuki', mv: 'mochitsuki', tate: true },
+  { id: 'mochitsuki', midashi: '作品', name: 'みどりくんの餅つき', hitokoto: 'うさぎと もちを つく 動画。音つき', url: 'douga/?v=mochitsuki', mv: 'mochitsuki', tate: true },
 ];
 // 管理者画面の 一覧の 1人分（よび名と えらんだ物）を 文字に する・もどす。友達に 渡す アドレスには 使わない
 const Fuda = {

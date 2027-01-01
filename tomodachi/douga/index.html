@@ -22,13 +22,13 @@
   main { max-width: 960px; margin: 0 auto; padding: 14px 16px calc(18px + env(safe-area-inset-bottom)); }
   video { display: block; margin: 0 auto; background: var(--ji); border: 3px solid var(--midori); border-radius: 14px 14px 26px 14px; aspect-ratio: var(--r); height: auto;
     width: min(100%, max(200px, calc((100vh - 190px) * var(--r)))); width: min(100%, max(200px, calc((100dvh - 190px) * var(--r)))); }
-  p { margin: 12px 4px 0; font-size: 17px; text-align: center; text-wrap: balance; }
+  p { margin: 12px 4px 0; font-size: 17px; text-align: center; word-break: keep-all; overflow-wrap: anywhere; }
 </style>
 </head>
 <body>
 <header><a id="modoru" href="../">もどる</a><h1 id="dai"></h1></header>
 <main><video id="mv" controls playsinline preload="metadata"></video><p id="setsumei"></p></main>
-<script src="../ichiran.js?v=20270101"></script>
+<script src="../ichiran.js?v=20270101b"></script>
 <script>
 'use strict';
 // ?v=（動画の id）＆ ?g=（もどった時に 出す物。ゲームの id だけ）。人の よび名は 使わない
