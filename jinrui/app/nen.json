@@ -1,6 +1,6 @@
 {
-  "updated": "2027-01-02 00:51",
-  "latest": 82,
+  "updated": "2027-01-03 00:52",
+  "latest": 83,
   "hito": [
     "ソヨ",
     "オキ",
@@ -1094,6 +1094,19 @@
       "img": "../img/y0082.jpg",
       "koe": "../koe/y0082.mp3",
       "anime": "../annai/jinrui_y0082_720p.mp4",
+      "animeReady": false,
+      "poster": null
+    },
+    {
+      "y": 83,
+      "title": "83年目　シズウラの年",
+      "name": "シズウラの年",
+      "headline": "南の風を待ちぬいて、トリシマの小さな浦でミナミブネの人と顔を合わせた",
+      "date": "2027-01-03",
+      "page": "../nen/83/",
+      "img": "../img/y0083.jpg",
+      "koe": "../koe/y0083.mp3",
+      "anime": "../annai/jinrui_y0083_720p.mp4",
       "animeReady": false,
       "poster": null
     }
