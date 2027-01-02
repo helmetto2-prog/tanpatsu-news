@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#2e5d34">
+<title>アニメ動画作品｜みどり造園</title>
+<!-- 2027-01-02 へるめっと：義樹さん「アニメ動画作品という緑フォームを作成…投資裁判を1個目、2個目をこの木の剪定、その後10個そのまま作っていきましょう」
+     足す時は SAKUHIN の先頭に1行（id＝Drive の動画のID・スマホ用）。表紙は 960×540 の jpg をこのフォルダへ。番号は下から数えて自動。
+     動画は Google ドライブに置く（GitHub は入れ物がいっぱいに近い）。見られるのは、専務がその動画を分けた人だけ。 -->
+<style>
+  :root{ --ac:#2e5d34; --kami:#f4f1e8; --ink:#243324; --sub:#5b6b5b; --line:#d9d3c2; }
+  *{ box-sizing:border-box; }
+  body{ margin:0; background:var(--kami); color:var(--ink);
+    font-family:"Hiragino Sans","Noto Sans JP","Yu Gothic UI","Meiryo",sans-serif; }
+  .w{ max-width:560px; margin:0 auto; padding:18px 16px 28px; }
+  .top{ display:flex; align-items:center; gap:12px; padding-bottom:12px; border-bottom:3px solid var(--ac); }
+  .top .ic{ width:52px; height:52px; border-radius:14px; background:var(--ac); color:#fff;
+    display:flex; align-items:center; justify-content:center; font-size:28px; }
+  h1{ margin:0; font-size:24px; }
+  .top p{ margin:2px 0 0; font-size:14px; color:var(--sub); }
+  .sec{ display:flex; align-items:center; gap:10px; margin:20px 0 10px; }
+  .bdg{ background:var(--ac); color:#fff; font-weight:800; font-size:14px; padding:4px 12px; border-radius:6px; }
+  .ln{ flex:1; height:1px; background:var(--line); }
+  .k{ display:block; margin:0 0 16px; background:#fff; border:2px solid var(--line); border-radius:16px; overflow:hidden;
+    color:var(--ink); text-decoration:none; }
+  .k.new{ border-color:var(--ac); }
+  .k:active{ border-color:var(--ac); transform:scale(.99); }
+  .k:focus-visible{ outline:3px solid #c8a24a; outline-offset:2px; }
+  .e{ position:relative; aspect-ratio:16/9; background:var(--ac); display:flex; align-items:center; justify-content:center; }
+  .e img{ position:absolute; inset:0; width:100%; height:100%; object-fit:cover; display:block; }
+  .e .dai{ color:#fff; font-size:72px; opacity:.9; }
+  .e .pl{ position:absolute; right:12px; bottom:12px; width:56px; height:56px; border-radius:50%; background:rgba(255,255,255,.94);
+    color:var(--ac); font-size:24px; display:flex; align-items:center; justify-content:center; padding-left:4px; box-shadow:0 2px 8px rgba(0,0,0,.3); }
+  .c{ display:flex; gap:14px; padding:14px 16px 16px; align-items:flex-start; }
+  .n{ flex:0 0 auto; min-width:34px; font-size:44px; line-height:.95; font-weight:900; color:var(--ac); opacity:.28; }
+  .t{ font-size:21px; font-weight:800; line-height:1.35; word-break:auto-phrase; }
+  .s{ word-break:auto-phrase; font-size:15px; color:var(--sub); margin-top:4px; line-height:1.6; }
+  .shin{ display:inline-block; margin-left:6px; font-size:12px; font-weight:800; color:#fff; background:#8a6a14;
+    padding:2px 9px; border-radius:20px; vertical-align:middle; }
+  .chui{ margin-top:18px; font-size:14px; color:var(--sub); line-height:1.7; }
+  .foot{ text-align:center; margin-top:22px; font-size:13px; color:var(--sub); }
+</style>
+</head>
+<body>
+<div class="w">
+  <div class="top">
+    <div class="ic">🎬</div>
+    <div><h1>アニメ動画作品</h1><p>みどり造園で作った、お話のアニメ</p></div>
+  </div>
+  <div class="sec"><span class="bdg">新しい順</span><span class="ln"></span></div>
+  <div id="list"></div>
+  <p class="chui">押すと Google ドライブで動画が開きます。「アクセス権が必要です」と出た時は、専務に知らせてください。</p>
+  <div class="foot">🌲 みどり造園</div>
+</div>
+<script>
+var SAKUHIN = [
+  { t:'冬の木は、なぜ切っていいのか？', s:'葉が落ちた木は、枯れているのではなく、お休み中。剪定の時期の話（約1分）', e:'02-fuyu-no-ki.jpg', id:'1QulyO8cIGq_0cqYiEIX4gx8oAqPwetW1' },
+  { t:'投資裁判', s:'法廷のアニメ。顔合わせの回から新春スペシャルまで、全部の回の一覧が開きます', ic:'⚖', u:'../saiban/' }
+];
+function el(tag, cls, txt){ var x = document.createElement(tag); if (cls) x.className = cls; if (txt) x.textContent = txt; return x; }
+SAKUHIN.forEach(function(k, i){
+  var a = el('a', 'k' + (i === 0 ? ' new' : '')), e = el('div', 'e'), c = el('div', 'c'), b = el('div'), t = el('div', 't', k.t);
+  a.href = k.u || 'https://drive.google.com/file/d/' + k.id + '/view';
+  a.target = '_blank'; a.rel = 'noopener noreferrer';
+  if (k.e){ var m = el('img'); m.src = k.e; m.alt = ''; e.appendChild(m); } else e.appendChild(el('span', 'dai', k.ic));
+  e.appendChild(el('span', 'pl', '▶'));
+  if (i === 0) t.appendChild(el('span', 'shin', '最新'));
+  b.appendChild(t); b.appendChild(el('div', 's', k.s));
+  c.appendChild(el('div', 'n', String(SAKUHIN.length - i))); c.appendChild(b); a.appendChild(e); a.appendChild(c);
+  document.getElementById('list').appendChild(a);
+});
+</script>
+</body>
+</html>
