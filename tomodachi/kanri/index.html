@@ -60,6 +60,7 @@
 <main>
   <form id="tasu"><input type="text" id="na" maxlength="12" placeholder="名前（例：〇〇さん）" aria-label="友達の名前" autocomplete="off"><button class="koi">友達を足す</button></form>
   <details id="minna" hidden><summary>みんなに まとめて 入れる</summary><div></div></details>
+  <p id="kire" class="mada" role="alert" hidden>受け取ったアドレスが、途中で 切れています。<br>LINE の 吹き出しを 丸ごと コピーして（青い字は 押さない）、下のボタンを 押して 貼ってください。<br><button id="haru" type="button">コピーした文を 貼る</button></p>
   <p id="atarashii" class="mada" hidden>アドレスが 新しくなりました。みんなに 1回ずつ 送ってください。<br>スマホと パソコンの 両方に 一覧がある時は、送る前に、いちばん下の「うつす」で 1つに そろえてください。</p>
   <p id="todoki" class="chu" role="status"></p>
   <div id="retsu"></div>
@@ -122,13 +123,22 @@ async function okuridasu(te) {
   if (L.some(t => t.m && !(j.ng || {})[t.b])) return okuridasu(te); todoki(L.some(t => t.m) ? 3 : 1);
 }
 const kaeta = (t, j) => { t.i = j; t.m = 1; kaetaKai++; };
-// うつす：#u= の後ろに 一覧を 丸ごと（よび名・番号・鍵）。自分の端末どうしだけで 使う。前の形（#t=札.札）も 受け取れる
-const tojiB = o => btoa(String.fromCharCode(...new TextEncoder().encode(JSON.stringify(o)))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+// うつす：#w= の後ろに 一覧を 丸ごと（よび名・番号・鍵）。自分の端末どうしだけで 使う。前の形（#u=・#t=札.札）も 受け取れる
 const hiraB = s => JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(s.replace(/-/g, '+').replace(/_/g, '/')), c => c.charCodeAt(0))));
+const tojiN = s => btoa(String.fromCharCode(...new TextEncoder().encode(s))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, ''), hiraN = s => new TextDecoder().decode(Uint8Array.from(atob(s.replace(/-/g, '+').replace(/_/g, '/')), c => c.charCodeAt(0)));
+function tojiW(l) {
+  const e = ICHIRAN.map(x => x.id), m = a => e.reduce((v, id, n) => v + (a.includes(id) ? 2 ** n : 0), 0).toString(36);
+  return [l.length, e.length, ...e, ...l.flatMap(t => [tojiN(t.n), m(t.i), t.b, t.s, m(t.g.split('.')), (t.o ? 1 : 0) + (t.f ? 2 : 0), hoka(t).length, ...hoka(t).flat()]), 'z'].join('.');
+}
+function hiraW(s) { // 前の形（#u=）と 同じ 並びの 表に もどす。途中で 切れていたら null
+  const q = s.split('.'), n = +q.shift(), e = q.splice(0, +q.shift()), a = [], m = v => e.filter((_, k) => Math.floor(parseInt(v, 36) / 2 ** k) % 2).join('.'); if (!(n > 0) || q[q.length - 1] !== 'z') return null;
+  for (let j = 0; j < n; j++) { const [na, i, b, s2, g, f, c] = q.splice(0, 7), k2 = []; if (c === undefined) return null; for (let x = 0; x < +c; x++) k2.push(q.splice(0, 2)); a.push([hiraN(na), m(i), b, s2, m(g), f & 1, k2, f & 2]); }
+  return q.length === 1 ? a : null;
+}
 function morau(h) { // もどす物：足した・そろえた人数。アドレスが ちがう時は -1
-  let m = /#u=([\w-]+)/.exec(h), k = 0;
+  let m = /#([uw])=([\w.-]+)/.exec(h), k = 0;
   if (m) {
-    let a; try { a = hiraB(m[1]); } catch (e) { } if (!Array.isArray(a)) return -1;
+    let a; try { a = m[1] === 'w' ? hiraW(m[2].replace(/\.+$/, '')) : hiraB(m[2].split('.')[0]); } catch (e) { } if (!Array.isArray(a)) return -1;
     for (const r of a) { if (!Array.isArray(r)) continue; const [n, i, b, s, g, o, k2, f] = r, x = { n: [...String(n)].slice(0, 12).join(''), i: erabu(i), b: String(b), s: String(s), g: erabu(g).join('.') || erabu(i).join('.'), o: o ? 1 : 0, m: 0, f: f ? 1 : 0, k: (Array.isArray(k2) ? k2 : []).filter(z => Array.isArray(z) && BAN.test(z[0]) && KAGI_S.test(z[1])).slice(0, 5) }; if (!tadashii(x)) continue;
       const y = L.find(t => t.n === x.n); if (!y) { L.push(x); k++; continue; }
       // 同じ よび名の人が もう いる時：番号は 送ってある方に する。もう片方の番号も 残して、どちらの アドレスを 持つ人にも 届くように する
@@ -137,8 +147,8 @@ function morau(h) { // もどす物：足した・そろえた人数。アドレ
   if (k) { hozon(); shirase(k + '人分を 入れました'); } return k;
 }
 function uketoru() { // iPhone は ホーム画面に 置いた時も 一覧が 残るように、アドレスを そのままに して、同じ物は 2回 入れない
-  const h = location.hash; if (!/^#[ut]=/.test(h)) return; let mae = ''; try { mae = localStorage.getItem(KAGI_U); } catch (e) { } if (h === mae) return;
-  if (morau(h) < 0) return; try { localStorage.setItem(KAGI_U, h); } catch (e) { } if (!iPhone) history.replaceState(null, '', location.pathname);
+  const h = location.hash; if (!/^#[utw]=/.test(h)) return; let mae = ''; try { mae = localStorage.getItem(KAGI_U); } catch (e) { } if (h === mae) return;
+  if (morau(h) < 0) { $('kire').hidden = false; return; } try { localStorage.setItem(KAGI_U, h); } catch (e) { } if (!iPhone) history.replaceState(null, '', location.pathname);
 }
 const utsushi = async (s, ok) => { try { await navigator.clipboard.writeText(s); shirase(ok); } catch (e) { prompt('長押しして コピーしてください', s); } };
 // 置き方つきの文（LINE に そのまま 貼れる）
@@ -191,8 +201,9 @@ function kaku() {
 }
 $('tasu').onsubmit = e => { e.preventDefault(); const n = $('na').value.trim(); if (!n) return shirase('名前を 入れてください'); if (L.some(t => t.n === n)) return shirase('同じ 名前が います'); L.push(hito(n, [...FUTSUU])); $('na').value = ''; hozon(); kaku(); if (hozonOk) shirase('足しました'); okuridasu(); };
 $('tojiru').onclick = tojiru; addEventListener('popstate', () => { if (!$('mado').hidden) tojiru(); });
-$('ukeru').onclick = () => { const s = prompt('「うつす」のアドレスを ここに 貼ってください'); if (!s) return; const k = morau(s); if (k > 0) { kaku(); yomikomu(); } else shirase(k ? 'アドレスが ちがうようです' : 'もう 入っています'); };
-$('utsusu').onclick = () => L.length ? utsushi(location.href.split(/[?#]/)[0] + '#u=' + tojiB(L.map(t => [t.n, t.i.join('.'), t.b, t.s, t.g, t.o, hoka(t), t.f])), 'うつす用のアドレスを コピーしました。自分にだけ 送ってください') : shirase('まだ だれも いません');
+$('ukeru').onclick = () => { const s = prompt('「うつす」のアドレスを ここに 貼ってください'); if (!s) return; const k = morau(s); if (k >= 0) { $('kire').hidden = true; const h = iPhone ? (/#[utw]=[\w.-]+/.exec(s) || [''])[0] : ''; if (h) try { localStorage.setItem(KAGI_U, h); } catch (e) { } history.replaceState(null, '', location.pathname + h); } if (k > 0) { kaku(); yomikomu(); } else shirase(!k ? 'もう 入っています' : /#[uw]=/.test(s) ? 'アドレスが 途中で 切れています。吹き出しを 丸ごと コピーして 貼ってください' : 'アドレスが ちがうようです'); };
+$('haru').onclick = () => $('ukeru').click();
+$('utsusu').onclick = () => L.length ? utsushi(location.href.split(/[?#]/)[0] + '#w=' + tojiW(L), 'うつす用のアドレスを コピーしました。自分にだけ 送ってください') : shirase('まだ だれも いません');
 const hajime = () => { uketoru(); kaku(); yomikomu(); }; let miAt = Date.now();
 addEventListener('hashchange', hajime); addEventListener('online', () => okuridasu()); document.addEventListener('visibilitychange', () => { if (document.visibilityState !== 'visible') return okuridasu(); if (Date.now() - miAt > 60000) { miAt = Date.now(); yomikomu(); } }); hajime();
 </script>
