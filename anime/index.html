@@ -9,6 +9,8 @@
 <title>アニメ動画作品｜みどり造園</title>
 <!-- 2027-01-02 へるめっと：義樹さん「アニメ動画作品という緑フォームを作成…投資裁判を1個目、2個目をこの木の剪定、その後10個そのまま作っていきましょう」
      足す時は SAKUHIN の先頭に1行（id＝Drive の動画のID・スマホ用）。表紙は 960×540 の jpg をこのフォルダへ。番号は下から数えて自動。
+     hy＝いろいろな目で見た点数（義樹さん「作品のところにキャドの時のような多方向からの評価を入れよう」1/2）。
+       me＝見た人ごとに {na:名, mae:直す前の合計, t:[10項目の点], k:ひとこと}・naoshi＝直した所・mada＝まだの所。点は、いま載せている動画の物を入れる。
      動画は Google ドライブに置く（GitHub は入れ物がいっぱいに近い）。見られるのは、専務がその動画を分けた人だけ。 -->
 <style>
   :root{ --ac:#2e5d34; --kami:#f4f1e8; --ink:#243324; --sub:#5b6b5b; --line:#d9d3c2; }
@@ -40,6 +42,33 @@
   .s{ word-break:auto-phrase; font-size:15px; color:var(--sub); margin-top:4px; line-height:1.6; }
   .shin{ display:inline-block; margin-left:6px; font-size:12px; font-weight:800; color:#fff; background:#8a6a14;
     padding:2px 9px; border-radius:20px; vertical-align:middle; }
+  .ko{ margin:0 0 16px; }
+  .ko .k{ margin:0; }
+  .ko .k.ari{ border-radius:16px 16px 0 0; border-bottom:0; }
+  .hy{ background:#fff; border:2px solid var(--line); border-top:1px solid var(--line); border-radius:0 0 16px 16px; }
+  .ko.new .hy{ border-color:var(--ac); border-top-color:var(--line); }
+  .hy summary{ list-style:none; cursor:pointer; display:flex; align-items:center; gap:10px; padding:10px 16px; min-height:56px; }
+  .hy summary::-webkit-details-marker{ display:none; }
+  .hy summary:focus-visible{ outline:3px solid #c8a24a; outline-offset:-3px; border-radius:0 0 14px 14px; }
+  .hy .ten{ font-size:34px; font-weight:900; color:var(--ac); line-height:1; font-variant-numeric:tabular-nums; }
+  .hy .ten small{ font-size:15px; margin-left:2px; }
+  .hy .st{ flex:1; font-size:15px; font-weight:700; line-height:1.45; }
+  .hy .st span{ display:block; font-size:13px; font-weight:400; color:var(--sub); }
+  .hy .ya{ font-size:14px; color:var(--ac); font-weight:800; white-space:nowrap; }
+  .hy[open] .ya{ transform:rotate(180deg); }
+  .hn{ padding:0 16px 16px; }
+  .hn h3{ margin:16px 0 6px; font-size:16px; color:var(--ac); }
+  .hn table{ width:100%; border-collapse:collapse; font-size:15px; font-variant-numeric:tabular-nums; }
+  .hn th,.hn td{ padding:7px 2px; border-bottom:1px solid var(--line); text-align:center; }
+  .hn th{ font-size:13px; color:var(--sub); font-weight:700; vertical-align:bottom; }
+  .hn th:first-child,.hn td:first-child{ text-align:left; word-break:auto-phrase; }
+  .hn td.hi{ font-weight:900; color:#8a2f16; }
+  .hn tr.kei td{ font-weight:900; font-size:17px; border-bottom:0; border-top:2px solid var(--ac); }
+  .hn tr.mae td{ color:var(--sub); border-bottom:0; padding-top:0; }
+  .hn ul{ margin:0; padding-left:1.2em; font-size:15px; line-height:1.7; }
+  .hn .kt{ font-size:15px; line-height:1.65; margin:0 0 8px; }
+  .hn .kt b{ color:var(--ac); }
+  .hn .kw{ font-size:13px; color:var(--sub); line-height:1.7; background:var(--kami); border-radius:10px; padding:10px 12px; margin:14px 0 0; }
   .chui{ margin-top:18px; font-size:14px; color:var(--sub); line-height:1.7; }
   .foot{ text-align:center; margin-top:22px; font-size:13px; color:var(--sub); }
 </style>
@@ -57,11 +86,48 @@
 </div>
 <script>
 var SAKUHIN = [
-  { t:'庭の裁判', s:'落ち葉は、ごみか？　落ち葉のハラリが、竹ぼうき検事にうったえられた。裁判長は、樹齢二百年のケヤキ（約5分）', e:'03-niwa-no-saiban.jpg', id:'1EsgbCNe5yioxOWNg9RrM80Zmlesuoyyb' },
+  { t:'道具の、帰る場所', s:'「そのへん」に置いたら、ハサミのチョキが雨の庭に取りのこされた。道具たちが、夜の倉庫から助けに行く。整理整頓のお話（約6分半）', e:'04-dougu-no-kaeru-basho.jpg', id:'1A4uLZG_CwKIn-pxbwkdMRUUPiT40Xx73',
+    hy:{ me:[
+      { na:'監督', mae:62, t:[7,7,6,6,7,5,6,5,6,7], k:'「そのへん」が、だんだんさみしく聞こえる。助けたあとの話は、もう少し短く見たい。' },
+      { na:'子ども', mae:63, t:[7,7,7,6,7,5,6,5,6,7], k:'「そのへん」って、どこ？ かげをなぞって、おうちを作る所がいい。6分は、ちょっと長いよ。' },
+      { na:'庭師', mae:67, t:[7,8,7,7,7,6,7,5,7,8], k:'影の板と、帰る前の番号は、明日まねできる。道具を持つ手の絵は、まだ弱い。' } ],
+      naoshi:['さび・油・刃のカバー・しまう前にふく、の手順を足した','脚立は、平らな板の上で開いて、止め金をかける絵にした。だれも登らない・渡らない','帰る前に番号で数えて、1つ足りないと気づく場面を足した','点をもらった後にも、助けに行く場面の重なり、泣き顔、道具を手に持ってしまう絵、急に人が出る所などを直した（直した後の点は、まだ付けていない）'],
+      mada:['助けた後の話が、少し長い','箱やロープが、だれの手もなく動く所がある','音は、まだだれも耳で確かめていない'] } },
+  { t:'庭の裁判', s:'落ち葉は、ごみか？　落ち葉のハラリが、竹ぼうき検事にうったえられた。裁判長は、樹齢二百年のケヤキ（約6分）', e:'03-niwa-no-saiban.jpg', id:'1EsgbCNe5yioxOWNg9RrM80Zmlesuoyyb',
+    hy:{ me:[
+      { na:'監督', mae:57, t:[6,7,7,7,6,5,6,5,6,7], k:'ほうきの打ち明け話がいい。「ごみではない」が、うったえた側からも分かる。' },
+      { na:'子ども', mae:53, t:[6,6,7,7,6,6,6,5,6,7], k:'「きみの、くつは、おうちに、帰ってる？」は、すぐまねできる。紹介は少し長い。' },
+      { na:'庭師', mae:60, t:[6,7,7,7,6,6,7,5,7,8], k:'落ち葉が土になる絵と話が合った。見てすぐまねできるのがいい。' } ],
+      hoka:[['まとん（自宅のAI・直す前の版に60点）','山場で体が動いていない。静かになる所も、ほとんどない。']],
+      naoshi:['みどりくんを、ＫＹ絵本の姿にもどした','全部の字幕に、ふりがなを付けた','ほうきの昔の話を、絵で見せた','「おかえり」「ただいま」を足した','点をもらった後にも、だまったままだったハラリのせりふや、みどりくんの立つ場所を直した（直した後の点は、まだ付けていない）'],
+      mada:['はじめの紹介が、少し長い','音は、まだだれも耳で確かめていない'] } },
   { t:'冬の木は、なぜ切っていいのか？', s:'葉が落ちた木は、枯れているのではなく、お休み中。剪定の時期の話（約1分）', e:'02-fuyu-no-ki.jpg', id:'1QulyO8cIGq_0cqYiEIX4gx8oAqPwetW1' },
   { t:'投資裁判', s:'法廷のアニメ。顔合わせの回から新春スペシャルまで、全部の回の一覧が開きます', ic:'⚖', u:'../saiban/' }
 ];
 function el(tag, cls, txt){ var x = document.createElement(tag); if (cls) x.className = cls; if (txt) x.textContent = txt; return x; }
+/* いろいろな目で見た点数（押すと開く） */
+var KOMOKU = ['話の引きこみ','せりふ','中身の正しさ','画面のきれいさ','登場人物','動きと芝居','カットとテンポ','声と音（仮）','笑いと心','話したくなる'];
+function wa(t){ return t.reduce(function(a, b){ return a + b; }, 0); }
+function hyouka(h){
+  var d = el('details', 'hy'), s = el('summary'), g = h.me.map(function(m){ return wa(m.t); }), he = Math.round(wa(g) / g.length);
+  var ten = el('div', 'ten', String(he)); ten.appendChild(el('small', '', '点')); s.appendChild(ten);
+  var st = el('div', 'st', h.me.length + 'つの目で見た点'), ma = h.me.filter(function(m){ return m.mae; });
+  if (ma.length === h.me.length) st.appendChild(el('span', '', '直す前は ' + Math.round(wa(ma.map(function(m){ return m.mae; })) / ma.length) + '点（100点まん点）'));
+  else st.appendChild(el('span', '', '100点まん点・厳しめ'));
+  s.appendChild(st); s.appendChild(el('div', 'ya', '▼')); d.appendChild(s);
+  var n = el('div', 'hn'), tb = el('table'), th = el('tr'); th.appendChild(el('th', '', '10点ずつ'));
+  h.me.forEach(function(m){ th.appendChild(el('th', '', m.na)); }); tb.appendChild(th);
+  KOMOKU.forEach(function(k, i){ var r = el('tr'); r.appendChild(el('td', '', k)); h.me.forEach(function(m){ r.appendChild(el('td', m.t[i] <= 5 ? 'hi' : '', String(m.t[i]))); }); tb.appendChild(r); });
+  var r = el('tr', 'kei'); r.appendChild(el('td', '', '合計')); g.forEach(function(x){ r.appendChild(el('td', '', String(x))); }); tb.appendChild(r);
+  if (ma.length){ r = el('tr', 'mae'); r.appendChild(el('td', '', '直す前')); h.me.forEach(function(m){ r.appendChild(el('td', '', m.mae ? String(m.mae) : '－')); }); tb.appendChild(r); }
+  n.appendChild(tb);
+  n.appendChild(el('h3', '', 'それぞれのひとこと'));
+  h.me.forEach(function(m){ var q = el('p', 'kt'); q.appendChild(el('b', '', m.na + '：')); q.appendChild(document.createTextNode(m.k)); n.appendChild(q); });
+  (h.hoka || []).forEach(function(m){ var q = el('p', 'kt'); q.appendChild(el('b', '', m[0] + '：')); q.appendChild(document.createTextNode(m[1])); n.appendChild(q); });
+  [['naoshi', '点をもらって、直した所'], ['mada', 'まだ、足りない所']].forEach(function(z){ if (!h[z[0]]) return; n.appendChild(el('h3', '', z[1])); var u = el('ul'); h[z[0]].forEach(function(x){ u.appendChild(el('li', '', x)); }); n.appendChild(u); });
+  n.appendChild(el('p', 'kw', h.kw || '点を付けたのは、AIです。「監督」「子ども」「庭師」になったつもりで、全部の場面の絵とせりふを見て付けました。人が付けた点ではありません。音はだれも聞いていないので、声と音の点は仮です。'));
+  d.appendChild(n); return d;
+}
 SAKUHIN.forEach(function(k, i){
   var a = el('a', 'k' + (i === 0 ? ' new' : '')), e = el('div', 'e'), c = el('div', 'c'), b = el('div'), t = el('div', 't', k.t);
   a.href = k.u || 'https://drive.google.com/file/d/' + k.id + '/view';
@@ -71,7 +137,9 @@ SAKUHIN.forEach(function(k, i){
   if (i === 0) t.appendChild(el('span', 'shin', '最新'));
   b.appendChild(t); b.appendChild(el('div', 's', k.s));
   c.appendChild(el('div', 'n', String(SAKUHIN.length - i))); c.appendChild(b); a.appendChild(e); a.appendChild(c);
-  document.getElementById('list').appendChild(a);
+  var ko = el('div', 'ko' + (i === 0 ? ' new' : '')); ko.appendChild(a);
+  if (k.hy){ a.classList.add('ari'); ko.appendChild(hyouka(k.hy)); }
+  document.getElementById('list').appendChild(ko);
 });
 </script>
 </body>
